@@ -56,3 +56,29 @@ La rama `feature/fabric-visual-client-foundation` ya registra el renderer GeckoL
 ## Próximas familias
 
 Fauna de bosque y bambú, criaturas domésticas, bestias neutrales, monturas, guardianes aliados, NPC civiles, NPC de facción, enemigos, demonios y jefes.
+
+## Estándar visual global — obligatorio para TODAS las entidades
+
+Este estándar aplica a cada criatura, animal, montura, aliado, neutral, hostil, jefe y NPC que exista o se incorpore al universo AETHERIUM. No se limita a los dos pilotos actuales.
+
+- El mod cliente Fabric es la capa visual común: modelos 3D, atlas UV, variantes de textura, animaciones, materiales y efectos.
+- Paper conserva la autoridad del juego: identidad, IA, atributos, combate, facciones, estados, persistencia y descubrimientos.
+- Cada especie o NPC debe tener identidad visual propia. No se aceptan recolores simples como sustituto de un modelo/atlas distintivo cuando la anatomía o el rol sean diferentes.
+- Dirección obligatoria: anime 3D dentro de Minecraft; geometría cúbica/facetada, pixel-art nítido, volúmenes por capas, rostros expresivos y materiales pintados por planos. Evitar anime plano, realismo liso externo y apariencia plástica.
+- Mejorar en cada entidad la silueta, lectura a distancia, contraste de materiales, rostro, ojos, anatomía, UV, animaciones y acabado de superficie según su especie.
+- Los materiales se diferencian por tratamiento: pelaje, plumas, escamas, jade/mármol, piedra, metal, hueso/cuerno, cristal, madera, corteza, cuero y tela.
+- Variantes de color, edad, rareza o bioma deben tener entradas explícitas en manifest y archivos separados. No sobrescribir el atlas base.
+- Todas las categorías del repositorio siguen el mismo pipeline: `creatures/animals`, `neutral`, `allies`, `hostile`, `npcs/civilian`, `npcs/faction`, `npcs/heroic` y `npcs/hostile`.
+- Una entidad sin modelo cliente propio puede usar fallback temporal; debe quedar marcada como pendiente y nunca presentarse como visualmente terminada.
+
+### Puertas de calidad para cada entidad
+
+1. **Identidad:** ID estable de Paper y Fabric, nombre, categoría y función documentados.
+2. **Modelo:** proporciones y silueta propias; rig y pivotes coherentes.
+3. **Textura:** atlas de resolución declarada, UV comprobadas, materiales legibles y costuras inspeccionadas.
+4. **Animación:** clips adecuados a locomoción, reposo, alerta, interacción y habilidades cuando apliquen.
+5. **Blockbench:** revisión de frente, perfil, espalda, tres cuartos y UV layout; guardar capturas en `preview/`.
+6. **Integración:** renderer GeckoLib y sincronización de identidad desde Paper sin alterar la lógica autoritativa del servidor.
+7. **Juego real:** comprobar Minecraft 1.21.4, perspectiva normal, rendimiento y al menos dos clientes antes de usar `in_game_verified`.
+
+El catálogo se trabajará por lotes, pero la calidad no se rebaja en entidades secundarias. Los pilotos actuales son el Zorrito Susurrante de Jade y el Kirin de Jade; su estado sigue siendo `texturing` hasta completar revisión artística, Blockbench e integración real.
