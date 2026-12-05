@@ -21,6 +21,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
     // Short-lived semantic cue cache; this is not audio playback and never substitutes for OGG assets.
     static final ConcurrentMap<UUID, AudioCue> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Long> AUDIO_COOLDOWNS = new ConcurrentHashMap<>();
     private static final long AUDIO_CUE_TTL_TICKS = 40L;
 
     record AudioCue(String eventId, long expiresAtWorldTime) {}
@@ -58,6 +59,15 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
                     // as jade_whisperfox, so packet ordering cannot silently drop an event.
                     if (clientWorldAvailable(context.client())) {
                         long now = context.client().world.getTime();
+                        String cooldownKey = uuid + ":" + payload.audioEvent();
+                        long cooldownUntil = AUDIO_COOLDOWNS.getOrDefault(cooldownKey, Long.MIN_VALUE);
+                        if (now < cooldownUntil) return;
+
+                        AudioCue current = ENTITY_AUDIO_EVENTS.get(uuid);
+                        if (current != null && current.expiresAtWorldTime() > now
+                                && audioPriority(current.eventId()) > audioPriority(payload.audioEvent())) return;
+
+                        AUDIO_COOLDOWNS.put(cooldownKey, now + audioCooldownTicks(payload.audioEvent()));
                         ENTITY_AUDIO_EVENTS.put(uuid, new AudioCue(payload.audioEvent(), now + AUDIO_CUE_TTL_TICKS));
                     }
                 });
@@ -66,15 +76,19 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.world == null) {
                 ENTITY_AUDIO_EVENTS.clear();
+                AUDIO_COOLDOWNS.clear();
                 return;
             }
             long now = client.world.getTime();
             ENTITY_AUDIO_EVENTS.entrySet().removeIf(entry -> entry.getValue().expiresAtWorldTime() <= now);
+            AUDIO_COOLDOWNS.entrySet().removeIf(entry -> entry.getValue() <= now);
         });
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             ENTITY_SPECIES.remove(entity.getUuid());
             ENTITY_BEHAVIOR.remove(entity.getUuid());
             ENTITY_AUDIO_EVENTS.remove(entity.getUuid());
+            String prefix = entity.getUuid() + ":";
+            AUDIO_COOLDOWNS.keySet().removeIf(key -> key.startsWith(prefix));
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
@@ -85,6 +99,19 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         return "jade_whisperfox.breath".equals(value) || "jade_whisperfox.sniff".equals(value)
                 || "jade_whisperfox.call".equals(value) || "jade_whisperfox.forage".equals(value)
                 || "jade_whisperfox.alert".equals(value);
+    }
+    private static int audioPriority(String event) {
+        if (event.endsWith(".alert")) return 4;
+        if (event.endsWith(".forage")) return 3;
+        if (event.endsWith(".sniff")) return 2;
+        return 1;
+    }
+    private static long audioCooldownTicks(String event) {
+        if (event.endsWith(".breath") || event.endsWith(".call")) return 2400L;
+        if (event.endsWith(".sniff")) return 160L;
+        if (event.endsWith(".forage")) return 1200L;
+        if (event.endsWith(".alert")) return 200L;
+        return 0L;
     }
     private static boolean safeBehavior(String value) {
         return "idle".equals(value) || "walk".equals(value) || "alert".equals(value) || "rest".equals(value) || "sniff".equals(value);
