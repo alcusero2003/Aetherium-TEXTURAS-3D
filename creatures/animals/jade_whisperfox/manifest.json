@@ -12,7 +12,7 @@
     128
   ],
   "renderer": "GeckoLib",
-  "status": "modeling",
+  "status": "texturing",
   "variants": [],
-  "notes": "Model pass 2 adds layered facial forms, tail mineral bands, paw details, leaf-vein ear inlays, and stepped dorsal jade plates. A first 128x128 pixel-art atlas has now been generated from the geometry UV islands using ivory fur, deep jade, mineral marbling, muted gold, and dark paw accents. The secondary body cube UV island was moved to remove a 36-pixel overlap; current atlas generation reports 0 overlapping UV pixels and 40 mapped cube regions. Still requires visual inspection in Blockbench, UV seam review, artist refinement, and in-game validation; do not mark in_game_verified."
+  "notes": "Art direction upgraded to anime-inspired 3D within Minecraft: expressive volumetric eyes, layered cheeks and short muzzle, stylized fur clumps, lively jade/ivory palette, and faceted block geometry. Added anime_eyes bone with two dedicated UV islands. First 128x128 atlas exists, but the new eye islands still need iris/pupil/highlight pixel painting and visual UV inspection. Existing jade marbling and tail/paw regions are a first pass only. Requires Blockbench review, GeckoLib animation review, and in-game validation; do not mark in_game_verified."
 }
