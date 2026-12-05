@@ -25,6 +25,12 @@ required = {
     "assets/aetherium_texturas_3d/geo/umbrafang.geo.json",
     "assets/aetherium_texturas_3d/animations/umbrafang.animation.json",
     "assets/aetherium_texturas_3d/textures/entity/umbrafang.png",
+    "assets/aetherium_texturas_3d/geo/skyray.geo.json",
+    "assets/aetherium_texturas_3d/animations/skyray.animation.json",
+    "assets/aetherium_texturas_3d/textures/entity/skyray.png",
+    "assets/aetherium_texturas_3d/geo/skyray_calf.geo.json",
+    "assets/aetherium_texturas_3d/animations/skyray_calf.animation.json",
+    "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",
     "assets/aetherium_texturas_3d/sounds.json",
     "assets/aetherium_texturas_3d/sounds/umbrafang_howl.ogg",
 }
@@ -46,6 +52,8 @@ for jar in jars:
             "assets/aetherium_texturas_3d/textures/entity/solaryn.png",
             "assets/aetherium_texturas_3d/textures/entity/kirin_jade.png",
             "assets/aetherium_texturas_3d/textures/entity/umbrafang.png",
+            "assets/aetherium_texturas_3d/textures/entity/skyray.png",
+            "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",
         ):
             image = Image.open(BytesIO(archive.read(texture)))
             image.verify()
