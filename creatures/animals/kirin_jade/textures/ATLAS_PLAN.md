@@ -54,3 +54,15 @@ Los clips usan keyframes temporales explícitos (no expresiones MoLang en valore
 6. Probar escala y movimiento junto al jugador y al Zorrito Susurrante de Jade.
 
 **Estado honesto:** atlas y blockout están en el repositorio; el Kirin aún no está integrado ni verificado dentro del juego.
+
+
+## Pase de contraste generado durante build
+
+El script `tools/generate_kirin_jade_atlas.py` parte del PNG base y genera una variante de producción para el JAR:
+- Cuerno: jade profundo → jade medio → inclusión menta y veta facetada.
+- Tres placas de melena: valores distintos y vetas escalonadas no idénticas.
+- Cuatro pezuñas: piedra verde carbón con plano superior de luz.
+- Ojos: dos islas `anime_eyes` de 8×8 con esclerótica cálida, iris jade, pupila oscura y brillos.
+- Mejillas: sombra cálida con borde frío discreto.
+
+El PNG generado, la geometría y las animaciones se incluyen en el JAR como recursos preparados. **El renderer del Kirin todavía no está registrado**: empaquetar recursos no significa integración runtime. La validación automática comprueba que el JAR contiene los recursos y que las islas oculares tienen detalle cromático; Blockbench y la prueba dentro de Minecraft siguen pendientes.
