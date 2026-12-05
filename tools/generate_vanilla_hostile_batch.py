@@ -108,12 +108,12 @@ def make_atlas(name, colors, path):
     image=Image.new("RGBA",(256,256),colors[0]); d=ImageDraw.Draw(image)
     # Hard-edged material bands and pixel clusters; each region is reserved for model UV islands.
     for i,c in enumerate(colors):
-        y=i*22
-        d.rectangle((0,y,127,y+21),fill=c)
-        d.rectangle((0,y,127,y+3),fill=colors[max(0,i-1)])
-        for x in range(4,124,8):
-            d.rectangle((x,y+7,x+2,y+9),fill=colors[(i+1)%len(colors)])
-            d.point((x+4,y+14),fill=colors[(i+2)%len(colors)])
+        y=i*42
+        d.rectangle((0,y,255,y+41),fill=c)
+        d.rectangle((0,y,255,y+5),fill=colors[max(0,i-1)])
+        for x in range(4,252,12):
+            d.rectangle((x,y+12,x+3,y+15),fill=colors[(i+1)%len(colors)])
+            d.point((x+6,y+28),fill=colors[(i+2)%len(colors)])
     # Signature accents per family.
     if name in ("zombie","drowned"):
         for x in range(8,120,16): d.line((x,218,x+7,228,x+14,218),fill=colors[3],width=2)
