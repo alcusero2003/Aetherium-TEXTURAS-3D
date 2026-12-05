@@ -21,7 +21,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
     // Short-lived semantic cue cache; this is not audio playback and never substitutes for OGG assets.
     static final ConcurrentMap<UUID, AudioCue> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
-    private static final long AUDIO_CUE_TTL_TICKS = 100L;
+    private static final long AUDIO_CUE_TTL_TICKS = 40L;
 
     record AudioCue(String eventId, long expiresAtWorldTime) {}
 
