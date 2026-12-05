@@ -10,9 +10,9 @@ Este plan cubre todas las entidades ya creadas y todas las futuras incorporacion
 |---|---|---|---|---|---|
 | `aetherium:jade_whisperfox` | Fauna neutral | 20 huesos / 42 cubos | Atlas 128×128; requiere repintado de contraste y rostro | 6 clips; referencias de huesos verificadas estáticamente | `texturing` |
 | `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas base 128×128 con pase generado de cuerno, melena, pezuñas, ojos y mejillas; pendiente revisión visual | 7 clips; recursos empaquetados, renderer no registrado | `texturing` |
-| `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`
+| `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`\n| `aetherium:umbrafang` | Montura lupina neutral | 26 huesos / 27 cubos | Atlas procedural 128×128 carbón/violeta/plata, ojos carmesí | 6 clips: idle, walk, gallop, look, howl, pounce | `texturing`
 
-Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales.
+Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales. Umbrafang tiene ahora blockout, atlas generado y animaciones empaquetables, pero aún no renderer ni runtime Paper.
 
 ## Orden de producción
 
@@ -55,6 +55,10 @@ Cada carpeta de entidad debe contener, según corresponda:
 - Materiales distinguibles a distancia normal: pelaje, jade, piedra, metal, hueso, cristal, madera, cuero, tela, plumas y escamas.
 - Animaciones legibles sin deformar el rig; rendimiento adecuado para múltiples entidades simultáneas.
 - Fallback visual seguro para jugadores sin el mod; no exigir Fabric en el servidor ni a los jugadores vanilla.
+
+## Umbrafang — primer lote de producción
+
+Umbrafang inicia su fase de modelado/texturizado con un rig lupino propio de 26 huesos y 27 cubos, seis clips (idle, walk, gallop, look, howl y pounce) y un atlas procedural 128×128 con materiales carbón, violeta eclipse, plata lunar y ojos carmesí. El build empaqueta la geometría, animaciones y atlas generado. El renderer Fabric y la identidad Paper todavía no están implementados; falta revisión visual real en Blockbench y pruebas en Minecraft.
 
 ## No declarar terminado
 
