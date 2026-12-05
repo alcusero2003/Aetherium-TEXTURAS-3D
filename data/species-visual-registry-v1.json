@@ -26,8 +26,8 @@
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/base.png",
-        "preview/",
+        "textures/solaryn.png",
+        "textures/ATLAS_PLAN.md",
         "REVIEW.md"
       ],
       "runtime_verified": false
