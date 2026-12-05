@@ -62,5 +62,18 @@ def generate(dst):
    s.append((math.sin(p)+.35*math.sin(p*2.4)+rng.gauss(0,.22))*math.exp(-t*7)*a)
   add(b,s,st)
  export('jade_whisperfox_alert',b,dst)
+
+ b=[0.]*int(R*2.35); n=int(R*1.95); phase=0.; howl=[]
+ for i in range(n):
+  t=i/R; progress=t/1.95
+  fundamental=112+185*math.sin(math.pi*progress)+18*math.sin(2*math.pi*2.7*t)
+  phase+=2*math.pi*fundamental/R
+  envelope=math.sin(math.pi*min(1,progress))**0.72
+  grain=rng.gauss(0,.035)
+  howl.append(.34*envelope*(math.sin(phase)+.42*math.sin(phase*2.01)+.16*math.sin(phase*3.02)+grain))
+ add(b,howl,.12)
+ air=filtered(1.9,.035,120)
+ add(b,[v*math.sin(math.pi*min(1,i/(R*.22)))*min(1,max(0,(len(b)-i)/(R*.38))) for i,v in enumerate(air)],.12)
+ export('umbrafang_howl',b,dst)
 if __name__=='__main__':
  generate(Path(sys.argv[1]) if len(sys.argv)>1 else Path('client/build/generated/audio-resources/assets/aetherium_texturas_3d/sounds'))
