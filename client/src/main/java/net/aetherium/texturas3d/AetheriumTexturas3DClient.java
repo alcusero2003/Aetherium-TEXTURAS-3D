@@ -2,6 +2,7 @@ package net.aetherium.texturas3d;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -18,8 +19,11 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
     static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
-    // Last semantic cue per entity; playback remains disabled until original OGG assets are present.
-    static final ConcurrentMap<UUID, String> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
+    // Short-lived semantic cue cache; this is not audio playback and never substitutes for OGG assets.
+    static final ConcurrentMap<UUID, AudioCue> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
+    private static final long AUDIO_CUE_TTL_TICKS = 100L;
+
+    record AudioCue(String eventId, long expiresAtWorldTime) {}
 
     @Override public void onInitializeClient() {
         PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
@@ -49,11 +53,21 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             try {
                 UUID uuid = payload.parsedUuid();
                 context.client().execute(() -> {
-                    if (JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) {
-                        ENTITY_AUDIO_EVENTS.put(uuid, payload.audioEvent());
+                    if (clientWorldAvailable(context.client())
+                            && JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) {
+                        long now = context.client().world.getTime();
+                        ENTITY_AUDIO_EVENTS.put(uuid, new AudioCue(payload.audioEvent(), now + AUDIO_CUE_TTL_TICKS));
                     }
                 });
             } catch (IllegalArgumentException ignored) { }
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.world == null) {
+                ENTITY_AUDIO_EVENTS.clear();
+                return;
+            }
+            long now = client.world.getTime();
+            ENTITY_AUDIO_EVENTS.entrySet().removeIf(entry -> entry.getValue().expiresAtWorldTime() <= now);
         });
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             ENTITY_SPECIES.remove(entity.getUuid());
@@ -63,6 +77,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
     }
+    private static boolean clientWorldAvailable(net.minecraft.client.MinecraftClient client) { return client.world != null; }
     private static boolean safe(String value) { return value != null && value.length() <= 128 && value.matches("[a-z0-9_.:-]+"); }
     private static boolean safeAudioEvent(String value) {
         return "jade_whisperfox.breath".equals(value) || "jade_whisperfox.sniff".equals(value)
