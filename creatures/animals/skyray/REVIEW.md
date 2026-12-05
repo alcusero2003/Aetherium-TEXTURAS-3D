@@ -1,35 +1,31 @@
 # Revisión técnica — Skyray adulto y cría
 
-Estado: **renderer_integrated_pending_paper_runtime**. El blockout, los rigs, las animaciones y los renderers Fabric están registrados. No equivale a aprobación artística ni a entidad Paper funcional.
+Estado: **Paper identity pilot + Fabric renderer integrado; vuelo real pendiente**.
 
-## Adulto — `aetherium:skyray`
-- Entidad visual portadora: Allay; el renderer GeckoLib sustituye su aspecto solo si Paper sincroniza el UUID con el ID exacto `aetherium:skyray`.
-- Disco corporal romboidal, cabeza corta, aletas pectorales articuladas en tres segmentos por lado y cola estabilizadora segmentada.
-- Clips: `idle_float`, `glide`, `flap_up`, `turn_left`, `turn_right`, `dive`, `land`, `alert`.
-- El cliente selecciona clips por estado semántico Paper; el movimiento real no debe depender del cliente.
+## Adulto — aetherium:skyray
+- Portador visual: Allay. Solo se sustituye cuando Paper sincroniza el UUID con el ID exacto aetherium:skyray.
+- Silueta: disco romboidal ancho, cabeza corta, lóbulos cefálicos, aletas pectorales articuladas en segmentos y cola estabilizadora segmentada.
+- Clips: idle_float, glide, flap_up, turn_left, turn_right, dive, land, alert.
+- Debe ser montura aérea nivel 26. El vuelo real aún no está implementado.
 
-## Cría — `aetherium:skyray_calf`
-- Entidad visual portadora: Bat; el renderer GeckoLib sustituye su aspecto solo si Paper sincroniza `aetherium:skyray_calf`.
-- Rig y geometría propios, disco redondeado, aletas cortas y cola reducida.
-- Clips: `juvenile_idle` y `juvenile_swim`.
-- Es fauna/compañía, **no montura**.
+## Cría — aetherium:skyray_calf
+- Portador visual: Bat, con renderer por UUID + species ID.
+- Rig juvenil independiente, disco redondeado, aletas cortas y cola reducida.
+- Clips: juvenile_idle y juvenile_swim.
+- Fauna/compañía, no montura.
 
-## Arquitectura y seguridad
-- Paper debe controlar spawn, identidad PDC, IA de la entidad portadora, movimiento, vuelo, energía, colisiones, pasajero, dueño y persistencia.
-- Fabric solo dibuja modelo/atlas y reproduce animaciones según los estados recibidos.
-- Allays y murciélagos normales conservan sus renderers vanilla; no deben cambiar de aspecto ni comportamiento.
-- Los clientes vanilla deben recibir una entidad base segura y jugable sin depender del mod.
+## Implementación ya integrada
+- Paper: SkyrayPilot, PDC de identidad, /eonarisskyray info y spawn [adult|calf] [jugador].
+- Adulto y cría tienen identidades separadas; el comando de spawn es de prueba.
+- Paper sincroniza especie y estado de comportamiento al comenzar tracking.
+- Fabric: SkyrayRenderer y SkyrayCalfRenderer registrados; Allays y murciélagos normales conservan su apariencia vanilla.
+- CI del Bestiario: runs 47578914792, 47578914681 y 47578907170 completados correctamente para el commit bf86c53a7df0feb3f1b441eb586747702957e214.
 
-## Gates pendientes
-1. Implementar piloto Paper adulto y cría con IDs estables y PDC.
-2. Sincronizar especie al comenzar tracking y al entrar tarde a la zona; enviar estados de comportamiento.
-3. Implementar controlador de vuelo server-authoritative: despegue, ascenso, planeo, giro, descenso, aterrizaje, energía, límites de altura y colisiones.
-4. Persistir energía/propietario y limpiar pasajeros/estado ante muerte, unload, cambio de mundo y desconexión.
-5. Generar atlas en build y revisar UV/costuras, silueta y pivotes en Blockbench.
-6. Probar Minecraft Java 1.21.4 con cliente Fabric y cliente vanilla, incluyendo tracking tardío y límites de vuelo.
+## Pendiente para cerrar Skyray
+1. Controlador de vuelo autoritativo Paper: despegue, ascenso, planeo, giro, descenso y aterrizaje.
+2. Energía, velocidad, colisiones, límites de altura, pasajero y propietario.
+3. Persistencia y limpieza en muerte, unload, desconexión y cambio de mundo.
+4. Revisar UV, silueta y materiales en Blockbench.
+5. Probar Minecraft Java 1.21.4 con clientes Fabric y vanilla, incluyendo tracking tardío.
 
-## Evidencia actual
-- Renderers `SkyrayRenderer` y `SkyrayCalfRenderer` registrados en `AetheriumTexturas3DClient`.
-- El renderer adulto usa Allay y la cría Bat como portadores; la sustitución visual está protegida por UUID + species ID.
-- Build Fabric exitoso: Actions run [47570643883](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47570643883), commit `b377462c36ac1656878eaf1227cda272ca48a43c`.
-- La CI confirma compilación y empaquetado, no calidad visual. No hay revisión Blockbench ni prueba in-game registrada.
+La compilación confirma integración técnica, no calidad artística ni vuelo funcional.
