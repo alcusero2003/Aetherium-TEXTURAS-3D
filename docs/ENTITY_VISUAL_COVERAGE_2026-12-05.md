@@ -14,7 +14,7 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 
 | ID | Nombre | Dirección visual que debe guiar el futuro modelo | Estado de assets en este repo |
 |---|---|---|---|
-| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `concept` — sin carpeta de modelo |
+| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — geometría inicial, atlas procedural y renderer registrado; validación in-game pendiente |
 | `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `texturing` — blockout y atlas existentes; revisión pendiente |
 | `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `concept` — sin carpeta de modelo |
 | `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `concept` — sin carpeta de modelo |
