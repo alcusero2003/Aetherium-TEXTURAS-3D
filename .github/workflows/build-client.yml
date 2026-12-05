@@ -33,6 +33,8 @@ jobs:
           gradle-version: "8.12.1"
       - name: Validate creature geometry UV atlas bounds
         run: python tools/validate_geometry_atlas.py
+      - name: Validate GeckoLib animation keyframes and bone references
+        run: python tools/validate_animation_assets.py
       - name: Build Fabric client mod
         run: gradle --no-daemon :client:build
       - name: Upload client mod
