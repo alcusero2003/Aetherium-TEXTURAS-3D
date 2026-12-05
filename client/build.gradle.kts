@@ -53,6 +53,17 @@ val generateKirinJadeAtlas = tasks.register<Exec>("generateKirinJadeAtlas") {
     )
 }
 
+val generateUmbrafangAtlas = tasks.register<Exec>("generateUmbrafangAtlas") {
+    val outputDirectory = layout.buildDirectory.dir("generated/umbrafang-resources")
+    inputs.file(rootProject.file("tools/generate_umbrafang_atlas.py"))
+    outputs.dir(outputDirectory)
+    commandLine(
+        "python3",
+        rootProject.file("tools/generate_umbrafang_atlas.py").absolutePath,
+        outputDirectory.get().asFile.absolutePath
+    )
+}
+
 val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
     val outputDirectory = layout.buildDirectory.dir("generated/solaryn-resources")
     inputs.file(rootProject.file("tools/generate_solaryn_atlas.py"))
@@ -65,11 +76,12 @@ val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
 }
 
 tasks.processResources {
-    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas)
+    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas)
     from(layout.buildDirectory.dir("generated/audio-resources"))
     from(layout.buildDirectory.dir("generated/solaryn-resources"))
     from(layout.buildDirectory.dir("generated/jade-whisperfox-resources"))
     from(layout.buildDirectory.dir("generated/kirin-jade-resources"))
+    from(layout.buildDirectory.dir("generated/umbrafang-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
@@ -91,6 +103,16 @@ tasks.processResources {
     from(rootProject.file("creatures/animals/kirin_jade")) {
         include("animations.animation.json")
         rename { "kirin_jade.animation.json" }
+        into("assets/aetherium_texturas_3d/animations")
+    }
+    from(rootProject.file("creatures/animals/umbrafang")) {
+        include("model.geo.json")
+        rename { "umbrafang.geo.json" }
+        into("assets/aetherium_texturas_3d/geo")
+    }
+    from(rootProject.file("creatures/animals/umbrafang")) {
+        include("animations.animation.json")
+        rename { "umbrafang.animation.json" }
         into("assets/aetherium_texturas_3d/animations")
     }
     from(rootProject.file("creatures/animals/solaryn")) {
