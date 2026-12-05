@@ -14,5 +14,5 @@
   "renderer": "GeckoLib",
   "status": "texturing",
   "variants": [],
-  "notes": "Art direction upgraded to anime-inspired 3D within Minecraft: expressive volumetric eyes, layered cheeks and short muzzle, stylized fur clumps, lively jade/ivory palette, and faceted block geometry. Added anime_eyes bone with two dedicated UV islands. First 128x128 atlas exists, but the new eye islands still need iris/pupil/highlight pixel painting and visual UV inspection. Existing jade marbling and tail/paw regions are a first pass only. Requires Blockbench review, GeckoLib animation review, and in-game validation; do not mark in_game_verified."
+  "notes": "Art direction: anime-inspired 3D within Minecraft with expressive volumetric eyes, layered cheeks and short muzzle, stylized fur clumps, lively jade/ivory palette, and faceted block geometry. A deterministic Pillow finishing pass now paints the two dedicated 8x8 anime_eyes UV islands during the Fabric build while preserving the existing 128x128 base atlas. The eye treatment uses a dark mineral rim, warm sclera, layered jade iris, dark pupil and pixel highlights. Remaining work: inspect eye face orientation and UV seams in Blockbench, review the complete atlas on the model, then validate GeckoLib animations and the renderer in-game; do not mark in_game_verified."
 }
