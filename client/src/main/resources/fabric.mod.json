@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "aetherium_texturas_3d",
+  "version": "${version}",
+  "name": "AETHERIUM Texturas 3D",
+  "description": "Mod cliente opcional de modelos, texturas y animaciones 3D estilo Minecraft para AETHERIUM.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.aetherium.texturas3d.AetheriumTexturas3DClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.8.4"
+  }
+}
