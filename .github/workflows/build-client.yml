@@ -31,6 +31,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.12.1"
+      - name: Validate creature geometry UV atlas bounds
+        run: python tools/validate_geometry_atlas.py
       - name: Build Fabric client mod
         run: gradle --no-daemon :client:build
       - name: Upload client mod
