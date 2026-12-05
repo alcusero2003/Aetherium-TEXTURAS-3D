@@ -1,0 +1,43 @@
+plugins {
+    id("fabric-loom") version "1.9.2"
+}
+base { archivesName.set(property("archives_base_name") as String) }
+repositories {
+    maven("https://maven.fabricmc.net/")
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+    mavenCentral()
+}
+dependencies {
+    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
+    mappings("net.fabricmc:yarn:${property("yarn_mappings")}:v2")
+    modImplementation("net.fabricmc:fabric-loader:${property("loader_version")}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+    modImplementation("software.bernie.geckolib:geckolib-fabric-1.21.4:${property("geckolib_version")}")
+}
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    withSourcesJar()
+}
+tasks.processResources {
+    inputs.property("version", project.version)
+    filesMatching("fabric.mod.json") { expand("version" to project.version) }
+    // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
+    from(rootProject.file("creatures/animals/jade_whisperfox")) {
+        include("model.geo.json")
+        rename { "jade_whisperfox.geo.json" }
+        into("assets/aetherium_texturas_3d/geo")
+    }
+    from(rootProject.file("creatures/animals/jade_whisperfox")) {
+        include("animations.animation.json")
+        rename { "jade_whisperfox.animation.json" }
+        into("assets/aetherium_texturas_3d/animations")
+    }
+    from(rootProject.file("creatures/animals/jade_whisperfox/textures")) {
+        include("jade_whisperfox.png")
+        into("assets/aetherium_texturas_3d/textures/entity")
+    }
+}
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(21)
+    options.encoding = "UTF-8"
+}
