@@ -102,3 +102,19 @@ Esta oleada es el plan de producción acordado; no implica que las entidades aú
 ## Solaryn — primera incorporación de la oleada
 
 Solaryn ya tiene geometría inicial de 24 huesos, siete clips GeckoLib prototipo y atlas procedural 128×128 generado durante el build. El renderer Fabric está registrado con compuerta por UUID/identidad Paper; Paper sincroniza estados `idle`, `walk`, `gallop` y `look` al grupo de clientes que rastrea la montura, mientras Fabric controla sus clips. `dawn_step` tiene controlador cliente, pero aún no se activa desde Paper: falta la habilidad con coste/cooldown autoritativos. La compilación Fabric, verificación de recursos empaquetados y subida del artefacto pasaron en commit `14996d83c20c654439cc398a027098b3a7c1d1ff`; el plugin Paper y su artefacto también pasaron en commit `1cc2c2b267247f0eff7dc88c9f96219ae0d67cdd`. Pendientes: revisión visual real en Blockbench, completar comportamiento y vínculo EÓNARIS, implementar la habilidad Paso del Alba y probar en Minecraft 1.21.4 con clientes Fabric y vanilla. No marcarlo como `in_game_verified` todavía.
+
+
+## Estado corregido de integraciones — 2026-12-05 (fuente vigente)
+
+Esta sección prevalece sobre las descripciones históricas anteriores de Kirin, Solaryn y Umbrafang. Los párrafos previos que indicaban que faltaba identidad Paper, que Paso del Alba no estaba conectado o que el renderer de Umbrafang no existía quedaron obsoletos tras las integraciones posteriores.
+
+| Especie | Paper | Fabric / GeckoLib | Pendiente real |
+|---|---|---|---|
+| Zorrito Susurrante de Jade | Piloto Paper y species_id; EÓNARIS conectado | Renderer GeckoLib species-gated | Mejorar contraste/rostro del atlas, revisar Blockbench y probar en juego |
+| Kirin de Jade | KirinJadePilot, PDC species_id y /eonariskirin spawn|info | KirinJadeModel + KirinJadeAnimatable, ruta de caballo por UUID/especie | Refinar materiales/UV y revisar en Blockbench y Minecraft |
+| Solaryn | Piloto Paper, controlador autoritativo Paso del Alba, coste/cooldown persistidos y sincronización dawn_step a trackers tardíos | Renderer GeckoLib species-gated, siete clips y atlas UV-aligned | Revisión artística real, pivotes/costuras y pruebas Fabric + vanilla |
+| Umbrafang | Piloto Paper, montura, WASD, stamina persistente, salto/embestida y aullido sincronizado | Renderer GeckoLib WolfEntity species-gated, seis clips y atlas 128x128 | Revisión artística real, pivotes/costuras y pruebas Fabric + vanilla |
+
+No se eleva ninguna de estas especies a in_game_verified por el mero éxito de CI. La validación visual de Blockbench y las pruebas en Minecraft 1.21.4 con clientes Fabric y vanilla siguen siendo gates obligatorios.
+
+Build Fabric de referencia: run https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47546719902, commit a345944c7c7f36038ed2fc0fb052c7570b9bbf88, artefacto 160352 bytes, SHA-256 90ab846b5eb7d59cdf02e83d76f5d2411b0cb070f1604904b538f7c0371e0958.
