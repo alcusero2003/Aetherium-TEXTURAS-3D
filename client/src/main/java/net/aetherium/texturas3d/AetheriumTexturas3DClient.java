@@ -213,6 +213,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         return 0L;
     }
     private static boolean safeBehavior(String value) {
-        return "idle".equals(value) || "walk".equals(value) || "alert".equals(value) || "rest".equals(value) || "sniff".equals(value);
+        return "idle".equals(value) || "walk".equals(value) || "gallop".equals(value)
+                || "alert".equals(value) || "rest".equals(value) || "sniff".equals(value)
+                || "look".equals(value) || "dawn_step".equals(value);
     }
 }
