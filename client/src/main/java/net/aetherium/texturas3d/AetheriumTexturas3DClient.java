@@ -4,9 +4,13 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.entity.EntityType;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.world.ClientWorld;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -25,10 +29,14 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     private static final ConcurrentMap<String, Long> AUDIO_COOLDOWNS = new ConcurrentHashMap<>();
     private static final long AUDIO_CUE_TTL_TICKS = 40L;
     private static volatile ClientWorld AUDIO_WORLD;
+    private static KeyBinding openCodexKey;
 
     record AudioCue(String eventId, long expiresAtWorldTime) {}
 
     @Override public void onInitializeClient() {
+        openCodexKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.aetherium_texturas_3d.open_codex", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_J, "category.aetherium_texturas_3d"));
         PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntitySpeciesPayload.ID, EntitySpeciesPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntityBehaviorPayload.ID, EntityBehaviorPayload.CODEC);
@@ -76,6 +84,9 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             } catch (IllegalArgumentException ignored) { }
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openCodexKey.wasPressed()) {
+                if (client.player != null) client.setScreen(new EonarisCodexScreen());
+            }
             if (client.world == null) {
                 AUDIO_WORLD = null;
                 ENTITY_AUDIO_EVENTS.clear();
