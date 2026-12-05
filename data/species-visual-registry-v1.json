@@ -72,16 +72,16 @@
       "name": "Skyray, Mantarraya Celeste",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "modeling",
-      "renderer": "not_implemented",
+      "visual_state": "renderer_integrated_pending_paper_runtime",
+      "renderer": "species_gated_geckolib_allay_renderer_registered_client_identity_and_behavior_payloads_pending_paper_pilot_uv_review_and_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
         "generated textures/entity/skyray.png",
-        "tools/generate_skyray_atlas.py",
-        "REVIEW.md",
-        "Blockbench preview pending"
+        "SkyrayModel/Animatable/Renderer",
+        "Paper species and behavior payload integration",
+        "Blockbench preview and UV review"
       ],
       "runtime_verified": false
     },
@@ -549,16 +549,16 @@
       "name": "Cría de Skyray",
       "group": "juveniles",
       "kind": "juvenile",
-      "visual_state": "modeling",
-      "renderer": "not_implemented",
+      "visual_state": "renderer_integrated_pending_paper_runtime",
+      "renderer": "species_gated_geckolib_bat_renderer_registered_client_identity_and_behavior_payloads_pending_paper_pilot_uv_review_and_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
         "generated textures/entity/skyray_calf.png",
-        "tools/generate_skyray_atlas.py",
-        "juvenile-specific rig",
-        "Blockbench preview pending"
+        "SkyrayCalfModel/Animatable/Renderer",
+        "Paper species payload integration",
+        "Blockbench preview and UV review"
       ],
       "runtime_verified": false
     },
