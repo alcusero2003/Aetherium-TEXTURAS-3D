@@ -29,6 +29,18 @@ val generateAudioAssets = tasks.register<Exec>("generateAudioAssets") {
     )
 }
 
+val generateJadeWhisperfoxAtlas = tasks.register<Exec>("generateJadeWhisperfoxAtlas") {
+    val outputDirectory = layout.buildDirectory.dir("generated/jade-whisperfox-resources")
+    inputs.file(rootProject.file("tools/generate_jade_whisperfox_atlas.py"))
+    inputs.file(rootProject.file("creatures/animals/jade_whisperfox/textures/jade_whisperfox.png"))
+    outputs.dir(outputDirectory)
+    commandLine(
+        "python3",
+        rootProject.file("tools/generate_jade_whisperfox_atlas.py").absolutePath,
+        outputDirectory.get().asFile.absolutePath
+    )
+}
+
 val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
     val outputDirectory = layout.buildDirectory.dir("generated/solaryn-resources")
     inputs.file(rootProject.file("tools/generate_solaryn_atlas.py"))
@@ -41,9 +53,10 @@ val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
 }
 
 tasks.processResources {
-    dependsOn(generateAudioAssets, generateSolarynAtlas)
+    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas)
     from(layout.buildDirectory.dir("generated/audio-resources"))
     from(layout.buildDirectory.dir("generated/solaryn-resources"))
+    from(layout.buildDirectory.dir("generated/jade-whisperfox-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
@@ -56,10 +69,6 @@ tasks.processResources {
         include("animations.animation.json")
         rename { "jade_whisperfox.animation.json" }
         into("assets/aetherium_texturas_3d/animations")
-    }
-    from(rootProject.file("creatures/animals/jade_whisperfox/textures")) {
-        include("jade_whisperfox.png")
-        into("assets/aetherium_texturas_3d/textures/entity")
     }
     from(rootProject.file("creatures/animals/solaryn")) {
         include("model.geo.json")
