@@ -36,8 +36,8 @@ def build(path, juvenile=False):
         rect((x0,y1-2,x1,y1), DEEP)
         for x in range(x0+3,x1,6):
             d.line((x,y0+3,min(x+4,x1),y1-3), fill=CYAN, width=1)
-    rect((96,40,111,43), DEEP); rect((96,44,111,47), MID)
-    rect((96,56,111,59), LIGHT); rect((112,56,127,59), CYAN)
+    rect((96,40,111,42), DEEP); rect((96,43,111,45), MID)
+    rect((96,56,111,58), LIGHT); rect((96,59,111,61), MID); rect((112,56,127,59), CYAN)
     # Eyes and crystal core; emission is intentionally tiny.
     rect((0,80,5,83), DEEP); rect((8,80,13,83), DEEP)
     rect((1,80,2,81), CYAN); rect((9,80,10,81), CYAN)
