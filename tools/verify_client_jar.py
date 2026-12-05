@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail the client build if critical creature assets are missing from the distributable JAR."""
 from pathlib import Path
+import json
 import sys
 import zipfile
 from PIL import Image
@@ -24,6 +25,8 @@ required = {
     "assets/aetherium_texturas_3d/geo/umbrafang.geo.json",
     "assets/aetherium_texturas_3d/animations/umbrafang.animation.json",
     "assets/aetherium_texturas_3d/textures/entity/umbrafang.png",
+    "assets/aetherium_texturas_3d/sounds.json",
+    "assets/aetherium_texturas_3d/sounds/umbrafang_howl.ogg",
 }
 
 for jar in jars:
@@ -32,6 +35,12 @@ for jar in jars:
         missing = sorted(required - names)
         if missing:
             raise SystemExit(f"{jar.name}: missing required resources: " + ", ".join(missing))
+        sound_manifest = json.loads(archive.read("assets/aetherium_texturas_3d/sounds.json"))
+        if "umbrafang_howl" not in sound_manifest:
+            raise SystemExit(f"{jar.name}: sounds.json is missing umbrafang_howl")
+        if len(archive.read("assets/aetherium_texturas_3d/sounds/umbrafang_howl.ogg")) < 1024:
+            raise SystemExit(f"{jar.name}: Umbrafang howl OGG is unexpectedly small")
+        print("OK Umbrafang howl OGG and sound manifest")
         for texture in (
             "assets/aetherium_texturas_3d/textures/entity/jade_whisperfox.png",
             "assets/aetherium_texturas_3d/textures/entity/solaryn.png",
