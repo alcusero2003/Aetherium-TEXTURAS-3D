@@ -87,7 +87,7 @@ def make_geometry(name, spec):
             entry["cubes"]=[{"origin":[x,y,z],"size":[sx,sy,sz],"uv":[u,v]} for x,y,z,sx,sy,sz,u,v in cubes]
         bones.append(entry)
     return {"format_version":"1.12.0","minecraft:geometry":[{"description":{
-        "identifier":f"geometry.aetherium.vanilla.{name}","texture_width":128,"texture_height":128,
+        "identifier":f"geometry.aetherium.vanilla.{name}","texture_width":256,"texture_height":256,
         "visible_bounds_width":3.2,"visible_bounds_height":3.0,"visible_bounds_offset":[0,0.6]},
         "bones":bones}]}
 
@@ -105,7 +105,7 @@ def make_animations(name, clips, bones):
     return {"format_version":"1.8.0","animations":animations}
 
 def make_atlas(name, colors, path):
-    image=Image.new("RGBA",(128,128),colors[0]); d=ImageDraw.Draw(image)
+    image=Image.new("RGBA",(256,256),colors[0]); d=ImageDraw.Draw(image)
     # Hard-edged material bands and pixel clusters; each region is reserved for model UV islands.
     for i,c in enumerate(colors):
         y=i*22
@@ -116,14 +116,14 @@ def make_atlas(name, colors, path):
             d.point((x+4,y+14),fill=colors[(i+2)%len(colors)])
     # Signature accents per family.
     if name in ("zombie","drowned"):
-        for x in range(8,120,16): d.line((x,108,x+5,114,x+10,108),fill=colors[3],width=2)
+        for x in range(8,120,16): d.line((x,218,x+7,228,x+14,218),fill=colors[3],width=2)
     elif name=="skeleton":
-        for x in range(8,120,16): d.line((x,108,x+8,116),fill=colors[2],width=2)
+        for x in range(8,120,16): d.line((x,218,x+12,230),fill=colors[2],width=2)
     elif name=="creeper":
-        for x in range(8,120,16): d.line((x,108,x+4,112,x+8,108),fill=colors[3],width=2)
+        for x in range(8,120,16): d.line((x,218,x+6,224,x+12,218),fill=colors[3],width=2)
     else:
         for x in range(12,120,20):
-            d.rectangle((x,108,x+3,111),fill=colors[4]); d.point((x+6,115),fill=colors[3])
+            d.rectangle((x,218,x+5,223),fill=colors[4]); d.point((x+8,228),fill=colors[3])
     path.parent.mkdir(parents=True,exist_ok=True); image.save(path,optimize=True)
 
 def main():
