@@ -32,3 +32,11 @@ El zorrito debe sonar pequeño, curioso y vivo, con una identidad suave de bosqu
 3. No habilitar sonidos ni crear `sounds.json` hasta que estén presentes las cinco grabaciones originales y se haya verificado que decodifican.
 4. No sustituir las grabaciones faltantes por sonidos vanilla ni por archivos vacíos.
 5. Mantener los sonidos vanilla actuales como temporales del piloto hasta validar una transición completa a audio personalizado.
+
+
+## Protección de eventos en el cliente
+- Fabric conserva las señales semánticas durante un máximo de 40 ticks para tolerar el orden de llegada de paquetes.
+- Aplica cooldown por UUID y evento con los valores del manifiesto: breath/call 2400, sniff 160, forage 1200 y alert 200 ticks.
+- La prioridad de señales simultáneas es alert > forage > sniff > breath/call; una señal inferior no reemplaza una superior todavía vigente.
+- La caché y los cooldowns se limpian al descargar la entidad, salir del mundo o cambiar de dimensión/mundo cliente.
+- Esta protección prepara el transporte para el audio posicional, pero **no reproduce sonidos todavía**. La reproducción seguirá desactivada hasta incorporar los cinco OGG originales, registrar sus eventos y validar la mezcla en juego.
