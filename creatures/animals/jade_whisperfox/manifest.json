@@ -1,0 +1,15 @@
+{
+  "id": "aetherium:jade_whisperfox",
+  "display_name": "Zorrito Susurrante de Jade",
+  "category": "creature",
+  "group": "animal",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/jade_whisperfox.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [128, 128],
+  "renderer": "GeckoLib",
+  "status": "integrating",
+  "variants": [],
+  "notes": "Modelo piloto transferido desde Aetherium-bestiario. Validar UV, escala, animaciones y apariencia dentro de Minecraft antes de marcar in_game_verified."
+}
