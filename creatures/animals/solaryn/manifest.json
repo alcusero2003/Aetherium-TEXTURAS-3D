@@ -5,16 +5,17 @@
   "group": "mount",
   "alignment": "neutral",
   "model": "model.geo.json",
-  "texture": "textures/solaryn.png",
+  "texture": "textures/entity/solaryn.png",
   "animations": "animations.animation.json",
   "texture_resolution": [
     128,
     128
   ],
   "renderer": "GeckoLib",
-  "status": "modeling",
+  "status": "atlas_generated_by_build_pending_visual_review",
   "variants": [
     "solaryn_midday"
   ],
-  "notes": "First geometry blockout and animation prototype for the coordinated Bestiario + Texturas 3D wave. Art direction: anime-inspired 3D within Minecraft, warm ivory coat, layered sunrise-gold mane, amber eyes, faceted suncrest, dark warm hooves and a distinct flame-shaped tail tuft. Texture atlas is not yet painted or present; renderer and Paper entity are not implemented. Requires UV review, atlas painting, Blockbench inspection and in-game validation."
+  "notes": "First geometry blockout and animation prototype for the coordinated Bestiario + Texturas 3D wave. Art direction: anime-inspired 3D within Minecraft, warm ivory coat, layered sunrise-gold mane, amber eyes, faceted suncrest, dark warm hooves and a distinct flame-shaped tail tuft. Texture atlas is not yet painted or present; renderer and Paper entity are not implemented. Requires UV review, atlas painting, Blockbench inspection and in-game validation.",
+  "texture_generation": "tools/generate_solaryn_atlas.py"
 }
