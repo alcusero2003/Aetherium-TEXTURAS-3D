@@ -93,3 +93,7 @@ Cada entidad avanzará con una ficha común de seguimiento:
 - La oleada se entrega por lotes verificables, no como una promesa de que todo el catálogo estará terminado de una sola vez.
 
 Esta oleada es el plan de producción acordado; no implica que las entidades aún pendientes ya tengan modelos, texturas o renderers implementados.
+
+## Solaryn — primera incorporación de la oleada
+
+Solaryn ya tiene blockout geométrico y siete clips GeckoLib prototipo en `creatures/animals/solaryn/`. El manifiesto permanece en `modeling`: el atlas aún no está pintado, no hay renderer Fabric y no existe entidad Paper activada. La ficha de comportamiento y EÓNARIS está en el repositorio Bestiario (`docs/SOLARYN_PAPER_IMPLEMENTATION_SPEC.md`). Mantener sincronizados los IDs y no marcarlo como verificado hasta completar UV/Blockbench, renderer, Paper y pruebas en Minecraft.
