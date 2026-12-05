@@ -28,6 +28,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     public static final String MOD_ID = "aetherium_texturas_3d";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
+    static final String SOLARYN = "aetherium:solaryn";
     static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
     // Short-lived semantic cue cache; cues are played once when the identified entity is available.
@@ -65,7 +66,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             });
         });
         ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
-            if (payload.entityUuid() == null || payload.entityUuid().length() > 36 || !JADE_WHISPERFOX.equals(payload.speciesId())) return;
+            if (payload.entityUuid() == null || payload.entityUuid().length() > 36
+                    || !(JADE_WHISPERFOX.equals(payload.speciesId()) || SOLARYN.equals(payload.speciesId()))) return;
             try {
                 UUID uuid = payload.parsedUuid();
                 context.client().execute(() -> ENTITY_SPECIES.put(uuid, payload.speciesId()));
@@ -133,6 +135,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             PLAYED_AUDIO_CUES.removeIf(key -> key.startsWith(prefix));
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
+        // Solaryn renderer scaffold is compiled but deliberately not registered until its
+        // dedicated painted atlas is present; this avoids a pink/black placeholder in-game.
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
     }
 
