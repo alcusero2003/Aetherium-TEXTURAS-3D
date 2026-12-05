@@ -12,7 +12,7 @@
     128
   ],
   "renderer": "GeckoLib",
-  "status": "texturing",
+  "status": "integrating",
   "variants": [],
-  "notes": "First blockout geometry, expressive eye/cheek bones, first GeckoLib animation set, and first 128x128 pixel-painted atlas are committed. A deterministic Pillow finishing pass now deepens the faceted jade horn and three mane plates, darkens four hoof islands, and paints the two dedicated 8x8 anime_eyes islands plus cheek shading; the generated PNG and Kirin geo/animation resources are packaged in the Fabric JAR for the next renderer integration phase. This does not register a runtime renderer or make Kirin spawnable. UV orientation, complete material continuity, Blockbench review and in-game validation remain pending."
+  "notes": "Blockout geometry, 128x128 atlas and seven GeckoLib clips are packaged. A species-gated KirinJadeModel/KirinJadeAnimatable client renderer has now been added to the shared horse renderer route; it only activates after Paper sends aetherium:kirin_jade for the entity UUID. Kirin is not yet spawnable: Paper identity pilot, UV/material review, Blockbench review and Minecraft in-game validation remain pending."
 }
