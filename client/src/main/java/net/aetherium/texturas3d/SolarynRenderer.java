@@ -10,7 +10,7 @@ import software.bernie.geckolib.renderer.GeoReplacedEntityRenderer;
 
 import java.util.UUID;
 
-/** Visual replacement scaffold; activate after the dedicated Solaryn atlas is committed. */
+/** Species-gated visual replacement; ordinary horses retain the vanilla renderer. */
 public final class SolarynRenderer extends HorseEntityRenderer {
     private final GeoReplacedEntityRenderer<HorseEntity, SolarynAnimatable> solarynRenderer;
 
