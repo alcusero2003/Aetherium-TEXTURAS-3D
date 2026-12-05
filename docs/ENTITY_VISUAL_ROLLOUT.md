@@ -10,7 +10,7 @@ Este plan cubre todas las entidades ya creadas y todas las futuras incorporacion
 |---|---|---|---|---|---|
 | `aetherium:jade_whisperfox` | Fauna neutral | 20 huesos / 42 cubos | Atlas 128×128; requiere repintado de contraste y rostro | 6 clips; referencias de huesos verificadas estáticamente | `texturing` |
 | `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas base 128×128 con pase generado de cuerno, melena, pezuñas, ojos y mejillas; pendiente revisión visual | 7 clips; recursos empaquetados, renderer no registrado | `texturing` |
-| `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`\n| `aetherium:umbrafang` | Montura lupina neutral | 26 huesos / 27 cubos | Atlas procedural 128×128 carbón/violeta/plata, ojos carmesí | 6 clips: idle, walk, gallop, look, howl, pounce | `texturing`
+| `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`\n| `aetherium:umbrafang` | Montura lupina neutral | 27 huesos / 30 cubos | Atlas procedural 128×128 carbón/violeta/plata, ojos carmesí | 6 clips: idle, walk, gallop, look, howl, pounce | `texturing`
 
 Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales. Umbrafang tiene ahora blockout, atlas generado y animaciones empaquetables, pero aún no renderer ni runtime Paper.
 
