@@ -14,5 +14,5 @@
   "renderer": "GeckoLib",
   "status": "modeling",
   "variants": [],
-  "notes": "Geometría ampliada con volumen facial, cejas, bandas minerales en ambas colas y pequeños detalles de patas. UV y textura marmoleada aún requieren revisión visual en Blockbench y Minecraft; no marcar in_game_verified."
+  "notes": "Model pass 2: added layered cheeks/brow and muzzle, four mineral tail bands, paw details, leaf-vein ear inlays, and three stepped dorsal jade plates. New geometry uses reserved UV cells. CI now runs tools/validate_geometry_atlas.py to check Bedrock box-UV bounds. Texture painting, UV seam review, Blockbench inspection, and in-game validation remain open; do not mark in_game_verified."
 }
