@@ -87,3 +87,7 @@ El catálogo se trabajará por lotes, pero la calidad no se rebaja en entidades 
 ## Registro visual coordinado
 
 `data/species-visual-registry-v1.json` refleja los mismos **40 IDs únicos** del registro maestro `Aetherium-bestiario/data/production-registry-v1.json`. Para cada especie lleva el estado visual y los recursos exigidos. Actualizar ambos registros cuando una entidad avance de concepto a modelado, texturizado, integración o verificación real. No crear un segundo ID ni declarar runtime por tener assets.
+
+### Validar el registro visual
+
+Desde la raíz del repositorio, ejecutar `python tools/validate_visual_registry.py`. Comprueba IDs únicos, campos mínimos, checklist de recursos y que ninguna entidad se declare verificada en juego sin evidencia. La integración de este comando como paso obligatorio de GitHub Actions queda pendiente de incorporarlo al workflow existente.
