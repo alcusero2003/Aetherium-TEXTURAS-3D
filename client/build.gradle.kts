@@ -18,7 +18,19 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
     withSourcesJar()
 }
+val generateAudioAssets = tasks.register<Exec>("generateAudioAssets") {
+    val outputDirectory = layout.buildDirectory.dir("generated/audio-resources")
+    outputs.dir(outputDirectory)
+    commandLine(
+        "python3",
+        rootProject.file("tools/generate_audio.py").absolutePath,
+        outputDirectory.get().asFile.absolutePath
+    )
+}
+
 tasks.processResources {
+    dependsOn(generateAudioAssets)
+    from(layout.buildDirectory.dir("generated/audio-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
