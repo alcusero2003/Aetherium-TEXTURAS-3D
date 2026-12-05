@@ -1,6 +1,14 @@
 # AETHERIUM — Biblioteca de modelos 3D y texturas
 
-Repositorio central de arte 3D para las entidades del universo AETHERIUM. Aquí se conservan modelos, rigs, animaciones, skins y variantes visuales para su integración en los mods Fabric y plugins Paper.
+Repositorio central de arte 3D para las entidades del universo AETHERIUM. Este repositorio también contiene el proyecto del **mod cliente Fabric AETHERIUM Texturas 3D**: no es solamente un almacén de PNG.
+
+## Mod cliente
+
+- Minecraft 1.21.4, Java 21, Fabric Loader y Fabric API.
+- GeckoLib para modelos articulados y animaciones.
+- El cliente representa modelos, texturas, animaciones y efectos; Paper conserva la autoridad sobre IA, combate, facciones, atributos e identidad.
+- La instalación es opcional para cada jugador. El servidor no necesita Fabric.
+- GitHub Actions compila el JAR del cliente y publica el artefacto de cada build.
 
 ## Clasificación de contenido
 
@@ -33,9 +41,17 @@ Cada entidad debe tener, cuando corresponda:
 6. Conservar autoría y licencia de cada recurso externo.
 7. Estados: `concept`, `modeling`, `texturing`, `integrating`, `in_game_verified`.
 
-## Primer recurso integrado
+## Primer recurso piloto
 
-El Zorrito Susurrante de Jade se incorpora como piloto de referencia. Su arte original y sus archivos GeckoLib se copian desde Aetherium-bestiario; esta biblioteca será la fuente central de assets 3D a partir de ahora. La integración final en cliente/servidor se valida en el repositorio de runtime, no solo por la presencia de archivos aquí.
+El Zorrito Susurrante de Jade es la primera entidad del catálogo. Su geometría, animación y textura se empaquetan desde `creatures/animals/jade_whisperfox/` hacia los recursos del mod cliente durante el build. EÓNARIS utilizará su ID estable para enlazar descubrimientos y ficha.
+
+## Filosofía visual
+
+El objetivo es un **Minecraft 3D mejorado**, no realismo ajeno al juego: siluetas cúbicas legibles, pixel-art UV, volúmenes y articulaciones expresivas, materiales con detalle y animaciones fluidas. Los modelos no deben parecer personajes lisos importados de otro estilo.
+
+## Estado de implementación
+
+La rama `feature/fabric-visual-client-foundation` crea la base Gradle/Fabric y el empaquetado del primer set de recursos. El registro del renderer GeckoLib, la sincronización de identidad Paper→cliente, la integración completa con EÓNARIS y las pruebas dentro de Minecraft siguen siendo hitos pendientes. No marcar entidades como `in_game_verified` hasta probarlas en juego.
 
 ## Próximas familias
 
