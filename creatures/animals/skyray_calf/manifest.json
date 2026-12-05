@@ -1,0 +1,19 @@
+{
+  "id": "aetherium:skyray_calf",
+  "display_name": "Cría de Skyray",
+  "category": "creature",
+  "group": "juvenile",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/skyray_calf.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "not_implemented",
+  "status": "modeling",
+  "variants": [],
+  "notes": "Independent juvenile proportions and rig: rounder disc, shorter fin span and tail. Not a mount and not a runtime entity yet.",
+  "texture_generation": "tools/generate_skyray_atlas.py"
+}
