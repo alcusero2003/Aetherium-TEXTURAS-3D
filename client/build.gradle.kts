@@ -31,7 +31,7 @@ val generateAudioAssets = tasks.register<Exec>("generateAudioAssets") {
 
 tasks.processResources {
     dependsOn(generateAudioAssets)
-    from(layout.buildDirectory.dir("generated/audio-resources"))
+    from(layout.buildDirectory.dir("generated/audio-resources"))\n    from(layout.buildDirectory.dir("generated/solaryn-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
