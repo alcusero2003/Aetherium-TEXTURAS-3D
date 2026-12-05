@@ -21,7 +21,7 @@
       "group": "mounts",
       "kind": "mount",
       "visual_state": "texturing",
-      "renderer": "species_gated_geckolib_horse_renderer_registered_paper_paso_del_alba_synced_pending_game_validation",
+      "renderer": "species_gated_geckolib_horse_renderer_registered_paper_paso_del_alba_persisted_and_late_tracker_synced_pending_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
