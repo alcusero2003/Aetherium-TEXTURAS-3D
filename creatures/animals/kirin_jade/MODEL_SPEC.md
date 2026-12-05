@@ -1,6 +1,6 @@
 # Kirin de Jade — especificación de modelo anime 3D Minecraft
 
-Estado: `concept`. Este documento es una guía de producción; todavía no representa un modelo GeckoLib terminado ni una criatura disponible en el juego.
+Estado: `texturing`. Existe un blockout geométrico, atlas inicial y clips prototipo en el repositorio. Esta especificación sigue siendo la guía de aprobación; no representa un modelo GeckoLib terminado ni una criatura disponible en el juego.
 
 ## Identidad visual
 - Guardián/montura de los bosques de jade, elegante y poderoso, con lectura inmediata a escala normal de Minecraft.
