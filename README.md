@@ -51,7 +51,7 @@ El objetivo es un **Minecraft 3D mejorado**, no realismo ajeno al juego: silueta
 
 ## Estado de implementación
 
-La rama `feature/fabric-visual-client-foundation` crea la base Gradle/Fabric y el empaquetado del primer set de recursos. El registro del renderer GeckoLib, la sincronización de identidad Paper→cliente, la integración completa con EÓNARIS y las pruebas dentro de Minecraft siguen siendo hitos pendientes. No marcar entidades como `in_game_verified` hasta probarlas en juego.
+La rama `feature/fabric-visual-client-foundation` ya registra el renderer GeckoLib del Zorrito, sincroniza identidad/conducta desde Paper, genera cinco cues OGG originales durante el build y presenta un lector inicial de EÓNARIS accesible con J. El lector aún no está conectado al progreso completo por jugador ni al catálogo entero. No marcar entidades como `in_game_verified` hasta probarlas en juego; siguen pendientes las pruebas reales de render, animaciones, audio y multiplayer.
 
 ## Próximas familias
 
