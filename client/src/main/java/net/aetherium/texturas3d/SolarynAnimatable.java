@@ -17,6 +17,8 @@ public final class SolarynAnimatable implements GeoReplacedEntity {
     private static final RawAnimation GALLOP = RawAnimation.begin().thenLoop("animation.solaryn.gallop");
     private static final RawAnimation REAR = RawAnimation.begin().thenPlayAndHold("animation.solaryn.rear");
     private static final RawAnimation REST = RawAnimation.begin().thenPlayAndHold("animation.solaryn.rest");
+    private static final RawAnimation LOOK = RawAnimation.begin().thenPlayAndHold("animation.solaryn.look");
+    private static final RawAnimation DAWN_STEP = RawAnimation.begin().thenPlayAndHold("animation.solaryn.dawn_step");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     @Override
@@ -27,7 +29,11 @@ public final class SolarynAnimatable implements GeoReplacedEntity {
 
             String behavior = AetheriumTexturas3DClient.ENTITY_BEHAVIOR.get(horse.getUuid());
             if ("rest".equals(behavior)) return state.setAndContinue(REST);
+            if ("look".equals(behavior)) return state.setAndContinue(LOOK);
+            if ("dawn_step".equals(behavior)) return state.setAndContinue(DAWN_STEP);
             if ("alert".equals(behavior)) return state.setAndContinue(REAR);
+            if ("gallop".equals(behavior)) return state.setAndContinue(GALLOP);
+            if ("walk".equals(behavior)) return state.setAndContinue(WALK);
             if (!horse.isOnGround()) return state.setAndContinue(GALLOP);
             if (state.isMoving()) return state.setAndContinue(horse.getVelocity().horizontalLengthSquared() > 0.12
                     ? GALLOP : WALK);
