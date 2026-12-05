@@ -64,6 +64,18 @@ val generateUmbrafangAtlas = tasks.register<Exec>("generateUmbrafangAtlas") {
     )
 }
 
+
+val generateVanillaHostileBatch = tasks.register<Exec>("generateVanillaHostileBatch") {
+    val outputDirectory = layout.buildDirectory.dir("generated/vanilla-hostile-resources")
+    inputs.file(rootProject.file("tools/generate_vanilla_hostile_batch.py"))
+    outputs.dir(outputDirectory)
+    commandLine(
+        "python3",
+        rootProject.file("tools/generate_vanilla_hostile_batch.py").absolutePath,
+        outputDirectory.get().asFile.absolutePath
+    )
+}
+
 val generateSkyrayAtlas = tasks.register<Exec>("generateSkyrayAtlas") {
     val outputDirectory = layout.buildDirectory.dir("generated/skyray-resources")
     inputs.file(rootProject.file("tools/generate_skyray_atlas.py"))
@@ -86,13 +98,14 @@ val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
 }
 
 tasks.processResources {
-    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas, generateSkyrayAtlas)
+    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas, generateSkyrayAtlas, generateVanillaHostileBatch)
     from(layout.buildDirectory.dir("generated/audio-resources"))
     from(layout.buildDirectory.dir("generated/solaryn-resources"))
     from(layout.buildDirectory.dir("generated/jade-whisperfox-resources"))
     from(layout.buildDirectory.dir("generated/kirin-jade-resources"))
     from(layout.buildDirectory.dir("generated/umbrafang-resources"))
     from(layout.buildDirectory.dir("generated/skyray-resources"))
+    from(layout.buildDirectory.dir("generated/vanilla-hostile-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
