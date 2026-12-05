@@ -10,6 +10,7 @@ Este plan cubre todas las entidades ya creadas y todas las futuras incorporacion
 |---|---|---|---|---|---|
 | `aetherium:jade_whisperfox` | Fauna neutral | 20 huesos / 42 cubos | Atlas 128×128; requiere repintado de contraste y rostro | 6 clips; referencias de huesos verificadas estáticamente | `texturing` |
 | `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas 128×128; requiere más contraste de jade y separación de materiales | 7 clips; referencias de huesos verificadas estáticamente |
+| `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`
 
 Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales.
 
@@ -96,4 +97,4 @@ Esta oleada es el plan de producción acordado; no implica que las entidades aú
 
 ## Solaryn — primera incorporación de la oleada
 
-Solaryn ya tiene geometría inicial de 24 huesos, siete clips GeckoLib prototipo y atlas procedural 128×128 generado durante el build. El renderer Fabric está registrado con compuerta por UUID/identidad Paper; el piloto Paper crea la identidad y aparición de la montura. La compilación Fabric y la subida del artefacto pasaron en commit `f78f1aa35d1a60274192e340ed1cfbdd9a4cb4b3`. Pendientes: revisión visual real en Blockbench, completar comportamiento y vínculo EÓNARIS, comprobar recursos dentro del JAR y probar en Minecraft 1.21.4 con clientes Fabric y vanilla. No marcarlo como `in_game_verified` todavía.
+Solaryn ya tiene geometría inicial de 24 huesos, siete clips GeckoLib prototipo y atlas procedural 128×128 generado durante el build. El renderer Fabric está registrado con compuerta por UUID/identidad Paper; Paper sincroniza estados `idle`, `walk`, `gallop` y `look` al grupo de clientes que rastrea la montura, mientras Fabric controla sus clips. `dawn_step` tiene controlador cliente, pero aún no se activa desde Paper: falta la habilidad con coste/cooldown autoritativos. La compilación Fabric, verificación de recursos empaquetados y subida del artefacto pasaron en commit `14996d83c20c654439cc398a027098b3a7c1d1ff`; el plugin Paper y su artefacto también pasaron en commit `1cc2c2b267247f0eff7dc88c9f96219ae0d67cdd`. Pendientes: revisión visual real en Blockbench, completar comportamiento y vínculo EÓNARIS, implementar la habilidad Paso del Alba y probar en Minecraft 1.21.4 con clientes Fabric y vanilla. No marcarlo como `in_game_verified` todavía.
