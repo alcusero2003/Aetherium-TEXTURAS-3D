@@ -7,7 +7,6 @@ import net.minecraft.client.render.entity.HorseEntityRenderer;
 import net.minecraft.client.render.entity.state.HorseEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.passive.HorseEntity;
-import net.minecraft.util.Identifier;
 import software.bernie.geckolib.renderer.GeoReplacedEntityRenderer;
 
 import java.util.UUID;
@@ -50,11 +49,6 @@ public final class SolarynRenderer extends EntityRenderer<HorseEntity, SolarynRe
             return;
         }
         vanillaRenderer.render(state, matrices, consumers, light);
-    }
-
-    @Override
-    public Identifier getTexture(SolarynRenderState state) {
-        return vanillaRenderer.getTexture(state);
     }
 
     public static final class SolarynRenderState extends HorseEntityRenderState {
