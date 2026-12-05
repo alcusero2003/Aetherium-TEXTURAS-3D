@@ -3,13 +3,27 @@
   "namespace": "aetherium_texturas_3d",
   "transport_channel": "aetherium:entity_audio",
   "status": "event_transport_wired_audio_assets_pending",
-  "events": [
-    { "id": "jade_whisperfox.breath", "file": "jade_whisperfox_breath.ogg", "trigger": "idle_cooldown" },
-    { "id": "jade_whisperfox.sniff", "file": "jade_whisperfox_sniff.ogg", "trigger": "bamboo_investigation" },
-    { "id": "jade_whisperfox.call", "file": "jade_whisperfox_call.ogg", "trigger": "rare_safe_ambient" },
-    { "id": "jade_whisperfox.forage", "file": "jade_whisperfox_forage.ogg", "trigger": "seed_collected" },
-    { "id": "jade_whisperfox.alert", "file": "jade_whisperfox_alert.ogg", "trigger": "danger_transition" }
-  ],
   "playback_enabled": false,
-  "note": "Do not register sounds.json or claim original audio until all five licensed original OGG files are committed and decoded successfully."
+  "audio_format": {
+    "container": "OGG Vorbis",
+    "channels": "mono",
+    "sample_rate_hz": 44100,
+    "peak_target_dbfs": -3,
+    "normalization": "consistent perceived loudness; avoid hard limiting"
+  },
+  "events": [
+    { "id": "jade_whisperfox.breath", "file": "jade_whisperfox_breath.ogg", "trigger": "rest_transition", "target_duration_seconds": "1.0-2.0", "cooldown_ticks": 2400, "priority": 1 },
+    { "id": "jade_whisperfox.sniff", "file": "jade_whisperfox_sniff.ogg", "trigger": "sniff_transition", "target_duration_seconds": "0.35-0.8", "cooldown_ticks": 160, "priority": 2 },
+    { "id": "jade_whisperfox.call", "file": "jade_whisperfox_call.ogg", "trigger": "rare_safe_ambient", "target_duration_seconds": "1.0-2.5", "cooldown_ticks": 2400, "priority": 1 },
+    { "id": "jade_whisperfox.forage", "file": "jade_whisperfox_forage.ogg", "trigger": "seed_collected", "target_duration_seconds": "0.4-1.0", "cooldown_ticks": 1200, "priority": 3 },
+    { "id": "jade_whisperfox.alert", "file": "jade_whisperfox_alert.ogg", "trigger": "alert_transition", "target_duration_seconds": "0.5-1.2", "cooldown_ticks": 200, "priority": 4 }
+  ],
+  "mixing": {
+    "positional": true,
+    "max_distance_blocks": 24,
+    "attenuation": "linear_or_minecraft_default",
+    "suppress_lower_priority_when_alert": true,
+    "deduplicate_by_entity_and_event": true
+  },
+  "note": "Do not register sounds.json or claim original audio until the five original, licensed OGG files are committed and decoded successfully."
 }
