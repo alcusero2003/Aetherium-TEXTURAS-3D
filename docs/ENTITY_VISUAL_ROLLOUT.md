@@ -9,10 +9,10 @@ Este plan cubre todas las entidades ya creadas y todas las futuras incorporacion
 | ID | Tipo | Geometría | Textura | Animaciones | Estado honesto |
 |---|---|---|---|---|---|
 | `aetherium:jade_whisperfox` | Fauna neutral | 20 huesos / 42 cubos | Atlas 128×128; requiere repintado de contraste y rostro | 6 clips; referencias de huesos verificadas estáticamente | `texturing` |
-| `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas base 128×128 con pase generado de cuerno, melena, pezuñas, ojos y mejillas; pendiente revisión visual | 7 clips; modelo/animatable y ruta GeckoLib sobre caballo registrados, esperando identidad Paper | `integrating` |
+| `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas base 128×128; pendiente revisión visual/material | 7 clips; modelo/animatable y ruta GeckoLib sobre caballo registrados; piloto Paper y species_id integrados | `integrating` |
 | `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`\n| `aetherium:umbrafang` | Montura lupina neutral | 27 huesos / 30 cubos | Atlas procedural 128×128 carbón/violeta/plata, ojos carmesí | 6 clips: idle, walk, gallop, look, howl, pounce; renderer WolfEntity registrado con compuerta por UUID | `integrating`
 
-Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales. Umbrafang tiene ahora blockout, atlas generado, animaciones empaquetadas y renderer Fabric registrado con compuerta por identidad; el piloto Paper aún no envía su species_id.
+Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales. Umbrafang ya tiene blockout, atlas, animaciones y renderer Fabric species-gated; el piloto Paper envía su species_id y habilita el controlador de montura. Solaryn y Kirin también cuentan con identidad Paper integrada.
 
 ## Orden de producción
 
@@ -58,7 +58,7 @@ Cada carpeta de entidad debe contener, según corresponda:
 
 ## Umbrafang — primer lote de producción
 
-Umbrafang inicia su fase de modelado/texturizado con un rig lupino propio de 26 huesos y 27 cubos, seis clips (idle, walk, gallop, look, howl y pounce) y un atlas procedural 128×128 con materiales carbón, violeta eclipse, plata lunar y ojos carmesí. El build empaqueta la geometría, animaciones y atlas generado. El renderer Fabric y la identidad Paper todavía no están implementados; falta revisión visual real en Blockbench y pruebas en Minecraft.
+Umbrafang tiene un rig lupino de 27 huesos y 30 cubos, seis clips (idle, walk, gallop, look, howl y pounce) y un atlas procedural 128×128 con materiales carbón, violeta eclipse, plata lunar y ojos carmesí. Su renderer Fabric se activa solo con la identidad Paper de la especie. El piloto Paper incluye montura, movimiento, stamina persistente, pounce y howl sincronizado. Faltan revisión visual real en Blockbench y pruebas en Minecraft.
 
 ## No declarar terminado
 
@@ -101,7 +101,7 @@ Esta oleada es el plan de producción acordado; no implica que las entidades aú
 
 ## Solaryn — primera incorporación de la oleada
 
-Solaryn ya tiene geometría inicial de 24 huesos, siete clips GeckoLib prototipo y atlas procedural 128×128 generado durante el build. El renderer Fabric está registrado con compuerta por UUID/identidad Paper; Paper sincroniza estados `idle`, `walk`, `gallop` y `look` al grupo de clientes que rastrea la montura, mientras Fabric controla sus clips. `dawn_step` tiene controlador cliente, pero aún no se activa desde Paper: falta la habilidad con coste/cooldown autoritativos. La compilación Fabric, verificación de recursos empaquetados y subida del artefacto pasaron en commit `14996d83c20c654439cc398a027098b3a7c1d1ff`; el plugin Paper y su artefacto también pasaron en commit `1cc2c2b267247f0eff7dc88c9f96219ae0d67cdd`. Pendientes: revisión visual real en Blockbench, completar comportamiento y vínculo EÓNARIS, implementar la habilidad Paso del Alba y probar en Minecraft 1.21.4 con clientes Fabric y vanilla. No marcarlo como `in_game_verified` todavía.
+Solaryn tiene geometría inicial de 24 huesos, siete clips GeckoLib y atlas procedural 128×128 con UV alineadas a las islas de los cubos. El renderer Fabric está registrado con compuerta por UUID/identidad Paper. Paper controla Paso del Alba con validación de montura/propietario, coste de energía y cooldown; persiste el gasto inmediatamente y sincroniza `dawn_step` a jugadores que comienzan a rastrear la montura durante el efecto. Pendientes: revisión visual real en Blockbench, pivotes/costuras y pruebas en Minecraft 1.21.4 con clientes Fabric y vanilla. No marcarlo como `in_game_verified` todavía.
 
 
 ## Estado corregido de integraciones — 2026-12-05 (fuente vigente)
