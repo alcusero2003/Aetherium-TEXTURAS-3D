@@ -36,3 +36,7 @@ Paper aplica la aceleración y emite partículas/sonido; el estado semántico `d
 
 ## Atlas pass — 2026-12-05
 The procedural atlas generator now uses the actual UV anchors and cuboid-net dimensions from `model.geo.json`, including the separate horn tip, muzzle, mane, tail flame, hooves, cheeks, eyes and chest emblem. The coat uses stepped ivory/warm-shadow planes with grouped fur marks; the sunrise mane and crest use a darker root, amber midtones and small pale-gold highlights. The amber eyes now have a dark upper lash, pupil and square catchlight. This is still a generated first pass: inspect the rendered faces and UV seams in Blockbench before approving it.
+
+
+## Animation pass — 2026-12-05
+Walk and gallop now articulate neck, head, ears, tail and flame tuft in addition to the leg cycle and body bounce. `dawn_step` now has a short forward body lunge, head/neck follow-through, foreleg tuck, hind-leg push, mane sweep and tail counter-swing, while the horn and sun emblem retain their accent motion. Static animation validation passed on commit `e9db9ef6e2aa1dfd3d33e637c72c5304ab656729`; the Fabric build and JAR packaging are still being checked. The clips still require in-game timing and pivot review.
