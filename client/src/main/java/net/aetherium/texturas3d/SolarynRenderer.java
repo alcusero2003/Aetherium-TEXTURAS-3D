@@ -9,16 +9,14 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.passive.HorseEntity;
 import software.bernie.geckolib.renderer.GeoReplacedEntityRenderer;
 
-import java.util.UUID;
-
 /**
- * Composes the vanilla horse renderer with the Solaryn GeckoLib renderer.
- * Ordinary horses always use the vanilla delegate; only Paper-identified
- * Solaryn entities receive the custom visual.
+ * Shares the vanilla horse renderer registration while routing only Paper-identified
+ * UUIDs to their species-specific GeckoLib model. Ordinary horses remain vanilla.
  */
-public final class SolarynRenderer extends EntityRenderer<HorseEntity, SolarynRenderer.SolarynRenderState> {
+public final class SolarynRenderer extends EntityRenderer<HorseEntity, SolarynRenderer.MountRenderState> {
     private final HorseEntityRenderer vanillaRenderer;
     private final GeoReplacedEntityRenderer<HorseEntity, SolarynAnimatable> solarynRenderer;
+    private final GeoReplacedEntityRenderer<HorseEntity, KirinJadeAnimatable> kirinRenderer;
 
     public SolarynRenderer(EntityRendererFactory.Context context) {
         super(context);
@@ -26,32 +24,35 @@ public final class SolarynRenderer extends EntityRenderer<HorseEntity, SolarynRe
         this.solarynRenderer = new GeoReplacedEntityRenderer<>(
                 context, new SolarynModel(), new SolarynAnimatable());
         this.solarynRenderer.withScale(1.05f);
+        this.kirinRenderer = new GeoReplacedEntityRenderer<>(
+                context, new KirinJadeModel(), new KirinJadeAnimatable());
+        this.kirinRenderer.withScale(1.08f);
     }
 
-    @Override
-    public SolarynRenderState createRenderState() {
-        return new SolarynRenderState();
-    }
+    @Override public MountRenderState createRenderState() { return new MountRenderState(); }
 
     @Override
-    public void updateRenderState(HorseEntity entity, SolarynRenderState state, float tickDelta) {
+    public void updateRenderState(HorseEntity entity, MountRenderState state, float tickDelta) {
         vanillaRenderer.updateRenderState(entity, state, tickDelta);
-        UUID uuid = entity.getUuid();
-        state.solaryn = AetheriumTexturas3DClient.SOLARYN.equals(
-                AetheriumTexturas3DClient.ENTITY_SPECIES.get(uuid));
+        String species = AetheriumTexturas3DClient.ENTITY_SPECIES.get(entity.getUuid());
+        state.species = species == null ? "" : species;
     }
 
     @Override
-    public void render(SolarynRenderState state, MatrixStack matrices,
+    public void render(MountRenderState state, MatrixStack matrices,
                        VertexConsumerProvider consumers, int light) {
-        if (state.solaryn) {
+        if (AetheriumTexturas3DClient.SOLARYN.equals(state.species)) {
             solarynRenderer.render(state, matrices, consumers, light);
+            return;
+        }
+        if (AetheriumTexturas3DClient.KIRIN_JADE.equals(state.species)) {
+            kirinRenderer.render(state, matrices, consumers, light);
             return;
         }
         vanillaRenderer.render(state, matrices, consumers, light);
     }
 
-    public static final class SolarynRenderState extends HorseEntityRenderState {
-        private boolean solaryn;
+    public static final class MountRenderState extends HorseEntityRenderState {
+        private String species = "";
     }
 }
