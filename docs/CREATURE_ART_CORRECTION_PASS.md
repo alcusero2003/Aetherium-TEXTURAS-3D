@@ -57,4 +57,4 @@ El atlas se ve demasiado pálido: marfil domina y las superficies de jade ocupan
 7. Prueba GeckoLib dentro de Minecraft 1.21.4 antes de marcar in_game_verified.
 
 ## Estado actual
-Este pase está definido, pero no se ha sustituido ningún PNG con una pintura nueva ni se ha validado visualmente en Blockbench. No presentar estas tareas como arte ya aplicado.
+El primer subpaso de pintura del Zorrito ya está automatizado: `tools/generate_jade_whisperfox_atlas.py` conserva el atlas base y pinta las dos islas UV `anime_eyes` (8×8 cada una) con borde mineral, esclerótica marfil, iris jade por capas, pupila y brillos pixelados. El script se ejecuta durante `processResources` y el PNG generado se empaqueta en el JAR. Esto corrige únicamente los ojos; no equivale al repintado completo del pelaje, placas dorsales y colas. El Kirin sigue pendiente de repintado de contraste. No se ha validado visualmente en Blockbench ni dentro de Minecraft.
