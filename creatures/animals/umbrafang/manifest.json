@@ -11,11 +11,11 @@
     128,
     128
   ],
-  "renderer": "GeckoLib",
-  "status": "texturing",
+  "renderer": "GeckoLib species-gated WolfEntity renderer",
+  "status": "integrating",
   "variants": [
     "eclipse_moon",
     "ashen_moon"
   ],
-  "notes": "Primer blockout de montura lupina con silueta de lobo de patas largas, pecho facetado, melena eclipse, tres segmentos de cola y sigilo lunar. Incluye clips idle/walk/gallop/look/howl/pounce y atlas procedural de carbón, violeta nocturno, plata lunar y ojos carmesí. Es una base de producción para revisar en Blockbench; todavía no tiene renderer Fabric registrado, identidad Paper runtime ni validación en juego."
+  "notes": "Blockout lupino de 27 huesos y 30 cubos, seis clips y atlas procedural 128x128. Renderer Fabric registrado sobre WolfEntity y limitado a UUIDs identificados por Paper como aetherium:umbrafang; hasta que Paper envíe esa identidad, los lobos vanilla conservan su renderer vanilla. Paper runtime, gameplay de montura, revisión Blockbench e integración en juego siguen pendientes."
 }
