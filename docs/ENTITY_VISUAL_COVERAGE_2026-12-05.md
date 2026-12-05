@@ -1,0 +1,54 @@
+# Cobertura visual del catálogo AETHERIUM — corte 2026-12-05
+
+Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `feature/jade-whisperfox-paper-pilot`. Ese archivo declara `design_only_not_implemented`; sus entradas son diseños de especies, no mobs runtime ya implementados.
+
+## Resumen de cobertura comprobada
+
+| Recurso | Estado de evidencia |
+|---|---|
+| Zorrito Susurrante de Jade | Assets de geometría, atlas y animación en repositorio de texturas; renderer piloto Fabric; requiere acabado visual y pruebas en juego |
+| Kirin de Jade | Blockout de geometría, atlas y clips prototipo; no hay renderer runtime confirmado; requiere revisión visual y de animaciones |
+| Otras 18 especies del catálogo de Bestiario | Diseño narrativo; todavía no deben contarse como modelos/skins runtime de este repositorio |
+
+## Monturas — 10 diseños
+
+| ID | Nombre | Dirección visual que debe guiar el futuro modelo | Estado de assets en este repo |
+|---|---|---|---|
+| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `concept` — sin carpeta de modelo |
+| `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `texturing` — blockout y atlas existentes; revisión pendiente |
+| `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `concept` — sin carpeta de modelo |
+| `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `concept` — sin carpeta de modelo |
+| `aetherium:drakeling_onyx` | Dracónido Ónice | Dragón joven compacto, placas de obsidiana, membranas facetadas y vapor como efecto contextual | `concept` — sin carpeta de modelo |
+| `aetherium:mossback` | Mossback, Coloso Musgoso | Cuadrúpedo robusto, caparazón de tierra en capas, musgo y pequeñas plantas como piezas separadas | `concept` — sin carpeta de modelo |
+| `aetherium:mirrordeer` | Ciervo Espejo | Ciervo esbelto con astas cristalinas facetadas y placas reflectantes en tonos fríos | `concept` — sin carpeta de modelo |
+| `aetherium:thunderstag` | Astado del Trueno | Cérvido atlético, cuernos ramificados de piedra tormentosa y líneas eléctricas solo en habilidades | `concept` — sin carpeta de modelo |
+| `aetherium:abyssal_seahorse` | Hipocampo Abisal | Silueta vertical marina, placas de escama, aletas articuladas y bioluminiscencia puntual | `concept` — sin carpeta de modelo |
+| `aetherium:clockwork_griffin` | Grifo de Bronce Astral | Grifo mecánico orgánico, pecho emplumado por capas, alas articuladas y uniones de bronce envejecido | `concept` — sin carpeta de modelo |
+
+## Hostiles — 10 diseños
+
+| ID | Nombre | Dirección visual que debe guiar el futuro modelo | Estado de assets en este repo |
+|---|---|---|---|
+| `aetherium:the_hollow_choir` | El Coro Hueco | Figura coral de varias máscaras y capas flotantes rígidas; animación sincronizada y silueta reconocible | `concept` — sin carpeta de modelo |
+| `aetherium:veil_stalker` | Acechante del Velo | Depredador bajo, extremidades largas segmentadas y manto de placas oscuras | `concept` — sin carpeta de modelo |
+| `aetherium:starved_oracle` | Oráculo Hambriento | Humanoide delgado, vestiduras por capas, rostro parcialmente velado y reliquias flotantes | `concept` — sin carpeta de modelo |
+| `aetherium:riftmaw` | Fauces de la Grieta | Bestia pesada con mandíbula exagerada, placas fracturadas y grietas internas controladas | `concept` — sin carpeta de modelo |
+| `aetherium:ashen_colossus` | Coloso de Ceniza | Gigante de roca y ceniza con grandes planos de armadura mineral y juntas incandescentes puntuales | `concept` — sin carpeta de modelo |
+| `aetherium:moonless_matron` | Matriarca Sin Luna | Arácnido espectral con abdomen segmentado, patas articuladas y velo textil oscuro | `concept` — sin carpeta de modelo |
+| `aetherium:coral_wraith` | Espectro Coralino | Espíritu marino de coral duro y tejido translúcido por capas; paleta coral y azul abisal | `concept` — sin carpeta de modelo |
+| `aetherium:iron_psalmist` | Salmista de Hierro | Caballero ritual de placas de hierro, máscara y símbolos grabados; metal con desgaste direccional | `concept` — sin carpeta de modelo |
+| `aetherium:many_eyed_pilgrim` | Peregrino de los Mil Ojos | Entidad encapuchada con ojos repartidos en placas separadas, no como ruido pegado a una textura | `concept` — sin carpeta de modelo |
+| `aetherium:worldscar_titan` | Titán de la Cicatriz | Jefe colosal con anatomía por grandes bloques, cicatrices minerales y piezas destructibles como sistema aparte | `concept` — sin carpeta de modelo |
+
+## Orden de implementación recomendado
+
+1. Terminar el Zorrito y estabilizar el pipeline completo de atlas → Blockbench → GeckoLib → Minecraft.
+2. Terminar el Kirin como segunda criatura y convertirlo en referencia de monturas.
+3. Crear Solaryn y Umbrafang para probar variación fuerte de anatomía y materiales.
+4. Crear Skyray y Dracónido Ónice para validar rigs de vuelo y alas.
+5. Continuar con Mossback, Ciervo Espejo, Astado del Trueno, Hipocampo Abisal y Grifo de Bronce Astral.
+6. Abordar hostiles por complejidad: Acechante del Velo, Fauces de la Grieta, Salmista de Hierro, Espectro Coralino y luego los jefes de gran escala.
+
+## Regla de honestidad de producción
+
+Un nombre en `species-v1.json` no implica que exista una entidad de juego. Una carpeta de diseño no implica que exista un modelo. Un PNG no demuestra UV correctas. Un build verde no demuestra aspecto correcto. Cada fila cambia de `concept` solo cuando se agregan assets reales; solo pasa a `in_game_verified` tras revisión Blockbench y prueba en Minecraft 1.21.4 con al menos dos clientes.
