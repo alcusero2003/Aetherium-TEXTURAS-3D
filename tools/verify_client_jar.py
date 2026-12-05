@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Fail the client build if critical creature assets are missing from the distributable JAR."""
+from pathlib import Path
+import sys
+import zipfile
+from PIL import Image
+from io import BytesIO
+
+jars = sorted(Path("client/build/libs").glob("*.jar"))
+if not jars:
+    raise SystemExit("No distributable client JAR found")
+
+required = {
+    "fabric.mod.json",
+    "assets/aetherium_texturas_3d/geo/jade_whisperfox.geo.json",
+    "assets/aetherium_texturas_3d/animations/jade_whisperfox.animation.json",
+    "assets/aetherium_texturas_3d/textures/entity/jade_whisperfox.png",
+    "assets/aetherium_texturas_3d/geo/solaryn.geo.json",
+    "assets/aetherium_texturas_3d/animations/solaryn.animation.json",
+    "assets/aetherium_texturas_3d/textures/entity/solaryn.png",
+}
+
+for jar in jars:
+    with zipfile.ZipFile(jar) as archive:
+        names = set(archive.namelist())
+        missing = sorted(required - names)
+        if missing:
+            raise SystemExit(f"{jar.name}: missing required resources: " + ", ".join(missing))
+        for texture in (
+            "assets/aetherium_texturas_3d/textures/entity/jade_whisperfox.png",
+            "assets/aetherium_texturas_3d/textures/entity/solaryn.png",
+        ):
+            image = Image.open(BytesIO(archive.read(texture)))
+            image.verify()
+            image = Image.open(BytesIO(archive.read(texture)))
+            if image.width < 64 or image.height < 64:
+                raise SystemExit(f"{jar.name}: texture unexpectedly small: {texture} ({image.size})")
+            print(f"OK texture {texture}: {image.width}x{image.height}")
+        print(f"OK packaged resources: {jar}")
+print("Client JAR resource verification passed.")
