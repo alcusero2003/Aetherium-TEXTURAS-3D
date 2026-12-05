@@ -9,7 +9,7 @@ Este plan cubre todas las entidades ya creadas y todas las futuras incorporacion
 | ID | Tipo | Geometría | Textura | Animaciones | Estado honesto |
 |---|---|---|---|---|---|
 | `aetherium:jade_whisperfox` | Fauna neutral | 20 huesos / 42 cubos | Atlas 128×128; requiere repintado de contraste y rostro | 6 clips; referencias de huesos verificadas estáticamente | `texturing` |
-| `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas 128×128; requiere más contraste de jade y separación de materiales | 7 clips; referencias de huesos verificadas estáticamente |
+| `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas 128×128; requiere más contraste de jade y separación de materiales | 7 clips; referencias de huesos verificadas estáticamente | `texturing` |
 | `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 generado y empaquetado; pendiente aprobación visual | 7 clips; Paper sincroniza `idle`, `walk`, `gallop`, `look`; `dawn_step` tiene controlador cliente reservado | `texturing`
 
 Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales.
