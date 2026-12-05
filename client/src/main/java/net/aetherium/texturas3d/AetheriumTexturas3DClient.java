@@ -48,7 +48,11 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             if (payload.entityUuid() == null || payload.entityUuid().length() > 36 || !safeAudioEvent(payload.audioEvent())) return;
             try {
                 UUID uuid = payload.parsedUuid();
-                context.client().execute(() -> ENTITY_AUDIO_EVENTS.put(uuid, payload.audioEvent()));
+                context.client().execute(() -> {
+                    if (JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) {
+                        ENTITY_AUDIO_EVENTS.put(uuid, payload.audioEvent());
+                    }
+                });
             } catch (IllegalArgumentException ignored) { }
         });
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
