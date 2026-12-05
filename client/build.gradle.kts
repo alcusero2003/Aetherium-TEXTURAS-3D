@@ -20,6 +20,7 @@ java {
 }
 val generateAudioAssets = tasks.register<Exec>("generateAudioAssets") {
     val outputDirectory = layout.buildDirectory.dir("generated/audio-resources")
+    inputs.file(rootProject.file("tools/generate_audio.py"))
     outputs.dir(outputDirectory)
     commandLine(
         "python3",
