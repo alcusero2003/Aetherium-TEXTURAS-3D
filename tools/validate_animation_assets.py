@@ -13,6 +13,10 @@ ASSETS = [
      Path("creatures/animals/umbrafang/animations.animation.json")),
     (Path("creatures/animals/jade_whisperfox/model.geo.json"),
      Path("creatures/animals/jade_whisperfox/animations.animation.json")),
+    (Path("creatures/animals/skyray/model.geo.json"),
+     Path("creatures/animals/skyray/animations.animation.json")),
+    (Path("creatures/animals/skyray_calf/model.geo.json"),
+     Path("creatures/animals/skyray_calf/animations.animation.json")),
 ]
 
 def load(path):
