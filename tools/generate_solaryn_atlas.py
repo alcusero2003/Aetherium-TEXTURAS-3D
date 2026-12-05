@@ -73,44 +73,44 @@ def eye(box):
     draw.point((x0 + 1, y0 + 1), fill=EYE[4])
 
 # Main UV islands from model.geo.json. Keep each island's gutters transparent.
-shaded_patch((0, 0, 43, 18), COAT, "coat")          # torso
-shaded_patch((48, 0, 69, 10), CREAM, "coat")        # chest
-shaded_patch((0, 24, 25, 37), COAT, "coat")         # neck
+shaded_patch((0, 0, 47, 20), COAT, "coat")          # torso
+shaded_patch((48, 0, 71, 9), CREAM, "coat")        # chest
+shaded_patch((0, 24, 25, 38), COAT, "coat")         # neck
 shaded_patch((32, 24, 57, 35), CREAM, "coat")       # head
-shaded_patch((88, 24, 99, 30), FLAME, "coat")       # muzzle (actual UV)
-shaded_patch((104, 24, 113, 34), GOLD, "crest")     # solar horn
-shaded_patch((116, 24, 121, 30), GOLD, "crest")     # horn tip UV
+shaded_patch((88, 24, 101, 28), FLAME, "coat")       # muzzle (actual UV)
+shaded_patch((104, 24, 111, 30), GOLD, "crest")     # solar horn
+shaded_patch((116, 24, 119, 26), GOLD, "crest")     # horn tip UV
 
-shaded_patch((0, 44, 13, 52), COAT, "coat")         # left ear
-shaded_patch((16, 44, 29, 52), COAT, "coat")        # right ear
-shaded_patch((32, 44, 45, 52), COAT, "coat")        # front left leg
-shaded_patch((48, 44, 61, 52), COAT, "coat")        # front right leg
-shaded_patch((64, 44, 77, 52), COAT, "coat")        # back left leg
-shaded_patch((80, 44, 93, 52), COAT, "coat")        # back right leg
+shaded_patch((0, 44, 7, 49), COAT, "coat")         # left ear
+shaded_patch((16, 44, 23, 49), COAT, "coat")        # right ear
+shaded_patch((32, 44, 39, 51), COAT, "coat")        # front left leg
+shaded_patch((48, 44, 55, 51), COAT, "coat")        # front right leg
+shaded_patch((64, 44, 71, 51), COAT, "coat")        # back left leg
+shaded_patch((80, 44, 87, 51), COAT, "coat")        # back right leg
 
-shaded_patch((96, 44, 105, 48), HOOF, "hoof")
-shaded_patch((108, 44, 117, 48), HOOF, "hoof")
-shaded_patch((0, 56, 9, 60), HOOF, "hoof")
-shaded_patch((12, 56, 21, 60), HOOF, "hoof")
+shaded_patch((96, 44, 103, 46), HOOF, "hoof")
+shaded_patch((108, 44, 115, 46), HOOF, "hoof")
+shaded_patch((0, 56, 7, 58), HOOF, "hoof")
+shaded_patch((12, 56, 19, 58), HOOF, "hoof")
 
-shaded_patch((24, 56, 43, 62), GOLD, "mane")        # upper mane
-shaded_patch((48, 56, 65, 62), GOLD, "mane")        # second mane lock
-shaded_patch((72, 56, 83, 61), GOLD, "mane")        # chest mane (actual UV)
-shaded_patch((88, 56, 101, 62), CREAM, "coat")      # tail shaft
-shaded_patch((104, 56, 117, 64), FLAME, "flame")    # tail flame
-shaded_patch((120, 56, 125, 62), GOLD, "crest")     # flame tip UV
+shaded_patch((24, 56, 41, 62), GOLD, "mane")        # upper mane
+shaded_patch((48, 56, 63, 61), GOLD, "mane")        # second mane lock
+shaded_patch((72, 56, 87, 61), GOLD, "mane")        # chest mane (actual UV)
+shaded_patch((88, 56, 103, 63), CREAM, "coat")      # tail shaft
+shaded_patch((104, 56, 117, 61), FLAME, "flame")    # tail flame
+shaded_patch((120, 56, 127, 59), GOLD, "crest")     # flame tip UV
 
 # Facial features and emblem: eyes, cheek plates, sun sigil.
-eye((0, 72, 5, 75))
-eye((8, 72, 13, 75))
+eye((0, 72, 5, 74))
+eye((8, 72, 13, 74))
 shaded_patch((16, 72, 21, 75), FLAME, "coat")
 shaded_patch((24, 72, 29, 75), FLAME, "coat")
-shaded_patch((32, 72, 39, 76), GOLD, "crest")
+shaded_patch((32, 72, 38, 75), GOLD, "crest")
 
 # Controlled sunrise marbling: a few broken mineral veins on mane/crest only.
 # The ivory coat stays readable and does not become a noisy all-over pattern.
-for x0, y0, x1, y1 in ((24, 56, 43, 62), (48, 56, 65, 62),
-                       (104, 24, 113, 34), (104, 56, 117, 64)):
+for x0, y0, x1, y1 in ((24, 56, 41, 62), (48, 56, 63, 61),
+                       (104, 24, 111, 30), (104, 56, 117, 61)):
     for row in range(y0 + 2, y1, 3):
         start = x0 + 2 + ((row - y0) % 4)
         end = min(x1 - 1, start + max(2, (x1 - x0) // 3))
