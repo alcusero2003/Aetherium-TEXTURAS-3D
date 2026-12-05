@@ -58,3 +58,38 @@ Cada carpeta de entidad debe contener, según corresponda:
 ## No declarar terminado
 
 Un JSON válido, un PNG existente o un build verde no prueban calidad visual. Ninguna entidad cambia a `in_game_verified` sin capturas reales, revisión de UV, prueba de animaciones y comprobación dentro del juego.
+
+## Producción conjunta: oleada Solaryn y catálogo completo
+
+**Decisión de planificación:** al iniciar la fase de Solaryn, el trabajo pasa a una oleada coordinada. Solaryn no se desarrollará como entrega aislada: se sincronizarán en el mismo ciclo el Bestiario, los assets de criaturas y el mod cliente AETHERIUM-TEXTURAS-3D.
+
+### Alcance de la oleada
+
+- Recuperar e inventariar todas las entidades ya avanzadas, incluidos Zorrito Susurrante de Jade y Kirin de Jade, sin reiniciar su progreso ni duplicar recursos.
+- Incorporar Solaryn y las demás entidades pendientes del catálogo, además de las criaturas nuevas que se aprueben para AETHERIUM.
+- Cubrir monturas, animales domésticos y salvajes, neutrales, hostiles, jefes y entidades/NPCs que tengan representación visual propia.
+- Mantener un registro único por species_id para enlazar definición del Bestiario, geometría, atlas, animaciones, renderer y estado de integración.
+
+### Sincronización por entidad
+
+Cada entidad avanzará con una ficha común de seguimiento:
+
+1. Identidad, lore, comportamiento y requisitos de juego en el Bestiario.
+2. Diseño anatómico y silueta diferenciada.
+3. Geometría Blockbench/Bedrock JSON con jerarquía, pivotes y UV.
+4. Atlas pixel-art con materiales y paleta propios, estilo anime 3D dentro de Minecraft.
+5. Animaciones y sonidos correspondientes.
+6. Renderer y registro en el mod Fabric cliente.
+7. Identificación y sincronización con Paper mediante species_id/protocolo acordado.
+8. Fallback vanilla cuando el jugador no tenga el mod.
+9. Validación automática, revisión visual en Blockbench y prueba en Minecraft 1.21.4.
+
+### Reglas para evitar entregas incompletas
+
+- No dar por integrada una criatura solo porque exista en el JSON del Bestiario o porque compile su modelo.
+- No marcar in_game_verified sin prueba real en cliente y servidor.
+- Las entidades avanzadas conservan su estado real y se completan primero; las nuevas se incorporan en lotes paralelos, compartiendo el pipeline.
+- El mod cliente se actualiza en cada lote para que los modelos y renderers no queden atrasados respecto del Bestiario.
+- La oleada se entrega por lotes verificables, no como una promesa de que todo el catálogo estará terminado de una sola vez.
+
+Esta oleada es el plan de producción acordado; no implica que las entidades aún pendientes ya tengan modelos, texturas o renderers implementados.
