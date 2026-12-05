@@ -14,5 +14,5 @@
   "renderer": "GeckoLib",
   "status": "integrating",
   "variants": [],
-  "notes": "Blockout geometry, 128x128 atlas and seven GeckoLib clips are packaged. A species-gated KirinJadeModel/KirinJadeAnimatable client renderer has now been added to the shared horse renderer route; it only activates after Paper sends aetherium:kirin_jade for the entity UUID. Kirin is not yet spawnable: Paper identity pilot, UV/material review, Blockbench review and Minecraft in-game validation remain pending."
+  "notes": "Blockout geometry (20 bones, 24 cubes), 128x128 atlas and seven GeckoLib clips are packaged. KirinJadeModel/KirinJadeAnimatable is registered in the species-gated shared horse renderer route. The Paper KirinJadePilot supplies aetherium:kirin_jade identity and tracking data; the pilot spawn command is /eonariskirin spawn. UV/material approval, real Blockbench review and Minecraft 1.21.4 validation remain pending."
 }
