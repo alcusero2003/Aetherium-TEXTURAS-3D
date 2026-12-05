@@ -17,5 +17,5 @@
     "eclipse_moon",
     "ashen_moon"
   ],
-  "notes": "Blockout lupino de 27 huesos y 30 cubos, seis clips y atlas procedural 128x128. Renderer Fabric registrado sobre WolfEntity y limitado a UUIDs identificados por Paper como aetherium:umbrafang; hasta que Paper envíe esa identidad, los lobos vanilla conservan su renderer vanilla. Paper runtime, gameplay de montura, revisión Blockbench e integración en juego siguen pendientes."
+  "notes": "Lupine blockout (27 bones, 30 cubes), six clips and a procedural 128x128 atlas are packaged. The Fabric GeckoLib WolfEntity renderer is gated by UUID and Paper species identity. Paper UmbrafangPilot and /eonarisumbrafang spawn|info are implemented; the mount controller adds owner mounting, WASD movement, stamina persistence, pounce and synchronized howl. Blockbench visual review and Minecraft 1.21.4 validation remain pending."
 }
