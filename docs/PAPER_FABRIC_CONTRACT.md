@@ -49,7 +49,7 @@ El Zorrito Susurrante de Jade es la primera integración vertical. La conducta d
 
 - Paper assigns and persists `aetherium:solaryn` on the horse-backed pilot and sends the species identity when a player begins tracking it.
 - Fabric accepts the Solaryn species ID in the shared entity identity cache. The client does not decide ownership, taming, movement speed, stamina, cooldowns, collision or mount permissions.
-- The Solaryn GeckoLib model, animation carrier and renderer scaffold are now present in the client source. The geometry and animation JSON are packaged as runtime resources.
-- The renderer is deliberately **not registered yet**: the dedicated painted `solaryn.png` atlas is still missing. This prevents an untextured/pink-and-black mount from appearing for modded players.
-- After the atlas is reviewed, register the Horse renderer with a strict species-ID check; all ordinary horses must continue through the vanilla renderer.
+- The Solaryn GeckoLib model, animation carrier and renderer are present in the client source. The geometry, animation JSON and generated 128×128 pixel atlas are packaged as runtime resources.
+- The renderer is registered for vanilla horses but replaces the appearance only when the server-synced species ID is `aetherium:solaryn`. Every ordinary horse falls through to the vanilla renderer. The atlas is a deterministic procedural first pass, not final visual approval.
+- Review the generated atlas and UV seams in Blockbench and in-game; refine the paint before calling the Solaryn appearance final.
 - Until that activation, Solaryn remains fully rideable through Paper's vanilla horse representation. Fabric is optional and must never gate gameplay.
