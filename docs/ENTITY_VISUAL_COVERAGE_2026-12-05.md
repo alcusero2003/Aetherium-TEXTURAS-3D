@@ -93,3 +93,12 @@ Esta es una auditoría estática de JSON, no una inspección de Blockbench: no c
 - Atlas 128×128 para adulto y cría se genera en build mediante `tools/generate_skyray_atlas.py` y se empaqueta en el mod.
 - Validadores de geometría/UV y referencias de huesos/animaciones ahora incluyen ambas especies.
 - Estado de ambos: `modeling`. No hay renderer Fabric, runtime Paper ni validación in-game. Requiere revisión Blockbench, costuras/UV y prueba Minecraft 1.21.4 con clientes Fabric y vanilla.
+
+
+## Política corregida para criaturas vanilla — 2026-12-05
+
+La fauna y los mobs base de Minecraft no forman parte de las 40 especies personalizadas del bestiario AETHERIUM: son entidades normales del juego y conservan sus mecánicas sin recreación ni configuración desde cero. Solo se autoriza rediseño visual para cinco familias hostiles: zombis, esqueletos, creepers, arañas y ahogados. No se altera IA, atributos, hitboxes, navegación, ataques, efectos, drops ni tipos de entidad. El resto de criaturas vanilla conserva sus modelos y texturas originales.
+
+La implementación será visual-only en Fabric, con fallback vanilla para clientes sin el mod. Las variantes (husk, stray, bogged, wither skeleton y cave spider, entre otras enumeradas en la política) deben mantener sus diferencias funcionales. No se añaden como especies AETHERIUM ni como huevos del Zoológico. Fuente canónica: `data/vanilla-mob-visual-policy-v1.json`.
+
+Esta regla reemplaza cualquier indicación anterior que sugiera rediseñar todos los animales, fauna o mobs vanilla.
