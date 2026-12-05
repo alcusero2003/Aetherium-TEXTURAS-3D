@@ -1,0 +1,15 @@
+{
+  "species_id": "aetherium:jade_whisperfox",
+  "namespace": "aetherium_texturas_3d",
+  "transport_channel": "aetherium:entity_audio",
+  "status": "event_transport_wired_audio_assets_pending",
+  "events": [
+    { "id": "jade_whisperfox.breath", "file": "jade_whisperfox_breath.ogg", "trigger": "idle_cooldown" },
+    { "id": "jade_whisperfox.sniff", "file": "jade_whisperfox_sniff.ogg", "trigger": "bamboo_investigation" },
+    { "id": "jade_whisperfox.call", "file": "jade_whisperfox_call.ogg", "trigger": "rare_safe_ambient" },
+    { "id": "jade_whisperfox.forage", "file": "jade_whisperfox_forage.ogg", "trigger": "seed_collected" },
+    { "id": "jade_whisperfox.alert", "file": "jade_whisperfox_alert.ogg", "trigger": "danger_transition" }
+  ],
+  "playback_enabled": false,
+  "note": "Do not register sounds.json or claim original audio until all five licensed original OGG files are committed and decoded successfully."
+}
