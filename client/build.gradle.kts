@@ -64,6 +64,16 @@ val generateUmbrafangAtlas = tasks.register<Exec>("generateUmbrafangAtlas") {
     )
 }
 
+val generateSkyrayAtlas = tasks.register<Exec>("generateSkyrayAtlas") {
+    val outputDirectory = layout.buildDirectory.dir("generated/skyray-resources")
+    inputs.file(rootProject.file("tools/generate_skyray_atlas.py"))
+    outputs.dir(outputDirectory)
+    commandLine(
+        "python3",
+        rootProject.file("tools/generate_skyray_atlas.py").absolutePath,
+        outputDirectory.get().asFile.absolutePath
+    )
+}
 val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
     val outputDirectory = layout.buildDirectory.dir("generated/solaryn-resources")
     inputs.file(rootProject.file("tools/generate_solaryn_atlas.py"))
@@ -76,12 +86,13 @@ val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
 }
 
 tasks.processResources {
-    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas)
+    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas, generateSkyrayAtlas)
     from(layout.buildDirectory.dir("generated/audio-resources"))
     from(layout.buildDirectory.dir("generated/solaryn-resources"))
     from(layout.buildDirectory.dir("generated/jade-whisperfox-resources"))
     from(layout.buildDirectory.dir("generated/kirin-jade-resources"))
     from(layout.buildDirectory.dir("generated/umbrafang-resources"))
+    from(layout.buildDirectory.dir("generated/skyray-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
@@ -123,6 +134,26 @@ tasks.processResources {
     from(rootProject.file("creatures/animals/solaryn")) {
         include("animations.animation.json")
         rename { "solaryn.animation.json" }
+        into("assets/aetherium_texturas_3d/animations")
+    }
+    from(rootProject.file("creatures/animals/skyray")) {
+        include("model.geo.json")
+        rename { "skyray.geo.json" }
+        into("assets/aetherium_texturas_3d/geo")
+    }
+    from(rootProject.file("creatures/animals/skyray")) {
+        include("animations.animation.json")
+        rename { "skyray.animation.json" }
+        into("assets/aetherium_texturas_3d/animations")
+    }
+    from(rootProject.file("creatures/animals/skyray_calf")) {
+        include("model.geo.json")
+        rename { "skyray_calf.geo.json" }
+        into("assets/aetherium_texturas_3d/geo")
+    }
+    from(rootProject.file("creatures/animals/skyray_calf")) {
+        include("animations.animation.json")
+        rename { "skyray_calf.animation.json" }
         into("assets/aetherium_texturas_3d/animations")
     }
 }
