@@ -14,5 +14,5 @@
   "renderer": "GeckoLib",
   "status": "modeling",
   "variants": [],
-  "notes": "Model pass 2: added layered cheeks/brow and muzzle, four mineral tail bands, paw details, leaf-vein ear inlays, and three stepped dorsal jade plates. New geometry uses reserved UV cells. CI now runs tools/validate_geometry_atlas.py to check Bedrock box-UV bounds. Texture painting, UV seam review, Blockbench inspection, and in-game validation remain open; do not mark in_game_verified."
+  "notes": "Model pass 2 adds layered facial forms, tail mineral bands, paw details, leaf-vein ear inlays, and stepped dorsal jade plates. A first 128x128 pixel-art atlas has now been generated from the geometry UV islands using ivory fur, deep jade, mineral marbling, muted gold, and dark paw accents. The secondary body cube UV island was moved to remove a 36-pixel overlap; current atlas generation reports 0 overlapping UV pixels and 40 mapped cube regions. Still requires visual inspection in Blockbench, UV seam review, artist refinement, and in-game validation; do not mark in_game_verified."
 }
