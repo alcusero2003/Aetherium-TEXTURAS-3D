@@ -8,6 +8,12 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.Entity;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Identifier;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -27,6 +33,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     // Short-lived semantic cue cache; this is not audio playback and never substitutes for OGG assets.
     static final ConcurrentMap<UUID, AudioCue> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<String, Long> AUDIO_COOLDOWNS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, SoundEvent> AUDIO_SOUNDS = new ConcurrentHashMap<>();
+    private static final java.util.Set<String> PLAYED_AUDIO_CUES = ConcurrentHashMap.newKeySet();
     private static final long AUDIO_CUE_TTL_TICKS = 40L;
     private static volatile ClientWorld AUDIO_WORLD;
     private static KeyBinding openCodexKey;
@@ -34,6 +42,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     record AudioCue(String eventId, long expiresAtWorldTime) {}
 
     @Override public void onInitializeClient() {
+        registerAudioSounds();
         openCodexKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aetherium_texturas_3d.open_codex", InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_J, "category.aetherium_texturas_3d"));
@@ -91,16 +100,19 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
                 AUDIO_WORLD = null;
                 ENTITY_AUDIO_EVENTS.clear();
                 AUDIO_COOLDOWNS.clear();
+                PLAYED_AUDIO_CUES.clear();
                 return;
             }
             if (AUDIO_WORLD != client.world) {
                 AUDIO_WORLD = client.world;
                 ENTITY_AUDIO_EVENTS.clear();
                 AUDIO_COOLDOWNS.clear();
+                PLAYED_AUDIO_CUES.clear();
             }
             long now = client.world.getTime();
             ENTITY_AUDIO_EVENTS.entrySet().removeIf(entry -> entry.getValue().expiresAtWorldTime() <= now);
             AUDIO_COOLDOWNS.entrySet().removeIf(entry -> entry.getValue() <= now);
+            playPendingAudioCues(client, now);
         });
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             ENTITY_SPECIES.remove(entity.getUuid());
@@ -108,10 +120,44 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             ENTITY_AUDIO_EVENTS.remove(entity.getUuid());
             String prefix = entity.getUuid() + ":";
             AUDIO_COOLDOWNS.keySet().removeIf(key -> key.startsWith(prefix));
+            PLAYED_AUDIO_CUES.removeIf(key -> key.startsWith(prefix));
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
     }
+
+    private static void registerAudioSounds() {
+        registerAudioSound("jade_whisperfox.breath", "jade_whisperfox_breath");
+        registerAudioSound("jade_whisperfox.sniff", "jade_whisperfox_sniff");
+        registerAudioSound("jade_whisperfox.call", "jade_whisperfox_call");
+        registerAudioSound("jade_whisperfox.forage", "jade_whisperfox_forage");
+        registerAudioSound("jade_whisperfox.alert", "jade_whisperfox_alert");
+    }
+
+    private static void registerAudioSound(String eventId, String soundPath) {
+        Identifier id = Identifier.of(MOD_ID, soundPath);
+        AUDIO_SOUNDS.put(eventId, Registry.register(
+                Registries.SOUND_EVENT, id, SoundEvent.of(id)));
+    }
+
+    private static void playPendingAudioCues(net.minecraft.client.MinecraftClient client, long now) {
+        if (client.world == null) return;
+        for (var entry : ENTITY_AUDIO_EVENTS.entrySet()) {
+            UUID uuid = entry.getKey();
+            AudioCue cue = entry.getValue();
+            if (cue.expiresAtWorldTime() <= now) continue;
+            String playedKey = uuid + ":" + cue.eventId() + ":" + cue.expiresAtWorldTime();
+            if (PLAYED_AUDIO_CUES.contains(playedKey)) continue;
+            Entity entity = client.world.getEntity(uuid);
+            if (entity == null || !JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) continue;
+            SoundEvent sound = AUDIO_SOUNDS.get(cue.eventId());
+            if (sound == null) continue;
+            client.world.playSoundFromEntity(null, entity, sound, SoundCategory.NEUTRAL,
+                    cue.eventId().endsWith(".alert") ? 0.95f : 0.72f, 1.0f);
+            PLAYED_AUDIO_CUES.add(playedKey);
+        }
+    }
+
     private static boolean clientWorldAvailable(net.minecraft.client.MinecraftClient client) { return client.world != null; }
     private static boolean safe(String value) { return value != null && value.length() <= 128 && value.matches("[a-z0-9_.:-]+"); }
     private static boolean safeAudioEvent(String value) {
