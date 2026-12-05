@@ -1,0 +1,17 @@
+{
+  "jade_whisperfox_breath": {
+    "sounds": [{ "name": "aetherium_texturas_3d:jade_whisperfox_breath", "attenuation_distance": 24 }]
+  },
+  "jade_whisperfox_sniff": {
+    "sounds": [{ "name": "aetherium_texturas_3d:jade_whisperfox_sniff", "attenuation_distance": 24 }]
+  },
+  "jade_whisperfox_call": {
+    "sounds": [{ "name": "aetherium_texturas_3d:jade_whisperfox_call", "attenuation_distance": 24 }]
+  },
+  "jade_whisperfox_forage": {
+    "sounds": [{ "name": "aetherium_texturas_3d:jade_whisperfox_forage", "attenuation_distance": 24 }]
+  },
+  "jade_whisperfox_alert": {
+    "sounds": [{ "name": "aetherium_texturas_3d:jade_whisperfox_alert", "attenuation_distance": 24 }]
+  }
+}
