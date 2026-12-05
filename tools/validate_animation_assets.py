@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate GeckoLib animation JSON shape, keyframe values, and bone references."""
+"""Validate GeckoLib/Bedrock animation tracks and referenced geometry bones."""
 import json
 import math
 from pathlib import Path
@@ -17,6 +17,23 @@ def load(path):
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"{path}: cannot read valid JSON: {exc}") from exc
 
+def valid_vector(vector):
+    """Accept numeric vectors and non-empty Molang expressions in vector tracks."""
+    if not isinstance(vector, list) or len(vector) != 3:
+        return False
+    for value in vector:
+        if isinstance(value, bool):
+            return False
+        if isinstance(value, (int, float)):
+            if not math.isfinite(value):
+                return False
+        elif isinstance(value, str):
+            if not value.strip():
+                return False
+        else:
+            return False
+    return True
+
 def validate(model_path, animation_path):
     errors = []
     if not model_path.exists():
@@ -26,36 +43,55 @@ def validate(model_path, animation_path):
     model = load(model_path)
     animation_doc = load(animation_path)
     geometries = model.get("minecraft:geometry", [])
-    if not geometries:
+    if not isinstance(geometries, list) or not geometries:
         return [f"{model_path}: missing minecraft:geometry"]
-    known_bones = {bone.get("name") for geo in geometries for bone in geo.get("bones", [])}
+    known_bones = {
+        bone.get("name")
+        for geo in geometries
+        for bone in geo.get("bones", [])
+        if isinstance(bone, dict) and isinstance(bone.get("name"), str)
+    }
     animations = animation_doc.get("animations")
     if not isinstance(animations, dict) or not animations:
         return [f"{animation_path}: missing animations object"]
     for name, animation in animations.items():
         length = animation.get("animation_length")
-        if not isinstance(length, (int, float)) or not math.isfinite(length) or length <= 0:
+        if not isinstance(length, (int, float)) or isinstance(length, bool) or not math.isfinite(length) or length <= 0:
             errors.append(f"{animation_path}: {name} has invalid animation_length")
             continue
-        for bone_name, channels in animation.get("bones", {}).items():
+        bones = animation.get("bones", {})
+        if not isinstance(bones, dict):
+            errors.append(f"{animation_path}: {name} has invalid bones object")
+            continue
+        for bone_name, channels in bones.items():
             if bone_name not in known_bones:
                 errors.append(f"{animation_path}: {name} references unknown bone {bone_name}")
+            if not isinstance(channels, dict):
+                errors.append(f"{animation_path}: {name}/{bone_name} has invalid channel object")
+                continue
             for channel in ("rotation", "position", "scale"):
                 track = channels.get(channel)
                 if track is None:
                     continue
+                # Bedrock/GeckoLib supports a single vector (including Molang expressions)
+                # as well as a timestamp -> vector keyframe map.
+                if isinstance(track, list):
+                    if not valid_vector(track):
+                        errors.append(f"{animation_path}: {name}/{bone_name}/{channel} has invalid vector track")
+                    continue
                 if not isinstance(track, dict) or not track:
-                    errors.append(f"{animation_path}: {name}/{bone_name}/{channel} must use timed keyframes")
+                    errors.append(f"{animation_path}: {name}/{bone_name}/{channel} has invalid keyframe track")
                     continue
                 for timestamp, vector in track.items():
                     try:
                         t = float(timestamp)
-                        values = [float(v) for v in vector]
                     except (TypeError, ValueError):
-                        errors.append(f"{animation_path}: {name}/{bone_name}/{channel} has non-numeric keyframe")
+                        errors.append(f"{animation_path}: {name}/{bone_name}/{channel} has invalid timestamp {timestamp}")
                         continue
-                    if not math.isfinite(t) or t < 0 or t > length or len(values) != 3 or not all(math.isfinite(v) for v in values):
-                        errors.append(f"{animation_path}: {name}/{bone_name}/{channel} has invalid keyframe at {timestamp}")
+                    if not math.isfinite(t) or t < 0 or t > length:
+                        errors.append(f"{animation_path}: {name}/{bone_name}/{channel} timestamp {timestamp} outside animation")
+                    if not valid_vector(vector):
+                        errors.append(f"{animation_path}: {name}/{bone_name}/{channel} has invalid vector at {timestamp}")
     return errors
 
 def main():
@@ -63,7 +99,7 @@ def main():
     if errors:
         print("\\n".join(errors))
         return 1
-    print("Creature animation keyframes and bone references: OK")
+    print("Creature animation tracks and bone references: OK")
     return 0
 
 if __name__ == "__main__":
