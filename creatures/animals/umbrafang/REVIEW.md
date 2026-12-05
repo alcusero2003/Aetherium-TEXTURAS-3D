@@ -20,4 +20,4 @@
 - Integrar renderer species-gated y protocolo Paper solo después de validar la identidad runtime.
 
 ## Estado honesto
-`texturing`: geometría, animaciones y generador de atlas están preparados para la validación automatizada. No existe todavía renderer runtime ni prueba Minecraft 1.21.4. No marcar `in_game_verified`.
+`integrating`: el renderer Fabric GeckoLib ya está registrado sobre `WolfEntity`, pero solo se activa cuando Paper sincronice `aetherium:umbrafang` para ese UUID. Sin esa identidad, los lobos vanilla conservan su apariencia normal. Falta el piloto Paper, la revisión visual real en Blockbench y la prueba Minecraft 1.21.4. No marcar `in_game_verified`.
