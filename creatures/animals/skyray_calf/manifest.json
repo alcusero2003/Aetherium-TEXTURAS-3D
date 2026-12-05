@@ -11,9 +11,9 @@
     128,
     128
   ],
-  "renderer": "not_implemented",
-  "status": "modeling",
+  "renderer": "species_gated_geckolib_bat_renderer_registered",
+  "status": "renderer_integrated_pending_paper_runtime",
   "variants": [],
-  "notes": "Independent juvenile proportions and rig: rounder disc, shorter fin span and tail. Not a mount and not a runtime entity yet.",
+  "notes": "Independent juvenile proportions and rig with juvenile_idle and juvenile_swim clips. Fabric renderer is registered on Bat fallback and only replaces appearance for Paper-synced aetherium:skyray_calf identity. This is fauna/companion only, never a mount. Paper spawn, identity sync, UV/art review and in-game validation remain pending.",
   "texture_generation": "tools/generate_skyray_atlas.py"
 }
