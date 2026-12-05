@@ -29,6 +29,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
     static final String SOLARYN = "aetherium:solaryn";
+    static final String KIRIN_JADE = "aetherium:kirin_jade";
     static final String UMBRAFANG = "aetherium:umbrafang";
     static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
@@ -69,7 +70,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
             if (payload.entityUuid() == null || payload.entityUuid().length() > 36
                     || !(JADE_WHISPERFOX.equals(payload.speciesId()) || SOLARYN.equals(payload.speciesId())
-                    || UMBRAFANG.equals(payload.speciesId()))) return;
+                    || KIRIN_JADE.equals(payload.speciesId()) || UMBRAFANG.equals(payload.speciesId()))) return;
             try {
                 UUID uuid = payload.parsedUuid();
                 context.client().execute(() -> ENTITY_SPECIES.put(uuid, payload.speciesId()));
@@ -139,7 +140,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         EntityRendererRegistry.register(EntityType.HORSE, SolarynRenderer::new);
         EntityRendererRegistry.register(EntityType.WOLF, UmbrafangRenderer::new);
-        LOGGER.info("AETHERIUM Texturas 3D listo: renderers GeckoLib del Zorrito, Solaryn y Umbrafang registrados.");
+        LOGGER.info("AETHERIUM Texturas 3D listo: renderers GeckoLib del Zorrito, Solaryn/Kirin y Umbrafang registrados.");
     }
 
     private static void openCodex(net.minecraft.client.MinecraftClient client) {
