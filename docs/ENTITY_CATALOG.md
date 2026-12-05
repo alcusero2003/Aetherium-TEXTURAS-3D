@@ -46,6 +46,12 @@ Este catálogo organiza el arte por naturaleza y función dentro del mundo. La c
 - `integrating`: assets listos para conectarse al runtime.
 - `in_game_verified`: comprobado en cliente real y multijugador.
 
+## Calidad de materiales y acabado
+
+Aplicar el estándar `docs/TEXTURE_MATERIAL_FINISH_STANDARD.md` a todas las familias. El marmoleado no es un filtro de color: debe seguir la anatomía, tener vetas principales y ramificaciones, reservar la mayor parte de la superficie para el material base y evitar ruido uniforme. Jade, mármol, piedra, cristal, metal, hueso y pelaje deben tener lenguaje de píxel distinto.
+
+Toda modificación de geometría exige revisar UV, costuras, escala, pivotes y clips GeckoLib. Los cambios del Zorrito Susurrante de Jade están en estado `modeling` hasta completar esa revisión.
+
 ## Prioridad inicial
 
 1. Completar el Zorrito Susurrante de Jade (modelo, renderer, skins y sonidos).
