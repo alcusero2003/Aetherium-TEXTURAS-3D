@@ -44,3 +44,12 @@ El Zorrito Susurrante de Jade es la primera integración vertical. La conducta d
 - Probar varios jugadores, entrada tardía al rango, descarga/recarga de chunks y reconexión.
 - Integrar los cinco OGG originales y habilitar reproducción posicional con cooldown por entidad.
 - Verificar que cada evento se reproduzca una sola vez por disparador y solo para clientes dentro del seguimiento de la entidad.
+
+## Solaryn mount identity and client rendering
+
+- Paper assigns and persists `aetherium:solaryn` on the horse-backed pilot and sends the species identity when a player begins tracking it.
+- Fabric accepts the Solaryn species ID in the shared entity identity cache. The client does not decide ownership, taming, movement speed, stamina, cooldowns, collision or mount permissions.
+- The Solaryn GeckoLib model, animation carrier and renderer scaffold are now present in the client source. The geometry and animation JSON are packaged as runtime resources.
+- The renderer is deliberately **not registered yet**: the dedicated painted `solaryn.png` atlas is still missing. This prevents an untextured/pink-and-black mount from appearing for modded players.
+- After the atlas is reviewed, register the Horse renderer with a strict species-ID check; all ordinary horses must continue through the vanilla renderer.
+- Until that activation, Solaryn remains fully rideable through Paper's vanilla horse representation. Fabric is optional and must never gate gameplay.
