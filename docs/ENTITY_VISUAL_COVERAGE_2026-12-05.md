@@ -7,7 +7,7 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 | Recurso | Estado de evidencia |
 |---|---|
 | Zorrito Susurrante de Jade | Geometría, atlas y animaciones; renderer GeckoLib por identidad Paper; requiere acabado visual y pruebas en juego |
-| Kirin de Jade | Blockout de geometría, atlas y clips prototipo; renderer runtime aún no implementado; requiere revisión visual y de animaciones |
+| Kirin de Jade | Blockout, atlas y siete clips prototipo; renderer GeckoLib registrado y ruta por identidad Paper integrada; requiere revisión visual y prueba in-game |
 | Otras 18 especies del catálogo de Bestiario | Diseño narrativo; todavía no deben contarse como modelos/skins runtime de este repositorio |
 
 ## Monturas — 10 diseños
@@ -43,8 +43,8 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 ## Orden de implementación recomendado
 
 1. Revisar visualmente el Zorrito y estabilizar el pipeline completo de atlas → Blockbench → GeckoLib → Minecraft.
-2. Terminar el Kirin como segunda criatura y convertirlo en referencia de monturas.
-3. Pulir Solaryn y Umbrafang, ya integrados en el cliente, y validar su variación de anatomía y materiales.
+2. Revisar el Kirin como segunda criatura y convertirlo en referencia de monturas.
+3. Cerrar la revisión visual de Solaryn y Umbrafang, ya integrados en el cliente, y validar su variación de anatomía y materiales.
 4. Crear Skyray y Dracónido Ónice para validar rigs de vuelo y alas.
 5. Continuar con Mossback, Ciervo Espejo, Astado del Trueno, Hipocampo Abisal y Grifo de Bronce Astral.
 6. Abordar hostiles por complejidad: Acechante del Velo, Fauces de la Grieta, Salmista de Hierro, Espectro Coralino y luego los jefes de gran escala.
@@ -64,3 +64,10 @@ El piloto Paper correspondiente ya existe en el repositorio Bestiario: `KirinJad
 
 ## Solaryn atlas refinement — 2026-12-05
 Se corrigieron las regiones pintadas para seguir las dimensiones de los UV de cada cubo del blockout: torso, pecho, cuello, cabeza, hocico, cresta, orejas, patas, pezuñas, crin, cola, llama, ojos, mejillas y emblema solar. El atlas separa pelaje marfil, sombra cálida, oro/ámbar, llama y pezuña oscura mediante planos escalonados, sin degradados borrosos. La compilación Fabric y el verificador del JAR pasaron en el commit `144e02243d8d46a93d1b23eab88ac87ed977a961` (Actions run `47545821023`). Sigue pendiente inspección artística real en Blockbench y prueba Minecraft 1.21.4; CI no valida costuras ni apariencia desde la cámara del juego.
+
+
+## Sincronización Solaryn + Kirin + Umbrafang — 2026-12-05
+
+Solaryn cuenta con piloto Paper, identidad PDC, renderer GeckoLib condicionado por especie, atlas 128×128 alineado a las islas UV, siete clips y Paso del Alba sincronizado por Paper/Fabric. El controlador Paper persiste inmediatamente el gasto de energía y envía el estado `dawn_step` a nuevos trackers mientras el efecto sigue activo. Kirin ya tiene piloto Paper y renderer cliente registrado en la ruta compartida de caballo, con siete clips propios. Umbrafang conserva su piloto de lobo, controlador de montura, stamina persistente y aullido sincronizado. Los tres siguen marcados como no verificados en juego: la CI no reemplaza la revisión visual en Blockbench ni las pruebas con clientes Fabric y vanilla.
+
+**Evidencia Fabric más reciente:** run [47546719902](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47546719902), commit `a345944c7c7f36038ed2fc0fb052c7570b9bbf88`, artefacto `Aetherium-Texturas-3D-client`, 160352 bytes, SHA-256 `90ab846b5eb7d59cdf02e83fb052c7570b9bbf88`.
