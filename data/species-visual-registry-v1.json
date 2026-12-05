@@ -1,0 +1,699 @@
+{
+  "schema_version": "1.0.0",
+  "game_target": "Minecraft Java 1.21.4",
+  "namespace": "aetherium",
+  "registry_source": "Aetherium-bestiario/data/production-registry-v1.json",
+  "total_unique_species": 40,
+  "art_direction": "anime_3d_within_minecraft",
+  "visual_rules": [
+    "custom silhouette and anatomy per species",
+    "crisp pixel-art UV atlas",
+    "layered cubic/faceted geometry",
+    "expressive face and readable eyes",
+    "material-specific shading and marbling",
+    "GeckoLib animations where articulation requires them",
+    "optional Fabric visuals with safe vanilla fallback"
+  ],
+  "entities": [
+    {
+      "id": "aetherium:solaryn",
+      "name": "Solaryn, Corcel del Alba",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:kirin_jade",
+      "name": "Kirin de Jade",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "texturing",
+      "renderer": "prototype_assets_renderer_unverified",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:umbrafang",
+      "name": "Umbrafang, Lobo de Eclipse",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:skyray",
+      "name": "Skyray, Mantarraya Celeste",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:drakeling_onyx",
+      "name": "Dracónido Ónice",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:mossback",
+      "name": "Mossback, Coloso Musgoso",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:mirrordeer",
+      "name": "Ciervo Espejo",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:thunderstag",
+      "name": "Astado del Trueno",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:abyssal_seahorse",
+      "name": "Hipocampo Abisal",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:clockwork_griffin",
+      "name": "Grifo de Bronce Astral",
+      "group": "mounts",
+      "kind": "mount",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:the_hollow_choir",
+      "name": "El Coro Hueco",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:veil_stalker",
+      "name": "Acechante del Velo",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:starved_oracle",
+      "name": "Oráculo Hambriento",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:riftmaw",
+      "name": "Fauces de la Grieta",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:ashen_colossus",
+      "name": "Coloso de Ceniza",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:moonless_matron",
+      "name": "Matriarca Sin Luna",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:coral_wraith",
+      "name": "Espectro Coralino",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:iron_psalmist",
+      "name": "Salmista de Hierro",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:many_eyed_pilgrim",
+      "name": "Peregrino de los Mil Ojos",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:worldscar_titan",
+      "name": "Titán de la Cicatriz",
+      "group": "hostiles",
+      "kind": "hostile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:jade_whisperfox",
+      "name": "Zorrito Susurrante de Jade",
+      "group": "neutral_species",
+      "kind": "creature",
+      "visual_state": "texturing",
+      "renderer": "geckolib_pilot",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:glasswing_moth",
+      "name": "Polilla de Cristal Lunar",
+      "group": "neutral_species",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:thunderburrower",
+      "name": "Topillo Tambor de Tormenta",
+      "group": "neutral_species",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:coral_lantern_crab",
+      "name": "Cangrejo Farol de Coral",
+      "group": "neutral_species",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:ember_marmot",
+      "name": "Marmota de Brasa Dormida",
+      "group": "neutral_species",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:starling_clockbird",
+      "name": "Estornino de Engranajes",
+      "group": "small_creatures",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:mistbell_salamander",
+      "name": "Salamandra Campana de Niebla",
+      "group": "small_creatures",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:prism_pika",
+      "name": "Pika Prismático",
+      "group": "small_creatures",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:inkdrop_octlet",
+      "name": "Pulpo Tintero Menor",
+      "group": "small_creatures",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:windtail_jerboa",
+      "name": "Jerbo Cola de Viento",
+      "group": "small_creatures",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:onyx_drake_hatchling",
+      "name": "Cría de Dracónido Ónice",
+      "group": "juveniles",
+      "kind": "juvenile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:skyray_calf",
+      "name": "Cría de Skyray",
+      "group": "juveniles",
+      "kind": "juvenile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:mossback_sprout",
+      "name": "Brote de Mossback",
+      "group": "juveniles",
+      "kind": "juvenile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:moonmirror_fawn",
+      "name": "Cervatillo de Espejo",
+      "group": "juveniles",
+      "kind": "juvenile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:abyssal_hippocamp_foal",
+      "name": "Potrillo de Hipocampo Abisal",
+      "group": "juveniles",
+      "kind": "juvenile",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:aurora_bison",
+      "name": "Bisonte de Aurora",
+      "group": "extraordinary_animals",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:cloudback_tortoise",
+      "name": "Tortuga Nube-Isla",
+      "group": "extraordinary_animals",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:starwhale_calf",
+      "name": "Ballena Estelar Errante",
+      "group": "extraordinary_animals",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:ironbloom_stag",
+      "name": "Ciervo Flor de Hierro",
+      "group": "extraordinary_animals",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "aetherium:riftback_whale",
+      "name": "Cetáceo de la Grieta",
+      "group": "extraordinary_animals",
+      "kind": "creature",
+      "visual_state": "concept",
+      "renderer": "not_implemented",
+      "required_assets": [
+        "manifest.json",
+        "model.geo.json",
+        "animations.animation.json",
+        "textures/base.png",
+        "preview/",
+        "REVIEW.md"
+      ],
+      "runtime_verified": false
+    }
+  ]
+}
