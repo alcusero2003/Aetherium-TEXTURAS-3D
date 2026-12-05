@@ -19,7 +19,7 @@ public final class EonarisEvidenceScreen extends Screen {
     protected void init() {
         int center = this.width / 2;
         addDrawableChild(ButtonWidget.builder(Text.literal("Abrir EÓNARIS"), button ->
-                this.client.setScreen(new EonarisCodexScreen()))
+                this.client.setScreen(new EonarisCod3xScreen()))
                 .dimensions(center - 78, this.height / 2 + 62, 156, 20).build());
     }
 
