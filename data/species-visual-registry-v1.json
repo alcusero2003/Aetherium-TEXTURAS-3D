@@ -37,15 +37,17 @@
       "name": "Kirin de Jade",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "texturing",
-      "renderer": "prototype_assets_renderer_unverified",
+      "visual_state": "integrating",
+      "renderer": "species_gated_geckolib_horse_renderer_registered_waiting_for_paper_species_identity",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/base.png",
-        "preview/",
-        "REVIEW.md"
+        "textures/kirin_jade.png",
+        "client KirinJadeModel/Animatable",
+        "client horse renderer route",
+        "REVIEW.md",
+        "preview/"
       ],
       "runtime_verified": false
     },
