@@ -41,6 +41,8 @@ jobs:
         run: python tools/validate_animation_assets.py
       - name: Build Fabric client mod
         run: gradle --no-daemon :client:build
+      - name: Verify packaged creature resources in client JAR
+        run: python tools/verify_client_jar.py
       - name: Upload client mod
         uses: actions/upload-artifact@v4
         with:
