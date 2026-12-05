@@ -49,6 +49,16 @@ tasks.processResources {
         include("jade_whisperfox.png")
         into("assets/aetherium_texturas_3d/textures/entity")
     }
+    from(rootProject.file("creatures/animals/solaryn")) {
+        include("model.geo.json")
+        rename { "solaryn.geo.json" }
+        into("assets/aetherium_texturas_3d/geo")
+    }
+    from(rootProject.file("creatures/animals/solaryn")) {
+        include("animations.animation.json")
+        rename { "solaryn.animation.json" }
+        into("assets/aetherium_texturas_3d/animations")
+    }
 }
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(21)
