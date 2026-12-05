@@ -1,6 +1,14 @@
 # AETHERIUM Texturas 3D — estándar de acabado de criaturas
 
-Este documento convierte la dirección artística en controles concretos para cada textura y modelo. Mantener estética Minecraft 3D: volúmenes cúbicos, planos facetados, pixel-art limpio y lectura clara a distancia.
+Este documento convierte la dirección artística en controles concretos para cada textura y modelo. Dirección visual AETHERIUM: anime 3D integrado en Minecraft. Mantener siluetas y volúmenes cúbicos/facetados, pixel-art de alta calidad, caras expresivas y lectura clara a distancia. No usar sprites 2D planos, anime realista ni suavizado plástico.
+
+## Dirección anime 3D para criaturas
+- La expresión debe leerse desde la cámara normal de juego: ojos grandes pero construidos como volumen, iris con 2–3 tonos, pupila definida y uno o dos brillos pixelados.
+- Usar cejas/mechones, mejillas y hocico en capas geométricas cortas; evitar una cara plana dibujada sobre el cubo principal.
+- Proporciones estilizadas: cabeza ligeramente grande, hocico corto, orejas legibles y extremidades compactas; conservar articulaciones y silueta Minecraft.
+- Añadir mechones y placas como cubos escalonados/facetados con sombras de contacto. No usar pelo liso realista ni superficies redondeadas de estilo externo.
+- Paleta más viva y cinematográfica, con luz cálida en bordes y sombras frías; reservar emisión para ojos, runas o cristales pequeños.
+- Cada criatura debe tener rasgos faciales propios; no reutilizar una misma cara anime en todas las especies.
 
 ## Material marmoleado (jade, mármol, piedra viva y caparazón)
 - Construir el marmoleado en 3 escalas: vetas principales de 2–5 px, ramificaciones de 1–2 px y pequeñas inclusiones de 1 px.
@@ -40,7 +48,9 @@ Este documento convierte la dirección artística en controles concretos para ca
 - Mantener pecho crema, lomo jade y patas oscuras para lectura inmediata.
 - El jade marmoleado debe concentrarse en lomo, placas dorsales y bandas de cola; no cubrir el vientre ni borrar la separación del pelaje.
 - Las dos colas deben conservar movimiento independiente y puntas reconocibles.
-- La cara debe leerse a escala normal: ojos, hocico, cejas y orejas no pueden depender de zoom.
+- La cara debe leerse a escala normal: ojos anime volumétricos con iris verde jade, pupila oscura y brillos marfil; hocico corto, mejillas por capas y orejas expresivas no pueden depender de zoom.
+- Mantener cabeza ligeramente sobredimensionada respecto al cuerpo, pero con patas, torso y dos colas claramente reconocibles en silueta Minecraft.
+- El primer pase de ojos geométricos usa el hueso `anime_eyes`; sus UV deben recibir iris/pupila/brillos pintados y validarse en Blockbench antes de integrar.
 - Las piezas añadidas al modelo requieren revisión de UV y captura en Minecraft antes de aprobación visual.
 
 ## Estados de entrega
