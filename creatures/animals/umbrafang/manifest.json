@@ -1,0 +1,21 @@
+{
+  "id": "aetherium:umbrafang",
+  "display_name": "Umbrafang, Lobo de Eclipse",
+  "category": "creature",
+  "group": "mount",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/umbrafang.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "GeckoLib",
+  "status": "texturing",
+  "variants": [
+    "eclipse_moon",
+    "ashen_moon"
+  ],
+  "notes": "Primer blockout de montura lupina con silueta de lobo de patas largas, pecho facetado, melena eclipse, tres segmentos de cola y sigilo lunar. Incluye clips idle/walk/gallop/look/howl/pounce y atlas procedural de carbón, violeta nocturno, plata lunar y ojos carmesí. Es una base de producción para revisar en Blockbench; todavía no tiene renderer Fabric registrado, identidad Paper runtime ni validación en juego."
+}
