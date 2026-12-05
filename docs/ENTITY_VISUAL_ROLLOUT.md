@@ -10,7 +10,7 @@ Este plan cubre todas las entidades ya creadas y todas las futuras incorporacion
 |---|---|---|---|---|---|
 | `aetherium:jade_whisperfox` | Fauna neutral | 20 huesos / 42 cubos | Atlas 128×128; requiere repintado de contraste y rostro | 6 clips; referencias de huesos verificadas estáticamente | `texturing` |
 | `aetherium:kirin_jade` | Montura neutral | 20 huesos / 24 cubos | Atlas base 128×128; pendiente revisión visual/material | 7 clips; modelo/animatable y ruta GeckoLib sobre caballo registrados; piloto Paper y species_id integrados | `integrating` |
-| `aetherium:solaryn` | Montura neutral | 24 huesos / 24 cubos | Atlas procedural 128×128 con UV alineadas; pendiente aprobación visual | 7 clips; Paper sincroniza idle, walk, gallop, look y dawn_step | `texturing` |
+| `aetherium:solaryn` | Montura neutral | 24 huesos / 29 cubos | Atlas procedural 128×128 con UV alineadas; pendiente aprobación visual | 7 clips; Paper sincroniza idle, walk, gallop, look y dawn_step | `texturing` |
 
 Los otros conceptos y criaturas descritos en el Bestiario no se deben contar como modelos runtime hasta que tengan assets y entradas de manifest reales. Umbrafang ya tiene blockout, atlas, animaciones y renderer Fabric species-gated; el piloto Paper envía su species_id y habilita el controlador de montura. Solaryn y Kirin también cuentan con identidad Paper integrada.
 
