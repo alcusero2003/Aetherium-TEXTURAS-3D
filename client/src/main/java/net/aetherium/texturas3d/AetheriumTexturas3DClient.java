@@ -30,7 +30,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
     static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
-    // Short-lived semantic cue cache; this is not audio playback and never substitutes for OGG assets.
+    // Short-lived semantic cue cache; cues are played once when the identified entity is available.
     static final ConcurrentMap<UUID, AudioCue> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<String, Long> AUDIO_COOLDOWNS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<String, SoundEvent> AUDIO_SOUNDS = new ConcurrentHashMap<>();
