@@ -14,9 +14,9 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 
 | ID | Nombre | Dirección visual que debe guiar el futuro modelo | Estado de assets en este repo |
 |---|---|---|---|
-| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — blockout de 24 huesos, siete clips, atlas 128×128 refinado con islas UV alineadas, renderer GeckoLib y Paso del Alba sincronizado; falta revisión Blockbench y validación in-game |
-| `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `texturing` — blockout y atlas existentes; revisión pendiente |
-| `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `integrating` — geometría, atlas, animaciones, renderer GeckoLib y aullido incluidos; falta validar aspecto y controles en juego |
+| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — blockout de 24 huesos / 29 cubos, siete clips, atlas 128×128 refinado con islas UV alineadas, renderer GeckoLib y Paso del Alba sincronizado; falta revisión Blockbench y validación in-game |
+| `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `integrating` — blockout de 20 huesos / 24 cubos, atlas 128×128, siete clips, renderer GeckoLib en ruta de caballo y piloto Paper con species_id; revisión visual/material pendiente |
+| `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `integrating` — rig de 27 huesos / 30 cubos, atlas y seis clips, renderer GeckoLib species-gated; piloto Paper con montura, stamina persistente, pounce y howl sincronizado; falta validar aspecto y controles en juego |
 | `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `concept` — sin carpeta de modelo |
 | `aetherium:drakeling_onyx` | Dracónido Ónice | Dragón joven compacto, placas de obsidiana, membranas facetadas y vapor como efecto contextual | `concept` — sin carpeta de modelo |
 | `aetherium:mossback` | Mossback, Coloso Musgoso | Cuadrúpedo robusto, caparazón de tierra en capas, musgo y pequeñas plantas como piezas separadas | `concept` — sin carpeta de modelo |
@@ -71,3 +71,16 @@ Se corrigieron las regiones pintadas para seguir las dimensiones de los UV de ca
 Solaryn cuenta con piloto Paper, identidad PDC, renderer GeckoLib condicionado por especie, atlas 128×128 alineado a las islas UV, siete clips y Paso del Alba sincronizado por Paper/Fabric. El controlador Paper persiste inmediatamente el gasto de energía y envía el estado `dawn_step` a nuevos trackers mientras el efecto sigue activo. Kirin ya tiene piloto Paper y renderer cliente registrado en la ruta compartida de caballo, con siete clips propios. Umbrafang conserva su piloto de lobo, controlador de montura, stamina persistente y aullido sincronizado. Los tres siguen marcados como no verificados en juego: la CI no reemplaza la revisión visual en Blockbench ni las pruebas con clientes Fabric y vanilla.
 
 **Evidencia Fabric más reciente:** run [47546719902](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47546719902), commit `a345944c7c7f36038ed2fc0fb052c7570b9bbf88`, artefacto `Aetherium-Texturas-3D-client`, 160352 bytes, SHA-256 `90ab846b5eb7d59cdf02e83d76f5d2411b0cb070f1604904b538f7c0371e0958`.
+
+
+## Auditoría estática de geometría y animaciones — 2026-12-05
+
+Se parsearon los JSON vigentes de Kirin, Solaryn y Umbrafang y se contrastaron jerarquías, referencias de huesos y límites UV calculados para atlas 128×128:
+
+| Especie | Huesos | Cubos | Clips | Referencias de huesos | Padres | UV fuera del atlas |
+|---|---:|---:|---:|---|---|---:|
+| Kirin de Jade | 20 | 24 | 7 | Todas resuelven | Todas resuelven | 0 |
+| Solaryn | 24 | 29 | 7 | Todas resuelven | Todas resuelven | 0 |
+| Umbrafang | 27 | 30 | 6 | Todas resuelven | Todas resuelven | 0 |
+
+Esta es una auditoría estática de JSON, no una inspección de Blockbench: no certifica costuras, orientación visual de caras, intersecciones, pivotes percibidos ni calidad artística. Kirin ya dispone de `creatures/animals/kirin_jade/REVIEW.md` con los gates de revisión visual y prueba multicliente.
