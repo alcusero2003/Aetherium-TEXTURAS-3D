@@ -35,6 +35,16 @@ for jar in jars:
             image = Image.open(BytesIO(archive.read(texture)))
             if image.width < 64 or image.height < 64:
                 raise SystemExit(f"{jar.name}: texture unexpectedly small: {texture} ({image.size})")
+            if texture.endswith("jade_whisperfox.png"):
+                # The model's dedicated anime_eyes UV islands must contain the generated pixel treatment.
+                for island in ((0, 120, 8, 128), (8, 120, 16, 128)):
+                    colors = set(image.crop(island).convert("RGBA").getdata())
+                    if len(colors) < 6:
+                        raise SystemExit(
+                            f"{jar.name}: Jade Whisperfox eye island {island} lacks painted detail "
+                            f"({len(colors)} colors)"
+                        )
+                print("OK Jade Whisperfox anime_eyes UV islands: two painted 8x8 regions")
             print(f"OK texture {texture}: {image.width}x{image.height}")
         print(f"OK packaged resources: {jar}")
 print("Client JAR resource verification passed.")
