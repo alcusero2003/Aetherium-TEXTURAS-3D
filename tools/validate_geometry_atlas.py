@@ -15,6 +15,7 @@ FILES = [
     Path("creatures/animals/umbrafang/model.geo.json"),
     Path("creatures/animals/skyray/model.geo.json"),
     Path("creatures/animals/skyray_calf/model.geo.json"),
+    *[Path(f"creatures/vanilla_hostiles/{name}/model.geo.json") for name in ("zombie", "skeleton", "creeper", "spider", "drowned")],
 ]
 
 def finite_vector(value, length, label, errors):
