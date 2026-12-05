@@ -12,7 +12,8 @@
     "expressive face and readable eyes",
     "material-specific shading and marbling",
     "GeckoLib animations where articulation requires them",
-    "optional Fabric visuals with safe vanilla fallback"
+    "optional Fabric visuals with safe vanilla fallback",
+    "Do not recreate vanilla Minecraft mobs or their AI; preserve their entity types and mechanics. Only the five approved hostile families receive optional visual-only redesigns."
   ],
   "entities": [
     {
@@ -698,5 +699,14 @@
       ],
       "runtime_verified": false
     }
+  ],
+  "vanilla_entity_policy": "data/vanilla-mob-visual-policy-v1.json",
+  "vanilla_mobs_are_not_custom_species": true,
+  "vanilla_visual_redesign_families": [
+    "zombies",
+    "skeletons",
+    "creepers",
+    "spiders",
+    "drowned"
   ]
 }
