@@ -169,6 +169,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         registerAudioSound("jade_whisperfox.call", "jade_whisperfox_call");
         registerAudioSound("jade_whisperfox.forage", "jade_whisperfox_forage");
         registerAudioSound("jade_whisperfox.alert", "jade_whisperfox_alert");
+        registerAudioSound("umbrafang.howl", "umbrafang_howl");
     }
 
     private static void registerAudioSound(String eventId, String soundPath) {
@@ -186,11 +187,16 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             String playedKey = uuid + ":" + cue.eventId() + ":" + cue.expiresAtWorldTime();
             if (PLAYED_AUDIO_CUES.contains(playedKey)) continue;
             Entity entity = findLoadedEntity(client, uuid);
-            if (entity == null || !JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) continue;
+            if (entity == null) continue;
+            String species = ENTITY_SPECIES.get(uuid);
+            boolean matchingSpecies = cue.eventId().startsWith("umbrafang.")
+                    ? UMBRAFANG.equals(species) : JADE_WHISPERFOX.equals(species);
+            if (!matchingSpecies) continue;
             SoundEvent sound = AUDIO_SOUNDS.get(cue.eventId());
             if (sound == null) continue;
             client.world.playSoundFromEntity(null, entity, sound, SoundCategory.NEUTRAL,
-                    cue.eventId().endsWith(".alert") ? 0.95f : 0.72f, 1.0f);
+                    cue.eventId().endsWith(".howl") ? 1.0f
+                            : cue.eventId().endsWith(".alert") ? 0.95f : 0.72f, 1.0f);
             PLAYED_AUDIO_CUES.add(playedKey);
         }
     }
@@ -200,15 +206,18 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     private static boolean safeAudioEvent(String value) {
         return "jade_whisperfox.breath".equals(value) || "jade_whisperfox.sniff".equals(value)
                 || "jade_whisperfox.call".equals(value) || "jade_whisperfox.forage".equals(value)
-                || "jade_whisperfox.alert".equals(value);
+                || "jade_whisperfox.alert".equals(value)
+                || "umbrafang.howl".equals(value);
     }
     private static int audioPriority(String event) {
+        if (event.endsWith(".howl")) return 5;
         if (event.endsWith(".alert")) return 4;
         if (event.endsWith(".forage")) return 3;
         if (event.endsWith(".sniff")) return 2;
         return 1;
     }
     private static long audioCooldownTicks(String event) {
+        if (event.endsWith(".howl")) return 100L;
         if (event.endsWith(".breath") || event.endsWith(".call")) return 2400L;
         if (event.endsWith(".sniff")) return 160L;
         if (event.endsWith(".forage")) return 1200L;
