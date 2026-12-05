@@ -46,13 +46,22 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         openCodexKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aetherium_texturas_3d.open_codex", InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_J, "category.aetherium_texturas_3d"));
+        PayloadTypeRegistry.playC2S().register(EonarisCodexRequestPayload.ID, EonarisCodexRequestPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(EonarisCodexDataPayload.ID, EonarisCodexDataPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntitySpeciesPayload.ID, EntitySpeciesPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntityBehaviorPayload.ID, EntityBehaviorPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntityAudioPayload.ID, EntityAudioPayload.CODEC);
+        ClientPlayNetworking.registerGlobalReceiver(EonarisCodexDataPayload.ID, (payload, context) -> {
+            if (!JADE_WHISPERFOX.equals(payload.speciesId()) || payload.evidenceIds().length() > 2048) return;
+            context.client().execute(() -> EonarisCodexScreen.setServerSnapshot(
+                    payload.discovered(), payload.evidenceIds()));
+        });
         ClientPlayNetworking.registerGlobalReceiver(EonarisEvidencePayload.ID, (payload, context) -> {
             if (!safe(payload.speciesId()) || !safe(payload.evidenceId())) return;
-            context.client().execute(() -> context.client().setScreen(new EonarisEvidenceScreen(payload.speciesId(), payload.evidenceId())));
+            context.client().execute(() -> {
+                context.client().setScreen(new EonarisEvidenceScreen(payload.speciesId(), payload.evidenceId()));
+            });
         });
         ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
             if (payload.entityUuid() == null || payload.entityUuid().length() > 36 || !JADE_WHISPERFOX.equals(payload.speciesId())) return;
@@ -94,7 +103,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openCodexKey.wasPressed()) {
-                if (client.player != null) client.setScreen(new EonarisCodexScreen());
+                if (client.player != null) openCodex(client);
             }
             if (client.world == null) {
                 AUDIO_WORLD = null;
@@ -124,6 +133,19 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
+    }
+
+    private static void openCodex(net.minecraft.client.MinecraftClient client) {
+        EonarisCodexScreen.clearServerSnapshot();
+        client.setScreen(new EonarisCodexScreen());
+        ClientPlayNetworking.send(new EonarisCodexRequestPayload("open"));
+    }
+
+    static void requestCodexSnapshot(net.minecraft.client.MinecraftClient client) {
+        if (client != null && client.player != null) {
+            EonarisCodexScreen.clearServerSnapshot();
+            ClientPlayNetworking.send(new EonarisCodexRequestPayload("open"));
+        }
     }
 
     private static void registerAudioSounds() {
