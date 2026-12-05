@@ -15,8 +15,8 @@ Estado: `texturing` — blockout y atlas procedural inicial; pendiente de aproba
 - El atlas procedural 128×128 se genera mediante `tools/generate_solaryn_atlas.py` y se empaqueta en `assets/aetherium_texturas_3d/textures/entity/solaryn.png`.
 - No se abrió Blockbench; no se certifican costuras, orientación de caras, pivotes ni lectura visual real.
 - El renderer GeckoLib está registrado con compuerta por identidad `aetherium:solaryn`; Paper tiene un piloto de identidad/aparición para Solaryn.
-- Paper ya activa `dawn_step` mediante Paso del Alba (F), con validación de dueño, suelo, energía y cooldown; Fabric consume el estado y reproduce el clip GeckoLib.
-- No hay prueba en Minecraft ni multiplayer.
+- Paper activa `dawn_step` mediante Paso del Alba (F), validando dueño montado, suelo, energía y cooldown; Fabric consume el estado y reproduce el clip GeckoLib.
+- La habilidad y el renderer siguen pendientes de prueba en Minecraft y multiplayer.
 
 ## Criterio para aprobar
 Revisar el atlas generado y sus UV por cara en Blockbench, ajustar pivotes y transiciones, completar comportamiento Paper y ejecutar pruebas con cliente Fabric y vanilla.
@@ -32,3 +32,7 @@ Paper now publishes tracked Solaryn movement/look states (`idle`, `walk`, `gallo
 
 ## Paso del Alba — sincronización revisada
 Paper aplica la aceleración y emite partículas/sonido; el estado semántico `dawn_step` se envía a los clientes que rastrean la montura. `SolarynAnimatable` selecciona `animation.solaryn.dawn_step`. No se requiere keybind propio del mod: la tecla F del juego activa el evento Paper y funciona también con cliente vanilla. Pendiente medir visualmente el encadenado de la animación y el dash en una sesión real.
+
+
+## Atlas pass — 2026-12-05
+The procedural atlas generator now uses the actual UV anchors and cuboid-net dimensions from `model.geo.json`, including the separate horn tip, muzzle, mane, tail flame, hooves, cheeks, eyes and chest emblem. The coat uses stepped ivory/warm-shadow planes with grouped fur marks; the sunrise mane and crest use a darker root, amber midtones and small pale-gold highlights. The amber eyes now have a dark upper lash, pupil and square catchlight. This is still a generated first pass: inspect the rendered faces and UV seams in Blockbench before approving it.
