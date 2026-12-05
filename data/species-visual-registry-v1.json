@@ -54,14 +54,13 @@
       "name": "Umbrafang, Lobo de Eclipse",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "concept",
-      "renderer": "not_implemented",
+      "visual_state": "texturing",
+      "renderer": "assets_prepared_renderer_not_registered",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/base.png",
-        "preview/",
+        "textures/entity/umbrafang.png",
         "REVIEW.md"
       ],
       "runtime_verified": false
