@@ -1,0 +1,18 @@
+{
+  "id": "aetherium:kirin_jade",
+  "display_name": "Kirin de Jade",
+  "category": "creature",
+  "group": "mount",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/kirin_jade.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "GeckoLib",
+  "status": "modeling",
+  "variants": [],
+  "notes": "First Minecraft-style blockout geometry committed. Anime 3D direction: slightly oversized expressive head, short muzzle, faceted jade horn, layered neck mane, compact quadruped proportions. Texture atlas and GeckoLib clips are not yet present; this is not integrated or in-game verified."
+}
