@@ -148,6 +148,14 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         }
     }
 
+    private static Entity findLoadedEntity(net.minecraft.client.MinecraftClient client, UUID uuid) {
+        if (client.world == null) return null;
+        for (Entity entity : client.world.getEntities()) {
+            if (uuid.equals(entity.getUuid())) return entity;
+        }
+        return null;
+    }
+
     private static void registerAudioSounds() {
         registerAudioSound("jade_whisperfox.breath", "jade_whisperfox_breath");
         registerAudioSound("jade_whisperfox.sniff", "jade_whisperfox_sniff");
@@ -170,7 +178,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             if (cue.expiresAtWorldTime() <= now) continue;
             String playedKey = uuid + ":" + cue.eventId() + ":" + cue.expiresAtWorldTime();
             if (PLAYED_AUDIO_CUES.contains(playedKey)) continue;
-            Entity entity = client.world.getEntity(uuid);
+            Entity entity = findLoadedEntity(client, uuid);
             if (entity == null || !JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) continue;
             SoundEvent sound = AUDIO_SOUNDS.get(cue.eventId());
             if (sound == null) continue;
