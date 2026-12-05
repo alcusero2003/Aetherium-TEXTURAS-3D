@@ -29,9 +29,21 @@ val generateAudioAssets = tasks.register<Exec>("generateAudioAssets") {
     )
 }
 
+val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
+    val outputDirectory = layout.buildDirectory.dir("generated/solaryn-resources")
+    inputs.file(rootProject.file("tools/generate_solaryn_atlas.py"))
+    outputs.dir(outputDirectory)
+    commandLine(
+        "python3",
+        rootProject.file("tools/generate_solaryn_atlas.py").absolutePath,
+        outputDirectory.get().asFile.absolutePath
+    )
+}
+
 tasks.processResources {
-    dependsOn(generateAudioAssets)
-    from(layout.buildDirectory.dir("generated/audio-resources"))\n    from(layout.buildDirectory.dir("generated/solaryn-resources"))
+    dependsOn(generateAudioAssets, generateSolarynAtlas)
+    from(layout.buildDirectory.dir("generated/audio-resources"))
+    from(layout.buildDirectory.dir("generated/solaryn-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
     // The shared asset library is the source of truth; copy the Jade Fox resources into the runtime namespace.
