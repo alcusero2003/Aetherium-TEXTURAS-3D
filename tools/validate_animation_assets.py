@@ -17,6 +17,7 @@ ASSETS = [
      Path("creatures/animals/skyray/animations.animation.json")),
     (Path("creatures/animals/skyray_calf/model.geo.json"),
      Path("creatures/animals/skyray_calf/animations.animation.json")),
+    *[(Path(f"creatures/vanilla_hostiles/{name}/model.geo.json"), Path(f"creatures/vanilla_hostiles/{name}/animations.animation.json")) for name in ("zombie", "skeleton", "creeper", "spider", "drowned")],
 ]
 
 def load(path):
