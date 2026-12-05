@@ -53,8 +53,8 @@ public final class SolarynRenderer extends EntityRenderer<HorseEntity, SolarynRe
     }
 
     @Override
-    public Identifier getTexture(HorseEntity entity) {
-        return vanillaRenderer.getTexture(entity);
+    public Identifier getTexture(SolarynRenderState state) {
+        return vanillaRenderer.getTexture(state);
     }
 
     public static final class SolarynRenderState extends HorseEntityRenderState {
