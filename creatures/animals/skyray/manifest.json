@@ -11,9 +11,9 @@
     128,
     128
   ],
-  "renderer": "not_implemented",
-  "status": "modeling",
+  "renderer": "species_gated_geckolib_allay_renderer_registered",
+  "status": "renderer_integrated_pending_paper_runtime",
   "variants": [],
-  "notes": "First blockout geometry and animation prototypes. Adult manta silhouette uses a flattened diamond disc, articulated continuous pectoral fins, short cephalic lobes and segmented stabilizer tail. Paper runtime, Fabric renderer, UV/art review and in-game validation are not implemented.",
+  "notes": "Adult celestial manta blockout with articulated pectoral fins, segmented stabilizer tail and eight flight clips. Fabric renderer is registered on Allay fallback and only replaces appearance for Paper-synced aetherium:skyray identity. Paper spawn, authoritative flight, energy, mount control, UV/art review and in-game validation remain pending.",
   "texture_generation": "tools/generate_skyray_atlas.py"
 }
