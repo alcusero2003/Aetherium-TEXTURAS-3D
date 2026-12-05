@@ -18,11 +18,14 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
     static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
+    // Last semantic cue per entity; playback remains disabled until original OGG assets are present.
+    static final ConcurrentMap<UUID, String> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
 
     @Override public void onInitializeClient() {
         PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntitySpeciesPayload.ID, EntitySpeciesPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(EntityBehaviorPayload.ID, EntityBehaviorPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(EntityAudioPayload.ID, EntityAudioPayload.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(EonarisEvidencePayload.ID, (payload, context) -> {
             if (!safe(payload.speciesId()) || !safe(payload.evidenceId())) return;
             context.client().execute(() -> context.client().setScreen(new EonarisEvidenceScreen(payload.speciesId(), payload.evidenceId())));
@@ -41,14 +44,27 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
                 context.client().execute(() -> ENTITY_BEHAVIOR.put(uuid, payload.behaviorState()));
             } catch (IllegalArgumentException ignored) { }
         });
+        ClientPlayNetworking.registerGlobalReceiver(EntityAudioPayload.ID, (payload, context) -> {
+            if (payload.entityUuid() == null || payload.entityUuid().length() > 36 || !safeAudioEvent(payload.audioEvent())) return;
+            try {
+                UUID uuid = payload.parsedUuid();
+                context.client().execute(() -> ENTITY_AUDIO_EVENTS.put(uuid, payload.audioEvent()));
+            } catch (IllegalArgumentException ignored) { }
+        });
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             ENTITY_SPECIES.remove(entity.getUuid());
             ENTITY_BEHAVIOR.remove(entity.getUuid());
+            ENTITY_AUDIO_EVENTS.remove(entity.getUuid());
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
     }
     private static boolean safe(String value) { return value != null && value.length() <= 128 && value.matches("[a-z0-9_.:-]+"); }
+    private static boolean safeAudioEvent(String value) {
+        return "jade_whisperfox.breath".equals(value) || "jade_whisperfox.sniff".equals(value)
+                || "jade_whisperfox.call".equals(value) || "jade_whisperfox.forage".equals(value)
+                || "jade_whisperfox.alert".equals(value);
+    }
     private static boolean safeBehavior(String value) {
         return "idle".equals(value) || "walk".equals(value) || "alert".equals(value) || "rest".equals(value) || "sniff".equals(value);
     }
