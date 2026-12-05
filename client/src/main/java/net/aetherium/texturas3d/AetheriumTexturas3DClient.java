@@ -1,16 +1,55 @@
 package net.aetherium.texturas3d;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.minecraft.entity.EntityType;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Optional client-side visual layer. The server remains authoritative for gameplay. */
 public final class AetheriumTexturas3DClient implements ClientModInitializer {
     public static final String MOD_ID = "aetherium_texturas_3d";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
+    static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
+    static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
 
-    @Override
-    public void onInitializeClient() {
-        LOGGER.info("AETHERIUM Texturas 3D client initialized. Visual entity registrations will load from the asset catalog.");
+    @Override public void onInitializeClient() {
+        PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(EntitySpeciesPayload.ID, EntitySpeciesPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(EntityBehaviorPayload.ID, EntityBehaviorPayload.CODEC);
+        ClientPlayNetworking.registerGlobalReceiver(EonarisEvidencePayload.ID, (payload, context) -> {
+            if (!safe(payload.speciesId()) || !safe(payload.evidenceId())) return;
+            context.client().execute(() -> context.client().setScreen(new EonarisEvidenceScreen(payload.speciesId(), payload.evidenceId())));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
+            if (payload.entityUuid() == null || payload.entityUuid().length() > 36 || !JADE_WHISPERFOX.equals(payload.speciesId())) return;
+            try {
+                UUID uuid = payload.parsedUuid();
+                context.client().execute(() -> ENTITY_SPECIES.put(uuid, payload.speciesId()));
+            } catch (IllegalArgumentException ignored) { }
+        });
+        ClientPlayNetworking.registerGlobalReceiver(EntityBehaviorPayload.ID, (payload, context) -> {
+            if (payload.entityUuid() == null || payload.entityUuid().length() > 36 || !safeBehavior(payload.behaviorState())) return;
+            try {
+                UUID uuid = payload.parsedUuid();
+                context.client().execute(() -> ENTITY_BEHAVIOR.put(uuid, payload.behaviorState()));
+            } catch (IllegalArgumentException ignored) { }
+        });
+        ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
+            ENTITY_SPECIES.remove(entity.getUuid());
+            ENTITY_BEHAVIOR.remove(entity.getUuid());
+        });
+        EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
+        LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
+    }
+    private static boolean safe(String value) { return value != null && value.length() <= 128 && value.matches("[a-z0-9_.:-]+"); }
+    private static boolean safeBehavior(String value) {
+        return "idle".equals(value) || "walk".equals(value) || "alert".equals(value) || "rest".equals(value) || "sniff".equals(value);
     }
 }
