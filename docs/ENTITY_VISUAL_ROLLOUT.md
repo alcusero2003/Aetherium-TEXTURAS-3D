@@ -118,3 +118,22 @@ Esta sección prevalece sobre las descripciones históricas anteriores de Kirin,
 No se eleva ninguna de estas especies a in_game_verified por el mero éxito de CI. La validación visual de Blockbench y las pruebas en Minecraft 1.21.4 con clientes Fabric y vanilla siguen siendo gates obligatorios.
 
 Build Fabric de referencia: run https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47546719902, commit a345944c7c7f36038ed2fc0fb052c7570b9bbf88, artefacto 160352 bytes, SHA-256 90ab846b5eb7d59cdf02e83d76f5d2411b0cb070f1604904b538f7c0371e0958.
+
+
+## Política aprobada: mobs vanilla — 2026-12-05
+
+Las criaturas originales de Minecraft se consideran entidades normales del mundo. No se recrean como especies AETHERIUM, no reciben IA duplicada ni requieren un piloto Paper propio. Se conservan sus tipos, atributos, hitboxes, navegación, combate, drops y demás mecánicas vanilla.
+
+La única excepción visual aprobada comprende cinco familias: zombis, esqueletos, creepers, arañas y ahogados. El rediseño será solo de apariencia: texturas, materiales y, cuando sea seguro, capas/renderers del cliente. No cambia el comportamiento. Se mantienen también las variantes vanilla correspondientes (por ejemplo, husk, stray, bogged, wither skeleton y cave spider), cada una con sus características originales.
+
+Los clientes sin Fabric verán las apariencias vanilla originales y jugarán con las mismas mecánicas. No se crearán entradas de especie AETHERIUM ni huevos propios en el Zoológico para los mobs vanilla. El documento canónico es `data/vanilla-mob-visual-policy-v1.json`.
+
+### Priorización artística de las cinco familias
+- **Zombis:** terror gótico elegante, ropa y armaduras antiguas deterioradas, carne y hueso por planos pixelados, ojos inquietantes sin perder la silueta clásica.
+- **Esqueletos:** arqueros/guerreros de hueso envejecido, ornamentos antiguos, metal desgastado y ojos espectrales; variantes distinguibles.
+- **Creepers:** corrupción ancestral, grietas y energía contenida, textura por capas; conservar la cara y silueta icónicas.
+- **Arañas:** caparazón oscuro segmentado, patas articuladas, ojos múltiples y detalles arácnidos elegantes; la araña de cueva conserva tamaño y veneno.
+- **Ahogados:** no-muertos abisales, algas, coral, conchas y armadura corroída; conservar natación, tridente y comportamiento acuático.
+
+### Límite técnico
+No reemplazar globalmente renderers de forma que altere otros mods o variantes no previstas. Aplicar overrides acotados por tipo y fallback vanilla. Validar cada variante en cliente Fabric y cliente vanilla, comprobando IA, hitbox, navegación, combate y drops antes de aprobar.
