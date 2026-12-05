@@ -18,6 +18,9 @@ required = {
     "assets/aetherium_texturas_3d/geo/solaryn.geo.json",
     "assets/aetherium_texturas_3d/animations/solaryn.animation.json",
     "assets/aetherium_texturas_3d/textures/entity/solaryn.png",
+    "assets/aetherium_texturas_3d/geo/kirin_jade.geo.json",
+    "assets/aetherium_texturas_3d/animations/kirin_jade.animation.json",
+    "assets/aetherium_texturas_3d/textures/entity/kirin_jade.png",
 }
 
 for jar in jars:
@@ -29,6 +32,7 @@ for jar in jars:
         for texture in (
             "assets/aetherium_texturas_3d/textures/entity/jade_whisperfox.png",
             "assets/aetherium_texturas_3d/textures/entity/solaryn.png",
+            "assets/aetherium_texturas_3d/textures/entity/kirin_jade.png",
         ):
             image = Image.open(BytesIO(archive.read(texture)))
             image.verify()
@@ -45,6 +49,15 @@ for jar in jars:
                             f"({len(colors)} colors)"
                         )
                 print("OK Jade Whisperfox anime_eyes UV islands: two painted 8x8 regions")
+            if texture.endswith("kirin_jade.png"):
+                for island in ((0, 56, 8, 64), (8, 56, 16, 64)):
+                    colors = set(image.crop(island).convert("RGBA").getdata())
+                    if len(colors) < 6:
+                        raise SystemExit(
+                            f"{jar.name}: Kirin eye island {island} lacks painted detail "
+                            f"({len(colors)} colors)"
+                        )
+                print("OK Kirin anime_eyes UV islands: two painted 8x8 regions")
             print(f"OK texture {texture}: {image.width}x{image.height}")
         print(f"OK packaged resources: {jar}")
 print("Client JAR resource verification passed.")
