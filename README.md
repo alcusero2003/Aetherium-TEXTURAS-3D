@@ -51,7 +51,7 @@ El objetivo es un **Minecraft 3D mejorado**, no realismo ajeno al juego: silueta
 
 ## Estado de implementación
 
-La rama `feature/fabric-visual-client-foundation` ya registra el renderer GeckoLib del Zorrito, sincroniza identidad/conducta desde Paper, genera cinco cues OGG originales durante el build y presenta un lector inicial de EÓNARIS accesible con J. El lector aún no está conectado al progreso completo por jugador ni al catálogo entero. No marcar entidades como `in_game_verified` hasta probarlas en juego; siguen pendientes las pruebas reales de render, animaciones, audio y multiplayer.
+La rama `feature/fabric-visual-client-foundation` ya registra el renderer GeckoLib del Zorrito, sincroniza identidad/conducta desde Paper, genera cinco cues OGG originales durante el build y presenta un lector inicial de EÓNARIS accesible con J. El lector ya consulta a Paper al abrirse y muestra el estado personal de descubrimiento del Zorrito Susurrante de Jade y las evidencias registradas. La respuesta procede de `discoveries.yml` del jugador; todavía falta ampliar el protocolo al catálogo completo de especies y categorías. No marcar entidades como `in_game_verified` hasta probarlas en juego; siguen pendientes las pruebas reales de render, animaciones, audio y multiplayer.
 
 ## Próximas familias
 
