@@ -12,7 +12,7 @@
     128
   ],
   "renderer": "GeckoLib",
-  "status": "modeling",
+  "status": "texturing",
   "variants": [],
-  "notes": "First Minecraft-style blockout geometry committed. Anime 3D direction: slightly oversized expressive head, short muzzle, faceted jade horn, layered neck mane, compact quadruped proportions. Texture atlas and GeckoLib clips are not yet present; this is not integrated or in-game verified."
+  "notes": "First blockout geometry, expressive eye/cheek bones, first GeckoLib animation set, and first 128x128 pixel-painted atlas are committed. Anime 3D Minecraft direction: slightly oversized expressive face, layered cheeks, short muzzle, faceted jade horn, layered mane and compact quadruped proportions. UV bounds/hierarchy and pixel alignment still require CI plus Blockbench visual review; animation timing/pivots require in-game testing. Not integrated or in_game_verified."
 }
