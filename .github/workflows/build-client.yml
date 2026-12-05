@@ -34,7 +34,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.12.1"
-      - name: Validate synchronized species visual registry
+      - name: Generate five vanilla hostile 3D asset sets
+        run: python tools/generate_vanilla_hostile_batch.py build/generated/vanilla-hostiles\n      - name: Validate synchronized species visual registry
         run: python tools/validate_visual_registry.py
       - name: Validate creature geometry UV atlas bounds
         run: python tools/validate_geometry_atlas.py
