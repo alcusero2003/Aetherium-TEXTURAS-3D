@@ -20,4 +20,4 @@ Cada entidad debe tener ID estable, categoría, alineamiento, modelo GeckoLib, a
 - Las entidades vanilla no deben cambiar de apariencia por accidente.
 
 ## Estado inicial
-El proyecto ya contiene el paquete de recursos del Zorrito Susurrante de Jade. Esta primera base crea el módulo Fabric y el empaquetado automático de sus recursos. Aún no declara el renderer GeckoLib final ni sincroniza identidad Paper→Fabric; esos hitos requieren implementación y pruebas separadas.
+El proyecto ya contiene el módulo Fabric, el renderer GeckoLib del Zorrito, el registro de payloads Paper→Fabric y el empaquetado automático de modelo, textura y animaciones. El renderer solo sustituye zorros cuyo ID sincronizado sea `aetherium:jade_whisperfox`; los zorros vanilla conservan su renderer original. La compilación de Actions está verificada, pero la apariencia, el orden de sincronización y las animaciones todavía requieren pruebas dentro de Minecraft y en multiplayer.
