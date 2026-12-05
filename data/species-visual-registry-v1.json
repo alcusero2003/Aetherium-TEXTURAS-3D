@@ -20,8 +20,8 @@
       "name": "Solaryn, Corcel del Alba",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "concept",
-      "renderer": "not_implemented",
+      "visual_state": "modeling",
+      "renderer": "prototype_assets_unintegrated",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
