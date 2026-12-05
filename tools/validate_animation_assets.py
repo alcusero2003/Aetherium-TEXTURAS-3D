@@ -7,6 +7,8 @@ from pathlib import Path
 ASSETS = [
     (Path("creatures/animals/kirin_jade/model.geo.json"),
      Path("creatures/animals/kirin_jade/animations.animation.json")),
+    (Path("creatures/animals/solaryn/model.geo.json"),
+     Path("creatures/animals/solaryn/animations.animation.json")),
     (Path("creatures/animals/jade_whisperfox/model.geo.json"),
      Path("creatures/animals/jade_whisperfox/animations.animation.json")),
 ]
