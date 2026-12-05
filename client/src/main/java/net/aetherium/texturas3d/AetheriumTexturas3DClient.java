@@ -135,8 +135,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             PLAYED_AUDIO_CUES.removeIf(key -> key.startsWith(prefix));
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
-        // Solaryn renderer scaffold is compiled but deliberately not registered until its
-        // dedicated painted atlas is present; this avoids a pink/black placeholder in-game.
+        EntityRendererRegistry.register(EntityType.HORSE, SolarynRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderer GeckoLib del Zorrito registrado.");
     }
 
