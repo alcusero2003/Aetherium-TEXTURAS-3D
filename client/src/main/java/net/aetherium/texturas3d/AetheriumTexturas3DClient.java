@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.entity.EntityType;
+import net.minecraft.client.world.ClientWorld;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -23,6 +24,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final ConcurrentMap<UUID, AudioCue> ENTITY_AUDIO_EVENTS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<String, Long> AUDIO_COOLDOWNS = new ConcurrentHashMap<>();
     private static final long AUDIO_CUE_TTL_TICKS = 40L;
+    private static volatile ClientWorld AUDIO_WORLD;
 
     record AudioCue(String eventId, long expiresAtWorldTime) {}
 
@@ -75,9 +77,15 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.world == null) {
+                AUDIO_WORLD = null;
                 ENTITY_AUDIO_EVENTS.clear();
                 AUDIO_COOLDOWNS.clear();
                 return;
+            }
+            if (AUDIO_WORLD != client.world) {
+                AUDIO_WORLD = client.world;
+                ENTITY_AUDIO_EVENTS.clear();
+                AUDIO_COOLDOWNS.clear();
             }
             long now = client.world.getTime();
             ENTITY_AUDIO_EVENTS.entrySet().removeIf(entry -> entry.getValue().expiresAtWorldTime() <= now);
