@@ -7,9 +7,12 @@
   "model": "model.geo.json",
   "texture": "textures/jade_whisperfox.png",
   "animations": "animations.animation.json",
-  "texture_resolution": [128, 128],
+  "texture_resolution": [
+    128,
+    128
+  ],
   "renderer": "GeckoLib",
-  "status": "integrating",
+  "status": "modeling",
   "variants": [],
-  "notes": "Modelo piloto transferido desde Aetherium-bestiario. Validar UV, escala, animaciones y apariencia dentro de Minecraft antes de marcar in_game_verified."
+  "notes": "Geometría ampliada con volumen facial, cejas, bandas minerales en ambas colas y pequeños detalles de patas. UV y textura marmoleada aún requieren revisión visual en Blockbench y Minecraft; no marcar in_game_verified."
 }
