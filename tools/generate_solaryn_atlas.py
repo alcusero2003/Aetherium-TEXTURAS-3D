@@ -45,7 +45,7 @@ def shaded_patch(box, palette, motif="coat"):
                      palette[2 if (x // 7 + row // 4) % 2 else 3])
         if width >= 8:
             draw.line((x0 + 1, y0 + height // 2, x0 + width // 3, y0 + height // 2),
-                      fill=palette[4], width=1)
+                      fill=palette[min(4, len(palette) - 1)], width=1)
     elif motif in ("mane", "crest", "flame"):
         # Short stepped locks with dark roots and a bright outer edge.
         for index, x in enumerate(range(x0 + 1, x1, 4)):
