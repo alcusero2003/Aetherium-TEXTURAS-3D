@@ -6,7 +6,7 @@ import zipfile
 from PIL import Image
 from io import BytesIO
 
-jars = sorted(Path("client/build/libs").glob("*.jar"))
+jars = sorted(p for p in Path("client/build/libs").glob("*.jar") if not p.name.endswith("-sources.jar"))
 if not jars:
     raise SystemExit("No distributable client JAR found")
 
