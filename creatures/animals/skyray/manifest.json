@@ -1,0 +1,19 @@
+{
+  "id": "aetherium:skyray",
+  "display_name": "Skyray, Mantarraya Celeste",
+  "category": "mount",
+  "group": "mount",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/skyray.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "not_implemented",
+  "status": "modeling",
+  "variants": [],
+  "notes": "First blockout geometry and animation prototypes. Adult manta silhouette uses a flattened diamond disc, articulated continuous pectoral fins, short cephalic lobes and segmented stabilizer tail. Paper runtime, Fabric renderer, UV/art review and in-game validation are not implemented.",
+  "texture_generation": "tools/generate_skyray_atlas.py"
+}
