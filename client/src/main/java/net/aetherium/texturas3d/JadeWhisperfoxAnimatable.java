@@ -18,6 +18,7 @@ public final class JadeWhisperfoxAnimatable implements GeoReplacedEntity {
     private static final RawAnimation ALERT = RawAnimation.begin().thenPlayAndHold("animation.jade_whisperfox.alert");
     private static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("animation.jade_whisperfox.sleep");
     private static final RawAnimation SNIFF = RawAnimation.begin().thenPlayAndHold("animation.jade_whisperfox.sniff");
+    private static final RawAnimation FORAGE = RawAnimation.begin().thenPlayAndHold("animation.jade_whisperfox.forage");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     @Override
@@ -27,6 +28,10 @@ public final class JadeWhisperfoxAnimatable implements GeoReplacedEntity {
             FoxEntity fox = rendered instanceof FoxEntity f ? f : null;
             if (fox == null) return state.setAndContinue(state.isMoving() ? WALK : IDLE);
 
+            AetheriumTexturas3DClient.AudioCue cue = AetheriumTexturas3DClient.ENTITY_AUDIO_EVENTS.get(fox.getUuid());
+            if (cue != null && "jade_whisperfox.forage".equals(cue.eventId())) {
+                return state.setAndContinue(FORAGE);
+            }
             String synced = AetheriumTexturas3DClient.ENTITY_BEHAVIOR.get(fox.getUuid());
             if (synced != null) {
                 switch (synced) {
