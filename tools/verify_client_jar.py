@@ -33,6 +33,9 @@ required = {
     "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",
     "assets/aetherium_texturas_3d/sounds.json",
     "assets/aetherium_texturas_3d/sounds/umbrafang_howl.ogg",
+    *[f"assets/aetherium_texturas_3d/geo/vanilla_{name}.geo.json" for name in ("zombie", "skeleton", "creeper", "spider", "drowned")],
+    *[f"assets/aetherium_texturas_3d/animations/vanilla_{name}.animation.json" for name in ("zombie", "skeleton", "creeper", "spider", "drowned")],
+    *[f"assets/aetherium_texturas_3d/textures/entity/vanilla_{name}.png" for name in ("zombie", "skeleton", "creeper", "spider", "drowned")],
 }
 
 for jar in jars:
@@ -41,6 +44,20 @@ for jar in jars:
         missing = sorted(required - names)
         if missing:
             raise SystemExit(f"{jar.name}: missing required resources: " + ", ".join(missing))
+        for family in ("zombie", "skeleton", "creeper", "spider", "drowned"):
+            geo_path = f"assets/aetherium_texturas_3d/geo/vanilla_{family}.geo.json"
+            anim_path = f"assets/aetherium_texturas_3d/animations/vanilla_{family}.animation.json"
+            geo = json.loads(archive.read(geo_path))
+            animations = json.loads(archive.read(anim_path))
+            if not geo.get("minecraft:geometry") or not animations.get("animations"):
+                raise SystemExit(f"{jar.name}: incomplete 3D model or animation data for {family}")
+            texture_path = f"assets/aetherium_texturas_3d/textures/entity/vanilla_{family}.png"
+            image = Image.open(BytesIO(archive.read(texture_path)))
+            image.verify()
+            image = Image.open(BytesIO(archive.read(texture_path)))
+            if image.size != (256, 256):
+                raise SystemExit(f"{jar.name}: {family} atlas must be 256x256, got {image.size}")
+            print(f"OK vanilla {family}: geometry, animation and {image.width}x{image.height} atlas")
         sound_manifest = json.loads(archive.read("assets/aetherium_texturas_3d/sounds.json"))
         if "umbrafang_howl" not in sound_manifest:
             raise SystemExit(f"{jar.name}: sounds.json is missing umbrafang_howl")
