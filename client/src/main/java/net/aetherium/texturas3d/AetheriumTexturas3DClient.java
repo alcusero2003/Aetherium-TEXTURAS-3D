@@ -31,6 +31,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
     static final String SOLARYN = "aetherium:solaryn";
     static final String KIRIN_JADE = "aetherium:kirin_jade";
     static final String UMBRAFANG = "aetherium:umbrafang";
+    static final String SKYRAY = "aetherium:skyray";
+    static final String SKYRAY_CALF = "aetherium:skyray_calf";
     static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
     static final ConcurrentMap<UUID, String> ENTITY_BEHAVIOR = new ConcurrentHashMap<>();
     // Short-lived semantic cue cache; cues are played once when the identified entity is available.
@@ -70,7 +72,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
             if (payload.entityUuid() == null || payload.entityUuid().length() > 36
                     || !(JADE_WHISPERFOX.equals(payload.speciesId()) || SOLARYN.equals(payload.speciesId())
-                    || KIRIN_JADE.equals(payload.speciesId()) || UMBRAFANG.equals(payload.speciesId()))) return;
+                    || KIRIN_JADE.equals(payload.speciesId()) || UMBRAFANG.equals(payload.speciesId())
+                    || SKYRAY.equals(payload.speciesId()) || SKYRAY_CALF.equals(payload.speciesId()))) return;
             try {
                 UUID uuid = payload.parsedUuid();
                 context.client().execute(() -> ENTITY_SPECIES.put(uuid, payload.speciesId()));
@@ -140,6 +143,8 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         EntityRendererRegistry.register(EntityType.HORSE, SolarynRenderer::new);
         EntityRendererRegistry.register(EntityType.WOLF, UmbrafangRenderer::new);
+        EntityRendererRegistry.register(EntityType.ALLAY, SkyrayRenderer::new);
+        EntityRendererRegistry.register(EntityType.BAT, SkyrayCalfRenderer::new);
         LOGGER.info("AETHERIUM Texturas 3D listo: renderers GeckoLib del Zorrito, Solaryn/Kirin y Umbrafang registrados.");
     }
 
@@ -229,6 +234,9 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         return "idle".equals(value) || "walk".equals(value) || "gallop".equals(value)
                 || "alert".equals(value) || "rest".equals(value) || "sniff".equals(value)
                 || "look".equals(value) || "dawn_step".equals(value)
-                || "howl".equals(value) || "pounce".equals(value);
+                || "howl".equals(value) || "pounce".equals(value)
+                || "idle_float".equals(value) || "glide".equals(value) || "flap_up".equals(value)
+                || "turn_left".equals(value) || "turn_right".equals(value) || "dive".equals(value)
+                || "land".equals(value) || "juvenile_idle".equals(value) || "juvenile_swim".equals(value);
     }
 }
