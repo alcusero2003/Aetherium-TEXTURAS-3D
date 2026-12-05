@@ -84,3 +84,12 @@ Se parsearon los JSON vigentes de Kirin, Solaryn y Umbrafang y se contrastaron j
 | Umbrafang | 27 | 30 | 6 | Todas resuelven | Todas resuelven | 0 |
 
 Esta es una auditoría estática de JSON, no una inspección de Blockbench: no certifica costuras, orientación visual de caras, intersecciones, pivotes percibidos ni calidad artística. Kirin ya dispone de `creatures/animals/kirin_jade/REVIEW.md` con los gates de revisión visual y prueba multicliente.
+
+### Skyray — blockout inicial coordinado
+
+- Adulto `aetherium:skyray`: geometría 3D inicial con disco romboidal aplanado, cabeza corta, aletas pectorales articuladas en tres segmentos por lado, cola segmentada y núcleo dorsal.
+- Cría `aetherium:skyray_calf`: geometría y rig propios, proporciones juveniles y clips independientes; no se considera montura.
+- Se añadieron clips GeckoLib prototipo para flotación, planeo, aleteo, giros, descenso, aterrizaje y alerta; la cría tiene `juvenile_idle` y `juvenile_swim`.
+- Atlas 128×128 para adulto y cría se genera en build mediante `tools/generate_skyray_atlas.py` y se empaqueta en el mod.
+- Validadores de geometría/UV y referencias de huesos/animaciones ahora incluyen ambas especies.
+- Estado de ambos: `modeling`. No hay renderer Fabric, runtime Paper ni validación in-game. Requiere revisión Blockbench, costuras/UV y prueba Minecraft 1.21.4 con clientes Fabric y vanilla.
