@@ -14,7 +14,7 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 
 | ID | Nombre | Dirección visual que debe guiar el futuro modelo | Estado de assets en este repo |
 |---|---|---|---|
-| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — geometría inicial, atlas procedural y renderer GeckoLib sobre caballo registrados; validación in-game pendiente |
+| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — blockout de 24 huesos, siete clips, atlas 128×128 refinado con islas UV alineadas, renderer GeckoLib y Paso del Alba sincronizado; falta revisión Blockbench y validación in-game |
 | `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `texturing` — blockout y atlas existentes; revisión pendiente |
 | `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `integrating` — geometría, atlas, animaciones, renderer GeckoLib y aullido incluidos; falta validar aspecto y controles en juego |
 | `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `concept` — sin carpeta de modelo |
@@ -60,3 +60,7 @@ El Kirin ya no está en la fase de “sin renderer”: se añadieron `KirinJadeM
 El piloto Paper correspondiente ya existe en el repositorio Bestiario: `KirinJadePilot`, comando `/eonariskirin spawn|info`, identidad PDC y envío de especie al comenzar el tracking. El registro compartido marca Kirin como `pilot` en Paper y `integrating` en cliente visual.
 
 **Evidencia:** build Fabric exitoso en run [47542412425](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47542412425), artefacto `Aetherium-Texturas-3D-client`, SHA-256 `3393024b49c25a3fbbf74059685f78018738ec85f38f20fc7d18c4f583ab46a3`. El build valida registro, UV, animaciones, compilación y recursos empaquetados. La revisión Blockbench y la prueba Minecraft 1.21.4 siguen pendientes; por tanto, Kirin no es `in_game_verified`.
+
+
+## Solaryn atlas refinement — 2026-12-05
+Se corrigieron las regiones pintadas para seguir las dimensiones de los UV de cada cubo del blockout: torso, pecho, cuello, cabeza, hocico, cresta, orejas, patas, pezuñas, crin, cola, llama, ojos, mejillas y emblema solar. El atlas separa pelaje marfil, sombra cálida, oro/ámbar, llama y pezuña oscura mediante planos escalonados, sin degradados borrosos. La compilación Fabric y el verificador del JAR pasaron en el commit `144e02243d8d46a93d1b23eab88ac87ed977a961` (Actions run `47545821023`). Sigue pendiente inspección artística real en Blockbench y prueba Minecraft 1.21.4; CI no valida costuras ni apariencia desde la cámara del juego.
