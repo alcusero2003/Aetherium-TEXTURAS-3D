@@ -73,8 +73,8 @@
       "name": "Skyray, Mantarraya Celeste",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "renderer_integrated_pending_paper_runtime",
-      "renderer": "species_gated_geckolib_allay_renderer_registered_client_identity_and_behavior_payloads_pending_paper_pilot_uv_review_and_game_validation",
+      "visual_state": "paper_identity_pilot_and_client_renderer_integrated_flight_runtime_pending",
+      "renderer": "species_gated_geckolib_allay_renderer_registered_paper_identity_behavior_tracking_sync_integrated_flight_controller_pending",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
@@ -708,5 +708,6 @@
     "creepers",
     "spiders",
     "drowned"
-  ]
+  ],
+  "vanilla_visual_batch_status": "five_family_rigs_atlases_and_animation_tracks_generated_and_validated_in_ci_pending_species_safe_renderer_integration"
 }
