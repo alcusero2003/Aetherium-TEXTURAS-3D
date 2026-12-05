@@ -21,7 +21,7 @@
       "group": "mounts",
       "kind": "mount",
       "visual_state": "texturing",
-      "renderer": "species_gated_geckolib_registered_pending_game_validation",
+      "renderer": "species_gated_geckolib_horse_renderer_registered_pending_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
@@ -55,7 +55,7 @@
       "group": "mounts",
       "kind": "mount",
       "visual_state": "integrating",
-      "renderer": "species_gated_geckolib_wolf_renderer_registered_pending_paper_identity",
+      "renderer": "species_gated_geckolib_wolf_renderer_registered_pending_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
