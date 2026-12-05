@@ -25,7 +25,7 @@ val generateAudioAssets = tasks.register<Exec>("generateAudioAssets") {
     commandLine(
         "python3",
         rootProject.file("tools/generate_audio.py").absolutePath,
-        outputDirectory.get().asFile.absolutePath
+        outputDirectory.get().dir("assets/aetherium_texturas_3d/sounds").asFile.absolutePath
     )
 }
 
