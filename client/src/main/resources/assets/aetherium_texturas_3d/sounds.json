@@ -14,4 +14,8 @@
   "jade_whisperfox_alert": {
     "sounds": [{ "name": "aetherium_texturas_3d:jade_whisperfox_alert", "attenuation_distance": 24 }]
   }
+,
+  "umbrafang_howl": {
+    "sounds": [{ "name": "aetherium_texturas_3d:umbrafang_howl", "attenuation_distance": 40 }]
+  }
 }
