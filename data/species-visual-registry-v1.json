@@ -20,13 +20,13 @@
       "name": "Solaryn, Corcel del Alba",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "modeling",
-      "renderer": "prototype_assets_unintegrated",
+      "visual_state": "texturing",
+      "renderer": "species_gated_geckolib_registered_pending_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/solaryn.png",
+        "textures/entity/solaryn.png",
         "textures/ATLAS_PLAN.md",
         "REVIEW.md"
       ],
