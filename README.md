@@ -82,3 +82,8 @@ Este estándar aplica a cada criatura, animal, montura, aliado, neutral, hostil,
 7. **Juego real:** comprobar Minecraft 1.21.4, perspectiva normal, rendimiento y al menos dos clientes antes de usar `in_game_verified`.
 
 El catálogo se trabajará por lotes, pero la calidad no se rebaja en entidades secundarias. Los pilotos actuales son el Zorrito Susurrante de Jade y el Kirin de Jade; su estado sigue siendo `texturing` hasta completar revisión artística, Blockbench e integración real.
+
+
+## Registro visual coordinado
+
+`data/species-visual-registry-v1.json` refleja los mismos **40 IDs únicos** del registro maestro `Aetherium-bestiario/data/production-registry-v1.json`. Para cada especie lleva el estado visual y los recursos exigidos. Actualizar ambos registros cuando una entidad avance de concepto a modelado, texturizado, integración o verificación real. No crear un segundo ID ni declarar runtime por tener assets.
