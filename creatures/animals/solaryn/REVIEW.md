@@ -1,7 +1,7 @@
 # Solaryn — revisión estática inicial
 
 Fecha: 2026-12-05  
-Estado: `texturing` — blockout y atlas procedural inicial; pendiente de aprobación visual.
+Estado: `texturing` — blockout, atlas UV refinado y clips revisados estáticamente; pendiente de aprobación visual.
 
 ## Comprobaciones realizadas
 - Geometría JSON parseable.
@@ -15,8 +15,8 @@ Estado: `texturing` — blockout y atlas procedural inicial; pendiente de aproba
 - El atlas procedural 128×128 se genera mediante `tools/generate_solaryn_atlas.py` y se empaqueta en `assets/aetherium_texturas_3d/textures/entity/solaryn.png`.
 - No se abrió Blockbench; no se certifican costuras, orientación de caras, pivotes ni lectura visual real.
 - El renderer GeckoLib está registrado con compuerta por identidad `aetherium:solaryn`; Paper tiene un piloto de identidad/aparición para Solaryn.
-- Paper activa `dawn_step` mediante Paso del Alba (F), validando dueño montado, suelo, energía y cooldown; Fabric consume el estado y reproduce el clip GeckoLib.
-- La habilidad y el renderer siguen pendientes de prueba en Minecraft y multiplayer.
+- Paper activa `dawn_step` mediante Paso del Alba (F), valida dueño montado, suelo, energía y cooldown, persiste el coste de energía y sincroniza también a quienes empiezan a rastrear la montura durante la ventana del efecto.
+- Fabric consume el estado y reproduce el clip GeckoLib; la habilidad y el renderer siguen pendientes de prueba en Minecraft y multiplayer.
 
 ## Criterio para aprobar
 Revisar el atlas generado y sus UV por cara en Blockbench, ajustar pivotes y transiciones, completar comportamiento Paper y ejecutar pruebas con cliente Fabric y vanilla.
