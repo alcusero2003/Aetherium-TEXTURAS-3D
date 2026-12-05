@@ -53,8 +53,10 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             try {
                 UUID uuid = payload.parsedUuid();
                 context.client().execute(() -> {
-                    if (clientWorldAvailable(context.client())
-                            && JADE_WHISPERFOX.equals(ENTITY_SPECIES.get(uuid))) {
+                    // Keep short-lived cues even if the species packet arrives later.
+                    // The renderer can only consume this cue after the entity is identified
+                    // as jade_whisperfox, so packet ordering cannot silently drop an event.
+                    if (clientWorldAvailable(context.client())) {
                         long now = context.client().world.getTime();
                         ENTITY_AUDIO_EVENTS.put(uuid, new AudioCue(payload.audioEvent(), now + AUDIO_CUE_TTL_TICKS));
                     }
