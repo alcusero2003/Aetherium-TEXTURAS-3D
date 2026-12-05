@@ -72,15 +72,16 @@
       "name": "Skyray, Mantarraya Celeste",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "concept",
+      "visual_state": "modeling",
       "renderer": "not_implemented",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/base.png",
-        "preview/",
-        "REVIEW.md"
+        "generated textures/entity/skyray.png",
+        "tools/generate_skyray_atlas.py",
+        "REVIEW.md",
+        "Blockbench preview pending"
       ],
       "runtime_verified": false
     },
@@ -548,15 +549,16 @@
       "name": "Cría de Skyray",
       "group": "juveniles",
       "kind": "juvenile",
-      "visual_state": "concept",
+      "visual_state": "modeling",
       "renderer": "not_implemented",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/base.png",
-        "preview/",
-        "REVIEW.md"
+        "generated textures/entity/skyray_calf.png",
+        "tools/generate_skyray_atlas.py",
+        "juvenile-specific rig",
+        "Blockbench preview pending"
       ],
       "runtime_verified": false
     },
