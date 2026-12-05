@@ -31,6 +31,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.12.1"
+      - name: Validate synchronized species visual registry
+        run: python tools/validate_visual_registry.py
       - name: Validate creature geometry UV atlas bounds
         run: python tools/validate_geometry_atlas.py
       - name: Validate GeckoLib animation keyframes and bone references
