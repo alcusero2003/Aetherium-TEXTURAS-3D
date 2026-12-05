@@ -61,6 +61,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             if (!safe(payload.speciesId()) || !safe(payload.evidenceId())) return;
             context.client().execute(() -> {
                 context.client().setScreen(new EonarisEvidenceScreen(payload.speciesId(), payload.evidenceId()));
+                requestCodexSnapshot(context.client());
             });
         });
         ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
