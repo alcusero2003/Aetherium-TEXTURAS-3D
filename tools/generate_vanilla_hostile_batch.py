@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Generate first-pass articulated GeckoLib geometry and pixel atlases for five vanilla hostile families.
+Visual-only assets: no entity types, hitboxes, AI, combat, or server mechanics are changed.
+"""
+from pathlib import Path
+import json, sys
+from PIL import Image, ImageDraw
+
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("build/generated/vanilla-hostiles")
+ROOT = Path("creatures/vanilla_hostiles")
+# Each part is a bone with one or more Minecraft-style cubes. Coordinates are deliberately blocky.
+FAMILIES = {
+ "zombie": {
+  "colors": [(58,91,66,255),(92,126,77,255),(39,58,47,255),(105,79,61,255),(161,128,84,255)],
+  "bones": [
+   ("root",None,(0,12,0),[]),("torso","root",(0,12,0),[(-4,6,-2,8,12,4,0,0),(-4,14,-2,8,4,4,32,0),(-4,8,-3,8,2,1,64,0)]),
+   ("head","root",(0,24,0),[(-4,24,-4,8,8,8,0,32),(-3,25,-5,6,2,1,32,32)]),
+   ("jaw","head",(0,24,-4),[(-3,23,-5,6,2,2,64,32)]),
+   ("eye_left","head",(-2,27,-4),[(-2,27,-4.5,1,1,1,96,32)]),("eye_right","head",(2,27,-4),[(1,27,-4.5,1,1,1,104,32)]),
+   ("arm_left","root",(-5,20,0),[(-7,10,-2,3,12,4,0,48),(-7,8,-2,3,3,4,24,48)]),
+   ("arm_right","root",(5,20,0),[(4,10,-2,3,12,4,48,48),(4,8,-2,3,3,4,72,48)]),
+   ("leg_left","root",(-2,12,0),[(-4,0,-2,4,12,4,0,72)]),("leg_right","root",(2,12,0),[(0,0,-2,4,12,4,32,72)]),
+   ("back_shackle","torso",(0,16,2),[(-4,13,2,8,5,1,64,72)])
+  ], "clips":["idle","walk","attack","hurt"]
+ },
+ "skeleton": {
+  "colors":[(211,207,183,255),(155,151,137,255),(89,83,76,255),(112,84,59,255),(226,220,198,255)],
+  "bones":[
+   ("root",None,(0,12,0),[]),("ribcage","root",(0,14,0),[(-4,13,-2,8,2,4,0,0),(-3,10,-2,6,2,4,32,0),(-3,17,-2,6,2,4,64,0),(-4,12,-2,1,6,4,0,16),(3,12,-2,1,6,4,16,16)]),
+   ("skull","root",(0,24,0),[(-4,24,-4,8,8,8,0,40),(-3,25,-5,2,2,1,32,40),(1,25,-5,2,2,1,40,40)]),
+   ("jaw","skull",(0,24,-3),[(-3,23,-5,6,2,2,56,40)]),
+   ("spine","root",(0,20,1),[(-1,12,1,2,10,2,72,40)]),
+   ("arm_left","root",(-5,20,0),[(-7,10,-1,2,12,2,0,64),(-8,9,-1,3,2,2,16,64)]),
+   ("arm_right","root",(5,20,0),[(5,10,-1,2,12,2,32,64),(5,9,-1,3,2,2,48,64)]),
+   ("leg_left","root",(-2,12,0),[(-3,0,-1,2,12,2,64,64)]),("leg_right","root",(2,12,0),[(1,0,-1,2,12,2,80,64)]),
+   ("pauldron_left","arm_left",(-6,20,0),[(-8,19,-2,4,3,4,96,64)]),("pauldron_right","arm_right",(6,20,0),[(4,19,-2,4,3,4,112,64)])
+  ], "clips":["idle","walk","aim","shoot","hurt"]
+ },
+ "creeper": {
+  "colors":[(40,112,73,255),(71,159,101,255),(24,68,55,255),(124,185,117,255),(13,38,38,255)],
+  "bones":[
+   ("root",None,(0,8,0),[]),("body","root",(0,12,0),[(-4,6,-3,8,12,6,0,0),(-3,8,-4,6,8,1,32,0),(-5,10,-2,1,5,4,56,0)]),
+   ("head","root",(0,24,0),[(-4,22,-4,8,8,8,0,32),(-3,25,-5,2,2,1,32,32),(1,25,-5,2,2,1,40,32)]),
+   ("jaw","head",(0,23,-3),[(-3,22,-5,6,2,2,56,32)]),
+   ("crystal_spine","body",(0,14,2),[(-2,12,2,4,5,2,72,32)]),
+   ("crack_left","body",(-3,14,-3),[(-4,12,-4,1,5,1,88,32)]),("crack_right","body",(3,14,-3),[(3,14,-4,1,4,1,96,32)]),
+   ("leg_front_left","root",(-2,8,-2),[(-4,0,-4,4,8,4,0,56)]),("leg_front_right","root",(2,8,-2),[(0,0,-4,4,8,4,24,56)]),
+   ("leg_back_left","root",(-2,8,2),[(-4,0,0,4,8,4,48,56)]),("leg_back_right","root",(2,8,2),[(0,0,0,4,8,4,72,56)])
+  ], "clips":["idle","walk","swell","hurt"]
+ },
+ "spider": {
+  "colors":[(38,34,43,255),(91,48,55,255),(18,18,25,255),(146,65,67,255),(226,87,72,255)],
+  "bones":[
+   ("root",None,(0,8,0),[]),("abdomen","root",(0,9,3),[(-5,5,0,10,7,9,0,0),(-4,6,1,8,5,10,40,0)]),
+   ("thorax","root",(0,9,-3),[(-4,6,-7,8,6,7,0,32),(-3,7,-8,6,4,2,32,32)]),
+   ("head","thorax",(0,10,-8),[(-3,8,-12,6,5,5,64,32)]),
+   ("eye_cluster","head",(0,10,-11),[(-2,10,-13,1,1,1,88,32),(1,10,-13,1,1,1,96,32),(-3,9,-12,1,1,1,104,32),(2,9,-12,1,1,1,112,32)]),
+   ("leg_front_left","thorax",(-3,9,-5),[(-10,7,-6,7,2,2,0,56),(-12,4,-6,3,4,2,24,56)]),
+   ("leg_front_right","thorax",(3,9,-5),[(3,7,-6,7,2,2,48,56),(9,4,-6,3,4,2,72,56)]),
+   ("leg_mid_left","thorax",(-3,9,-2),[(-11,8,-2,8,2,2,0,72),(-12,4,-2,3,5,2,24,72)]),
+   ("leg_mid_right","thorax",(3,9,-2),[(3,8,-2,8,2,2,48,72),(9,4,-2,3,5,2,72,72)]),
+   ("leg_back_left","abdomen",(-4,8,5),[(-10,8,4,7,2,2,96,56),(-12,4,4,3,5,2,96,72)]),
+   ("leg_back_right","abdomen",(4,8,5),[(3,8,4,7,2,2,112,56),(9,4,4,3,5,2,112,72)])
+  ], "clips":["idle","crawl","scuttle","attack","hurt"]
+ },
+ "drowned": {
+  "colors":[(42,89,91,255),(73,137,128,255),(25,54,67,255),(119,153,129,255),(170,132,91,255)],
+  "bones":[
+   ("root",None,(0,12,0),[]),("torso","root",(0,12,0),[(-4,6,-2,8,12,4,0,0),(-4,14,-2,8,4,4,32,0),(-5,8,-3,10,2,1,64,0)]),
+   ("head","root",(0,24,0),[(-4,24,-4,8,8,8,0,32),(-3,25,-5,2,2,1,32,32),(1,25,-5,2,2,1,40,32)]),
+   ("jaw","head",(0,24,-4),[(-3,23,-5,6,2,2,56,32)]),
+   ("coral_left","head",(-3,28,0),[(-5,27,-1,2,5,2,72,32)]),("coral_right","head",(3,28,0),[(3,26,-1,2,6,2,88,32)]),
+   ("algae_back","torso",(0,16,2),[(-4,14,2,8,5,2,0,56)]),
+   ("arm_left","root",(-5,20,0),[(-7,10,-2,3,12,4,32,56)]),("arm_right","root",(5,20,0),[(4,10,-2,3,12,4,56,56)]),
+   ("leg_left","root",(-2,12,0),[(-4,0,-2,4,12,4,80,56)]),("leg_right","root",(2,12,0),[(0,0,-2,4,12,4,0,80)]),
+   ("barnacle_pauldron","arm_left",(-6,19,0),[(-8,17,-2,4,4,4,32,80)]),("shell_pauldron","arm_right",(6,19,0),[(4,17,-2,4,4,4,56,80)])
+  ], "clips":["idle","walk","swim","attack","hurt"]
+ }
+}
+
+def make_geometry(name, spec):
+    bones=[]
+    for bone,parent,pivot,cubes in spec["bones"]:
+        entry={"name":bone,"pivot":list(pivot)}
+        if parent: entry["parent"]=parent
+        if cubes:
+            entry["cubes"]=[{"origin":[x,y,z],"size":[sx,sy,sz],"uv":[u,v]} for x,y,z,sx,sy,sz,u,v in cubes]
+        bones.append(entry)
+    return {"format_version":"1.12.0","minecraft:geometry":[{"description":{
+        "identifier":f"geometry.aetherium.vanilla.{name}","texture_width":128,"texture_height":128,
+        "visible_bounds_width":3.2,"visible_bounds_height":3.0,"visible_bounds_offset":[0,0.6]},
+        "bones":bones}]}
+
+def make_animations(name, clips, bones):
+    animations={}
+    for clip in clips:
+        length=1.0 if clip in ("attack","swell","shoot") else 2.0
+        anim={"loop": clip not in ("attack","hurt","swell","shoot"),"animation_length":length,"bones":{}}
+        for bone in bones:
+            if bone in ("root","body","torso","ribcage","abdomen","thorax"):
+                anim["bones"][bone]={"position":{"0.0":[0,0,0],str(length/2):[0,0.25,0],"1.0" if length==1.0 else "2.0":[0,0,0]}}
+            elif bone.startswith("leg") or bone.startswith("arm"):
+                anim["bones"][bone]={"rotation":{"0.0":[0,0,0],str(length/2):[12,0,10],"1.0" if length==1.0 else "2.0":[0,0,0]}}
+        animations[f"animation.{name}.{clip}"]=anim
+    return {"format_version":"1.8.0","animations":animations}
+
+def make_atlas(name, colors, path):
+    image=Image.new("RGBA",(128,128),colors[0]); d=ImageDraw.Draw(image)
+    # Hard-edged material bands and pixel clusters; each region is reserved for model UV islands.
+    for i,c in enumerate(colors):
+        y=i*22
+        d.rectangle((0,y,127,y+21),fill=c)
+        d.rectangle((0,y,127,y+3),fill=colors[max(0,i-1)])
+        for x in range(4,124,8):
+            d.rectangle((x,y+7,x+2,y+9),fill=colors[(i+1)%len(colors)])
+            d.point((x+4,y+14),fill=colors[(i+2)%len(colors)])
+    # Signature accents per family.
+    if name in ("zombie","drowned"):
+        for x in range(8,120,16): d.line((x,108,x+5,114,x+10,108),fill=colors[3],width=2)
+    elif name=="skeleton":
+        for x in range(8,120,16): d.line((x,108,x+8,116),fill=colors[2],width=2)
+    elif name=="creeper":
+        for x in range(8,120,16): d.line((x,108,x+4,112,x+8,108),fill=colors[3],width=2)
+    else:
+        for x in range(12,120,20):
+            d.rectangle((x,108,x+3,111),fill=colors[4]); d.point((x+6,115),fill=colors[3])
+    path.parent.mkdir(parents=True,exist_ok=True); image.save(path,optimize=True)
+
+def main():
+    for name,spec in FAMILIES.items():
+        model=make_geometry(name,spec)
+        bones=[b[0] for b in spec["bones"]]
+        animations=make_animations(name,spec["clips"],bones)
+        model_path=ROOT/name/"model.geo.json"; anim_path=ROOT/name/"animations.animation.json"
+        model_path.parent.mkdir(parents=True,exist_ok=True)
+        model_path.write_text(json.dumps(model,indent=2)+"\n",encoding="utf-8")
+        anim_path.write_text(json.dumps(animations,indent=2)+"\n",encoding="utf-8")
+        make_atlas(name,spec["colors"],ROOT/name/"textures"/f"{name}.png")
+        for asset,relative in ((model_path,Path("geo")/f"vanilla_{name}.geo.json"),(anim_path,Path("animations")/f"vanilla_{name}.animation.json")):
+            target=OUT/"assets/aetherium_texturas_3d"/relative
+            target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(asset.read_bytes())
+        texture=ROOT/name/"textures"/f"{name}.png"
+        target=OUT/"assets/aetherium_texturas_3d"/"textures/entity"/f"vanilla_{name}.png"
+        target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(texture.read_bytes())
+        print(f"{name}: {len(bones)} bones, {sum(len(b[3]) for b in spec['bones'])} cubes, {len(spec['clips'])} clips")
+if __name__=="__main__": main()
