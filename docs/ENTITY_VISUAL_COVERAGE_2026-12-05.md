@@ -6,17 +6,17 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 
 | Recurso | Estado de evidencia |
 |---|---|
-| Zorrito Susurrante de Jade | Assets de geometría, atlas y animación en repositorio de texturas; renderer piloto Fabric; requiere acabado visual y pruebas en juego |
-| Kirin de Jade | Blockout de geometría, atlas y clips prototipo; no hay renderer runtime confirmado; requiere revisión visual y de animaciones |
+| Zorrito Susurrante de Jade | Geometría, atlas y animaciones; renderer GeckoLib por identidad Paper; requiere acabado visual y pruebas en juego |
+| Kirin de Jade | Blockout de geometría, atlas y clips prototipo; renderer runtime aún no implementado; requiere revisión visual y de animaciones |
 | Otras 18 especies del catálogo de Bestiario | Diseño narrativo; todavía no deben contarse como modelos/skins runtime de este repositorio |
 
 ## Monturas — 10 diseños
 
 | ID | Nombre | Dirección visual que debe guiar el futuro modelo | Estado de assets en este repo |
 |---|---|---|---|
-| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — geometría inicial, atlas procedural y renderer registrado; validación in-game pendiente |
+| `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — geometría inicial, atlas procedural y renderer GeckoLib sobre caballo registrados; validación in-game pendiente |
 | `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `texturing` — blockout y atlas existentes; revisión pendiente |
-| `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `concept` — sin carpeta de modelo |
+| `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `integrating` — geometría, atlas, animaciones, renderer GeckoLib y aullido incluidos; falta validar aspecto y controles en juego |
 | `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `concept` — sin carpeta de modelo |
 | `aetherium:drakeling_onyx` | Dracónido Ónice | Dragón joven compacto, placas de obsidiana, membranas facetadas y vapor como efecto contextual | `concept` — sin carpeta de modelo |
 | `aetherium:mossback` | Mossback, Coloso Musgoso | Cuadrúpedo robusto, caparazón de tierra en capas, musgo y pequeñas plantas como piezas separadas | `concept` — sin carpeta de modelo |
@@ -42,9 +42,9 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 
 ## Orden de implementación recomendado
 
-1. Terminar el Zorrito y estabilizar el pipeline completo de atlas → Blockbench → GeckoLib → Minecraft.
+1. Revisar visualmente el Zorrito y estabilizar el pipeline completo de atlas → Blockbench → GeckoLib → Minecraft.
 2. Terminar el Kirin como segunda criatura y convertirlo en referencia de monturas.
-3. Crear Solaryn y Umbrafang para probar variación fuerte de anatomía y materiales.
+3. Pulir Solaryn y Umbrafang, ya integrados en el cliente, y validar su variación de anatomía y materiales.
 4. Crear Skyray y Dracónido Ónice para validar rigs de vuelo y alas.
 5. Continuar con Mossback, Ciervo Espejo, Astado del Trueno, Hipocampo Abisal y Grifo de Bronce Astral.
 6. Abordar hostiles por complejidad: Acechante del Velo, Fauces de la Grieta, Salmista de Hierro, Espectro Coralino y luego los jefes de gran escala.
