@@ -102,3 +102,19 @@ La fauna y los mobs base de Minecraft no forman parte de las 40 especies persona
 La implementación será visual-only en Fabric, con fallback vanilla para clientes sin el mod. Las variantes (husk, stray, bogged, wither skeleton y cave spider, entre otras enumeradas en la política) deben mantener sus diferencias funcionales. No se añaden como especies AETHERIUM ni como huevos del Zoológico. Fuente canónica: `data/vanilla-mob-visual-policy-v1.json`.
 
 Esta regla reemplaza cualquier indicación anterior que sugiera rediseñar todos los animales, fauna o mobs vanilla.
+
+
+## Lote conjunto de cinco familias vanilla + Skyray — 2026-12-05
+
+Se trabaja como un solo lote de producción para compartir atlas, validadores y ciclos de CI. Las cinco familias vanilla son rediseños visuales del cliente, no nuevas especies AETHERIUM:
+- Zombis: zombie, husk y zombie villager; armaduras rotas, piel por planos, costuras y ojos expresivos.
+- Esqueletos: skeleton, stray, bogged y wither skeleton; anatomía ósea articulada, costillas, cráneo y piezas de equipo.
+- Creepers: placas cúbicas, grietas y núcleo visual; sin alterar la lógica ni el radio de explosión.
+- Arañas: abdomen y cefalotórax diferenciados, patas segmentadas y ojos en piezas separadas.
+- Ahogados: anatomía undead marina, algas, coral, conchas y equipo oxidado.
+
+El generador tools/generate_vanilla_hostile_batch.py produce rigs GeckoLib, animaciones y atlas pixel-art 256×256 para las cinco familias. La CI ejecuta generación y validación de geometría/UV y tracks antes del build. Estado actual: **assets generados en CI; renderer por variante aún pendiente**. Hasta entonces los modelos no se consideran visibles en juego.
+
+Skyray se cierra en el mismo lote: su identidad Paper y los renderers Fabric adulto/cría están integrados, pero el vuelo real de montura, energía, colisiones, persistencia y prueba in-game siguen pendientes. El piloto Paper de identidad ha pasado CI; no equivale a vuelo funcional.
+
+Regla común: los cinco grupos vanilla conservan IA, navegación, ataques, hitboxes, drops, equipo, sonidos y entidades originales. Clientes sin Fabric ven los mobs vanilla. Las criaturas AETHERIUM conservan su pipeline propio Paper + GeckoLib.
