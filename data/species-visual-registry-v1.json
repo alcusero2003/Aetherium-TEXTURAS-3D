@@ -54,8 +54,8 @@
       "name": "Umbrafang, Lobo de Eclipse",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "texturing",
-      "renderer": "assets_prepared_renderer_not_registered",
+      "visual_state": "integrating",
+      "renderer": "species_gated_geckolib_wolf_renderer_registered_pending_paper_identity",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
