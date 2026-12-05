@@ -12,6 +12,7 @@ FILES = [
     Path("creatures/animals/jade_whisperfox/model.geo.json"),
     Path("creatures/animals/kirin_jade/model.geo.json"),
     Path("creatures/animals/solaryn/model.geo.json"),
+    Path("creatures/animals/umbrafang/model.geo.json"),
 ]
 
 def finite_vector(value, length, label, errors):
