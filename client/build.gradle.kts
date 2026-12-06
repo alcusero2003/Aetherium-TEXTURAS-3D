@@ -76,7 +76,7 @@ val generateVanillaHostileBatch = tasks.register<Exec>("generateVanillaHostileBa
     )
 }
 
-val generateSkyrayAtlas = tasks.register<Exec>("generateSkyrayAtlas") {
+val generateDrakelingOnyxAtlas = tasks.register<Exec>("generateDrakelingOnyxAtlas") {\n    val outputDirectory = layout.buildDirectory.dir("generated/drakeling-onyx-resources")\n    inputs.file(rootProject.file("tools/generate_drakeling_onyx_atlas.py"))\n    inputs.file(rootProject.file("creatures/animals/drakeling_onyx/model.geo.json"))\n    outputs.dir(outputDirectory)\n    commandLine(\n        "python3",\n        rootProject.file("tools/generate_drakeling_onyx_atlas.py").absolutePath,\n        outputDirectory.get().asFile.absolutePath\n    )\n}\n\nval generateSkyrayAtlas = tasks.register<Exec>("generateSkyrayAtlas") {
     val outputDirectory = layout.buildDirectory.dir("generated/skyray-resources")
     inputs.file(rootProject.file("tools/generate_skyray_atlas.py"))
     outputs.dir(outputDirectory)
@@ -98,13 +98,13 @@ val generateSolarynAtlas = tasks.register<Exec>("generateSolarynAtlas") {
 }
 
 tasks.processResources {
-    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas, generateSkyrayAtlas, generateVanillaHostileBatch)
+    dependsOn(generateAudioAssets, generateSolarynAtlas, generateJadeWhisperfoxAtlas, generateKirinJadeAtlas, generateUmbrafangAtlas, generateSkyrayAtlas, generateDrakelingOnyxAtlas, generateVanillaHostileBatch)
     from(layout.buildDirectory.dir("generated/audio-resources"))
     from(layout.buildDirectory.dir("generated/solaryn-resources"))
     from(layout.buildDirectory.dir("generated/jade-whisperfox-resources"))
     from(layout.buildDirectory.dir("generated/kirin-jade-resources"))
     from(layout.buildDirectory.dir("generated/umbrafang-resources"))
-    from(layout.buildDirectory.dir("generated/skyray-resources"))
+    from(layout.buildDirectory.dir("generated/skyray-resources"))\n    from(layout.buildDirectory.dir("generated/drakeling-onyx-resources"))
     from(layout.buildDirectory.dir("generated/vanilla-hostile-resources"))
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
@@ -159,7 +159,7 @@ tasks.processResources {
         rename { "skyray.animation.json" }
         into("assets/aetherium_texturas_3d/animations")
     }
-    from(rootProject.file("creatures/animals/skyray_calf")) {
+    from(rootProject.file("creatures/animals/drakeling_onyx")) {\n        include("model.geo.json")\n        rename { "drakeling_onyx.geo.json" }\n        into("assets/aetherium_texturas_3d/geo")\n    }\n    from(rootProject.file("creatures/animals/drakeling_onyx")) {\n        include("animations.animation.json")\n        rename { "drakeling_onyx.animation.json" }\n        into("assets/aetherium_texturas_3d/animations")\n    }\n    from(rootProject.file("creatures/animals/skyray_calf")) {
         include("model.geo.json")
         rename { "skyray_calf.geo.json" }
         into("assets/aetherium_texturas_3d/geo")
