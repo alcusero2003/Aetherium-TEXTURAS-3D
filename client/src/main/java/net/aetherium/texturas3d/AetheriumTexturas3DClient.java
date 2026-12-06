@@ -11,6 +11,12 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
 import net.minecraft.client.render.entity.ZombieEntityRenderer;
+import net.minecraft.client.render.entity.CreeperEntityRenderer;
+import net.minecraft.client.render.entity.SpiderEntityRenderer;
+import net.minecraft.client.render.entity.model.CreeperEntityModel;
+import net.minecraft.client.render.entity.model.SpiderEntityModel;
+import net.minecraft.client.render.entity.state.CreeperEntityRenderState;
+import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;
 import net.minecraft.client.render.entity.model.ZombieEntityModel;
 import net.minecraft.client.render.entity.state.ZombieEntityRenderState;
@@ -166,6 +172,18 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
                 FeatureRendererContext drownedContext = (FeatureRendererContext) drownedRenderer;
                 registrationHelper.register(new BipedHostileDetailFeature(
                         drownedContext, "textures/entity/vanilla_drowned.png"));
+            }
+            if (entityType == EntityType.CREEPER && entityRenderer instanceof CreeperEntityRenderer creeperRenderer) {
+                @SuppressWarnings({"rawtypes", "unchecked"})
+                FeatureRendererContext<CreeperEntityRenderState, CreeperEntityModel> creeperContext =
+                        (FeatureRendererContext) creeperRenderer;
+                registrationHelper.register(new CreeperVisualFeature(creeperContext));
+            }
+            if (entityType == EntityType.SPIDER && entityRenderer instanceof SpiderEntityRenderer spiderRenderer) {
+                @SuppressWarnings({"rawtypes", "unchecked"})
+                FeatureRendererContext<LivingEntityRenderState, SpiderEntityModel> spiderContext =
+                        (FeatureRendererContext) spiderRenderer;
+                registrationHelper.register(new SpiderVisualFeature(spiderContext));
             }
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
