@@ -17,7 +17,7 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 | `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — blockout de 24 huesos / 29 cubos, siete clips, atlas 128×128 refinado con islas UV alineadas, renderer GeckoLib y Paso del Alba sincronizado; falta revisión Blockbench y validación in-game |
 | `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `integrating` — blockout de 20 huesos / 24 cubos, atlas 128×128, siete clips, renderer GeckoLib en ruta de caballo y piloto Paper con species_id; revisión visual/material pendiente |
 | `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `integrating` — rig de 27 huesos / 30 cubos, atlas y seis clips, renderer GeckoLib species-gated; piloto Paper con montura, stamina persistente, pounce y howl sincronizado; falta validar aspecto y controles en juego |
-| `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `concept` — sin carpeta de modelo |
+| `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `integrating` — identidad Paper y renderer Fabric adulto integrados; vuelo real y control de montura pendientes |
 | `aetherium:drakeling_onyx` | Dracónido Ónice | Dragón joven compacto, placas de obsidiana, membranas facetadas y vapor como efecto contextual | `concept` — sin carpeta de modelo |
 | `aetherium:mossback` | Mossback, Coloso Musgoso | Cuadrúpedo robusto, caparazón de tierra en capas, musgo y pequeñas plantas como piezas separadas | `concept` — sin carpeta de modelo |
 | `aetherium:mirrordeer` | Ciervo Espejo | Ciervo esbelto con astas cristalinas facetadas y placas reflectantes en tonos fríos | `concept` — sin carpeta de modelo |
@@ -125,3 +125,10 @@ Regla común: los cinco grupos vanilla conservan IA, navegación, ataques, hitbo
 - El validador ahora exige el conjunto de clips propio de cada familia y rechaza clips sin huesos animados.
 - Esto mejora la calidad estructural de los recursos, pero no certifica la sincronización con estados vanilla ni el aspecto final en pantalla.
 - La integración de renderizado sigue bloqueada hasta disponer de una capa compatible que conserve las capas vanilla de equipo, armadura, objetos en mano y variantes. No se aplica reemplazo global de renderizadores.
+
+
+## Verificación CI del lote de cinco hostiles + Skyray — 2026-12-06
+
+La ejecución GitHub Actions [47586151068](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47586151068) terminó con `success` en los 14 pasos, incluyendo generación de las cinco familias, validación del registro, geometría/UV, animaciones, compilación Fabric y verificación de recursos dentro del JAR. Artefacto `Aetherium-Texturas-3D-client`, ID `15960876677`, 186363 bytes, SHA-256 `b7a6736d393c85427014d284cf83df3778165ca7342e627774f5b7fe690083b5`. Commit validado: `4b6adcc0daddcd4a6864f9458961a41a1a3cb266`.
+
+Esta ejecución valida que los assets generados y los validadores se integran y empaquetan. No valida renderizadores runtime para zombis, esqueletos, creepers, arañas o ahogados: sus modelos todavía no se muestran en juego. Tampoco sustituye revisión visual en Blockbench ni pruebas Minecraft 1.21.4. Skyray adulto/cría conserva sus renderers de identidad ya registrados, pero el vuelo real continúa pendiente.
