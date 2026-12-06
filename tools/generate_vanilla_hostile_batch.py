@@ -302,15 +302,44 @@ def make_atlas(name, colors, path):
         for x in range(6, 250, 20):
             d.line((x, 240, x + 4, 234, x + 2, 229), fill=bone_shadow, width=1)
     elif name == "creeper":
-        # Moss pixels, angular dark cracks and a contained cyan-green core motif.
-        for x in range(8, 248, 24):
-            d.rectangle((x, 16, x + 5, 21), fill=colors[3])
-            d.rectangle((x + 8, 24, x + 11, 29), fill=colors[2])
-            d.line((x, 72, x + 5, 78, x + 2, 86), fill=colors[4], width=2)
-            d.line((x + 8, 120, x + 14, 126, x + 10, 134), fill=colors[2], width=2)
-        d.rectangle((112, 184, 143, 215), fill=colors[2])
-        d.rectangle((120, 192, 135, 207), fill=(91, 207, 142, 255))
-        d.rectangle((124, 196, 131, 203), fill=(177, 239, 165, 255))
+        # "Nucleo de Ruina": mossed jade plates, obsidian fissures and a contained arcane core.
+        moss = (71, 139, 87, 255)
+        moss_light = (128, 183, 111, 255)
+        jade = (78, 190, 133, 255)
+        jade_light = (167, 236, 164, 255)
+        deep = (15, 43, 39, 255)
+        stone = (49, 91, 70, 255)
+        crack = (20, 38, 34, 255)
+
+        # Face plane: iconic creeper silhouette remains readable, with fractured sockets.
+        d.rectangle((0, 0, 112, 48), fill=moss)
+        d.rectangle((12, 8, 34, 24), fill=deep)
+        d.rectangle((17, 12, 27, 20), fill=jade)
+        d.rectangle((76, 8, 98, 24), fill=deep)
+        d.rectangle((81, 12, 91, 20), fill=jade)
+        d.rectangle((42, 25, 70, 43), fill=deep)
+        d.rectangle((48, 29, 64, 39), fill=stone)
+        d.line((8, 2, 14, 8, 10, 16), fill=crack, width=2)
+        d.line((101, 3, 94, 12, 101, 19, 95, 28), fill=crack, width=2)
+
+        # Moss and stone plates: stepped patches with hard pixel edges.
+        for x in range(4, 252, 20):
+            d.rectangle((x, 52, x + 8, 59), fill=moss_light)
+            d.rectangle((x + 5, 61, x + 13, 67), fill=stone)
+            d.rectangle((x + 11, 70, x + 16, 75), fill=moss)
+        # Deep angular fissures radiate toward the crystal spine.
+        for x in (18, 54, 90, 166, 202, 238):
+            d.line((x, 82, x + 7, 91, x + 2, 103, x + 11, 113), fill=crack, width=3)
+            d.line((x + 2, 84, x + 8, 91, x + 4, 102), fill=jade, width=1)
+        # Core: nested jade facets, not a large glowing wash.
+        d.rectangle((112, 152, 143, 215), fill=deep)
+        d.polygon([(127, 158), (139, 174), (134, 199), (127, 210), (119, 198), (115, 174)], fill=jade)
+        d.polygon([(127, 163), (134, 176), (130, 194), (125, 200), (121, 184)], fill=jade_light)
+        d.rectangle((124, 178, 129, 187), fill=(211, 247, 184, 255))
+        # Tiny moss clumps and mineral pixels keep the surface organic.
+        for x, y in ((16, 132), (38, 142), (72, 126), (184, 136), (218, 148), (240, 128)):
+            d.rectangle((x, y, x + 4, y + 3), fill=moss_light)
+            d.point((x + 1, y + 1), fill=jade)
     elif name == "spider":
         # Chitin plates, segmented abdomen bands and distinct red-orange eye pixels.
         for y in range(12, 248, 24):
