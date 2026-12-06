@@ -63,6 +63,23 @@ def validate(model_path, animation_path):
     animations = animation_doc.get("animations")
     if not isinstance(animations, dict) or not animations:
         return [f"{animation_path}: missing animations object"]
+    family = model_path.parent.name
+    required_clips = {
+        "zombie": {"idle", "walk", "attack", "hurt"},
+        "skeleton": {"idle", "walk", "aim", "shoot", "hurt"},
+        "creeper": {"idle", "walk", "swell", "hurt"},
+        "spider": {"idle", "crawl", "scuttle", "attack", "hurt"},
+        "drowned": {"idle", "walk", "swim", "attack", "hurt"},
+    }.get(family)
+    if required_clips:
+        present_clips = {key.rsplit(".", 1)[-1] for key in animations}
+        missing = required_clips - present_clips
+        if missing:
+            errors.append(f"{animation_path}: missing family clips {sorted(missing)}")
+        for clip in required_clips & present_clips:
+            entry = next(value for key, value in animations.items() if key.endswith("." + clip))
+            if not entry.get("bones"):
+                errors.append(f"{animation_path}: {clip} has no animated bones")
     for name, animation in animations.items():
         length = animation.get("animation_length")
         if not isinstance(length, (int, float)) or isinstance(length, bool) or not math.isfinite(length) or length <= 0:
