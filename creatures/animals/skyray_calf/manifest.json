@@ -12,8 +12,8 @@
     128
   ],
   "renderer": "species_gated_geckolib_bat_renderer_registered",
-  "status": "renderer_integrated_pending_paper_runtime",
+  "status": "paper_identity_behavior_sync_integrated_game_validation_pending",
   "variants": [],
-  "notes": "Independent juvenile proportions and rig with juvenile_idle and juvenile_swim clips. Fabric renderer is registered on Bat fallback and only replaces appearance for Paper-synced aetherium:skyray_calf identity. This is fauna/companion only, never a mount. Paper spawn, identity sync, UV/art review and in-game validation remain pending.",
+  "notes": "Independent juvenile proportions and rig with juvenile_idle and juvenile_swim clips. Fabric renderer is registered on the Bat fallback and only replaces appearance for Paper-synced aetherium:skyray_calf identity; the juvenile behavior payload selects idle/swim animation. Paper spawn, PDC identity and behavior sync are integrated. This is fauna/companion only, never a mount. UV/art review and in-game validation remain pending.",
   "texture_generation": "tools/generate_skyray_atlas.py"
 }
