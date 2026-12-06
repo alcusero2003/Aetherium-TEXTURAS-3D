@@ -15,7 +15,6 @@ The feature layers copy the vanilla head/body transforms and render decorative g
 ## Not yet registered
 - Cave spider: still requires a separate compatibility and texture pass before registration.
 - Zombie variants (husk and zombie villager), skeleton variants (stray, bogged, wither skeleton), and cave spider require separate compatibility checks before registration. Do not assume renderer/state inheritance solely from visual similarity.
-- Zombie variants (husk and zombie villager), skeleton variants (stray, bogged, wither skeleton), and cave spider require separate compatibility checks before registration. Do not assume renderer/state inheritance solely from visual similarity.
 
 ## Validation gates
 1. Generator, visual registry, UV and animation validators pass.
