@@ -28,7 +28,10 @@ required = {
     "assets/aetherium_texturas_3d/geo/skyray.geo.json",
     "assets/aetherium_texturas_3d/animations/skyray.animation.json",
     "assets/aetherium_texturas_3d/textures/entity/skyray.png",
-    "assets/aetherium_texturas_3d/geo/drakeling_onyx.geo.json",\n    "assets/aetherium_texturas_3d/animations/drakeling_onyx.animation.json",\n    "assets/aetherium_texturas_3d/textures/entity/drakeling_onyx.png",\n    "assets/aetherium_texturas_3d/geo/skyray_calf.geo.json",
+    "assets/aetherium_texturas_3d/geo/drakeling_onyx.geo.json",
+    "assets/aetherium_texturas_3d/animations/drakeling_onyx.animation.json",
+    "assets/aetherium_texturas_3d/textures/entity/drakeling_onyx.png",
+    "assets/aetherium_texturas_3d/geo/skyray_calf.geo.json",
     "assets/aetherium_texturas_3d/animations/skyray_calf.animation.json",
     "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",
     "assets/aetherium_texturas_3d/sounds.json",
@@ -44,7 +47,16 @@ for jar in jars:
         missing = sorted(required - names)
         if missing:
             raise SystemExit(f"{jar.name}: missing required resources: " + ", ".join(missing))
-        drakeling_geo = json.loads(archive.read("assets/aetherium_texturas_3d/geo/drakeling_onyx.geo.json"))\n        drakeling_animations = json.loads(archive.read("assets/aetherium_texturas_3d/animations/drakeling_onyx.animation.json"))\n        if not drakeling_geo.get("minecraft:geometry") or not drakeling_animations.get("animations"):\n            raise SystemExit(f"{jar.name}: Drakeling Onyx model or animation data is incomplete")\n        required_drakeling_clips = {"idle", "walk", "gallop", "glide", "flap", "land", "roar"}\n        present_drakeling_clips = {name.rsplit(".", 1)[-1] for name in drakeling_animations["animations"]}\n        if not required_drakeling_clips.issubset(present_drakeling_clips):\n            raise SystemExit(f"{jar.name}: Drakeling Onyx missing clips: {sorted(required_drakeling_clips - present_drakeling_clips)}")\n        print("OK Drakeling Onyx blockout geometry and seven animation clips")\n        for family in ("zombie", "skeleton", "creeper", "spider", "drowned"):
+        drakeling_geo = json.loads(archive.read("assets/aetherium_texturas_3d/geo/drakeling_onyx.geo.json"))
+        drakeling_animations = json.loads(archive.read("assets/aetherium_texturas_3d/animations/drakeling_onyx.animation.json"))
+        if not drakeling_geo.get("minecraft:geometry") or not drakeling_animations.get("animations"):
+            raise SystemExit(f"{jar.name}: Drakeling Onyx model or animation data is incomplete")
+        required_drakeling_clips = {"idle", "walk", "gallop", "glide", "flap", "land", "roar"}
+        present_drakeling_clips = {name.rsplit(".", 1)[-1] for name in drakeling_animations["animations"]}
+        if not required_drakeling_clips.issubset(present_drakeling_clips):
+            raise SystemExit(f"{jar.name}: Drakeling Onyx missing clips: {sorted(required_drakeling_clips - present_drakeling_clips)}")
+        print("OK Drakeling Onyx blockout geometry and seven animation clips")
+        for family in ("zombie", "skeleton", "creeper", "spider", "drowned"):
             geo_path = f"assets/aetherium_texturas_3d/geo/vanilla_{family}.geo.json"
             anim_path = f"assets/aetherium_texturas_3d/animations/vanilla_{family}.animation.json"
             geo = json.loads(archive.read(geo_path))
@@ -70,14 +82,17 @@ for jar in jars:
             "assets/aetherium_texturas_3d/textures/entity/kirin_jade.png",
             "assets/aetherium_texturas_3d/textures/entity/umbrafang.png",
             "assets/aetherium_texturas_3d/textures/entity/skyray.png",
-            "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",\n            "assets/aetherium_texturas_3d/textures/entity/drakeling_onyx.png",
+            "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",
+            "assets/aetherium_texturas_3d/textures/entity/drakeling_onyx.png",
         ):
             image = Image.open(BytesIO(archive.read(texture)))
             image.verify()
             image = Image.open(BytesIO(archive.read(texture)))
             if image.width < 64 or image.height < 64:
                 raise SystemExit(f"{jar.name}: texture unexpectedly small: {texture} ({image.size})")
-            if texture.endswith("drakeling_onyx.png") and image.size != (128, 128):\n                raise SystemExit(f"{jar.name}: Drakeling Onyx atlas must be 128x128, got {image.size}")\n            if texture.endswith("jade_whisperfox.png"):
+            if texture.endswith("drakeling_onyx.png") and image.size != (128, 128):
+                raise SystemExit(f"{jar.name}: Drakeling Onyx atlas must be 128x128, got {image.size}")
+            if texture.endswith("jade_whisperfox.png"):
                 # The model's dedicated anime_eyes UV islands must contain the generated pixel treatment.
                 for island in ((0, 120, 8, 128), (8, 120, 16, 128)):
                     colors = set(image.crop(island).convert("RGBA").getdata())
