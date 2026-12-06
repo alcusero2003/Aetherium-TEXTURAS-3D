@@ -379,12 +379,47 @@ def make_atlas(name, colors, path):
             d.rectangle((x, y, x + 3, y + 3), fill=ember)
             d.point((x + 1, y + 1), fill=ember_light)
     elif name == "drowned":
-        # Salt-worn teal hide, algae strands, barnacle clusters and oxidised shell.
+        # "Abisal de Sal": oxidised teal armor, kelp fronds, barnacles and drowned-coral seams.
+        deep = (25, 69, 72, 255)
+        teal = (57, 132, 126, 255)
+        teal_light = (117, 183, 164, 255)
+        algae = (66, 112, 70, 255)
+        algae_light = (133, 164, 91, 255)
+        coral = (166, 111, 91, 255)
+        shell = (199, 190, 155, 255)
+
+        # Face and head: salt-worn teal plates with pale barnacle growth.
+        d.rectangle((0, 0, 126, 48), fill=deep)
+        d.rectangle((8, 6, 116, 42), fill=teal)
+        d.polygon([(10, 8), (36, 4), (49, 14), (40, 25), (14, 24)], fill=teal_light)
+        d.polygon([(78, 7), (110, 12), (116, 29), (91, 25)], fill=algae)
+        d.rectangle((42, 20, 57, 30), fill=deep)
+        d.rectangle((76, 20, 91, 30), fill=deep)
+        d.line((61, 3, 56, 14, 64, 21, 59, 34), fill=coral, width=2)
+        for x, y in ((18, 31), (27, 35), (98, 32), (107, 36)):
+            d.rectangle((x, y, x + 4, y + 4), fill=shell)
+
+        # Torn algae drapes and oxidised shell plates across torso and limbs.
+        d.rectangle((0, 52, 255, 120), fill=deep)
         for x in range(8, 248, 24):
-            d.line((x, 16, x + 3, 30, x - 1, 44), fill=colors[3], width=3)
-            d.line((x + 8, 80, x + 12, 96, x + 6, 112), fill=colors[2], width=2)
-            d.rectangle((x + 14, 152, x + 19, 158), fill=colors[4])
-            d.rectangle((x + 17, 159, x + 21, 164), fill=colors[2])
+            d.line((x, 54, x + 4, 70, x - 1, 86, x + 3, 102), fill=algae, width=4)
+            d.line((x + 7, 56, x + 10, 72, x + 6, 88), fill=algae_light, width=2)
+            d.polygon([(x + 12, 60), (x + 22, 57), (x + 25, 68), (x + 16, 75)], fill=coral)
+            d.rectangle((x + 15, 78, x + 21, 84), fill=shell)
+
+        # Barnacle clusters: chunky ivory shells with dark undersides.
+        for x, y in ((12, 132), (28, 138), (48, 128), (174, 136), (194, 130), (220, 142), (238, 132)):
+            d.rectangle((x, y + 3, x + 8, y + 9), fill=deep)
+            d.polygon([(x, y + 4), (x + 3, y), (x + 7, y + 2), (x + 9, y + 6), (x + 4, y + 8)], fill=shell)
+            d.point((x + 3, y + 2), fill=teal_light)
+
+        # Coral-like mineral ridges and small cold highlights.
+        for y in (168, 184, 200, 216, 232):
+            d.line((8, y, 22, y - 6, 36, y + 1, 50, y - 5), fill=coral, width=2)
+            d.line((72, y + 4, 88, y - 3, 104, y + 3), fill=teal_light, width=2)
+            d.rectangle((128, y, 134, y + 4), fill=shell)
+        for x in range(8, 248, 24):
+            d.line((x, 16, x + 3, 30, x - 1, 44), fill=algae_light, width=2)
         for y in (188, 204, 220, 236):
             d.line((8, y, 24, y - 4, 40, y), fill=colors[3], width=2)
             d.line((72, y, 88, y + 4, 104, y), fill=colors[4], width=2)
