@@ -55,16 +55,16 @@ public final class SpiderVisualFeature extends FeatureRenderer<LivingEntityRende
                 .uv(24, 0).cuboid(-1.2F, -2.8F, -4.65F, 2.4F, 1.2F, 1.0F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         root.addChild("body0", ModelPartBuilder.create()
-                .uv(0, 16).cuboid(-4.0F, -2.0F, -3.0F, 8.0F, 3.0F, 6.0F),
+                .uv(0, 56).cuboid(-4.0F, -2.0F, -3.0F, 8.0F, 3.0F, 6.0F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         root.addChild("body1", ModelPartBuilder.create()
-                .uv(32, 16).cuboid(-5.0F, -2.0F, -4.0F, 10.0F, 4.0F, 8.0F)
-                .uv(64, 16).cuboid(-3.0F, -2.5F, -4.3F, 6.0F, 1.0F, 1.0F),
+                .uv(32, 56).cuboid(-5.0F, -2.0F, -4.0F, 10.0F, 4.0F, 8.0F)
+                .uv(96, 56).cuboid(-3.0F, -2.5F, -4.3F, 6.0F, 1.0F, 1.0F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         for (String leg : PARTS) {
             if (leg.endsWith("_leg")) {
                 root.addChild(leg, ModelPartBuilder.create()
-                        .uv(0, 32).cuboid(-0.55F, -0.55F, -0.55F, 1.1F, 1.1F, 1.1F),
+                        .uv(4, 124).cuboid(-0.55F, -0.55F, -0.55F, 1.1F, 1.1F, 1.1F),
                         ModelTransform.pivot(0.0F, 0.0F, 0.0F));
             }
         }
