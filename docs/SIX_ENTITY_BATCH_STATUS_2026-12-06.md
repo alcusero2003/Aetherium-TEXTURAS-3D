@@ -19,12 +19,12 @@ Las cinco familias vanilla son capas visuales opcionales. No son especies AETHER
 |---|---|---|
 | Zombi | Capa aditiva registrada para zombie base; corona ósea rota, placas de mejilla/mandíbula, collar corroído, hombreras asimétricas, costillas y espina dorsal superpuestas | Variantes husk/zombie villager, revisión UV/Blockbench y juego |
 | Esqueleto | Capa aditiva registrada para skeleton base; geometría específica de Sepulcro Real | stray/bogged/wither skeleton, revisión UV/Blockbench y juego |
-| Creeper | Capa aditiva registrada; placas de jade/musgo y grietas superpuestas; copia transformaciones del modelo vanilla | revisar núcleo y lectura del rostro en cámara, prueba de fuse/charged y juego |
-| Araña | Capa aditiva registrada; placas de cefalotórax/abdomen y pequeños remates de articulación que siguen las once partes vanilla | mejorar y revisar segmentación de patas, cave spider, UV y juego |
+| Creeper | Capa aditiva registrada; placas de jade/musgo y grietas, más núcleo cristalino frontal compacto con faceta interior y dos hombros minerales; copia transformaciones del modelo vanilla | revisar visibilidad frontal/lateral, swelling, clipping, prueba de fuse/charged y juego |
+| Araña | Capa aditiva registrada; placas de cefalotórax/abdomen, brazalete por articulación y dos bandas de quitina por pata siguiendo dirección local de las ocho patas vanilla | revisar simetría, poses walk/scuttle, clipping, cave spider, UV y juego |
 | Ahogado | Capa aditiva registrada para drowned base; geometría marina diferenciada de la del esqueleto | revisión de equipo/tridente, overlays y juego |
 | Skyray | Identidad Paper, controlador de vuelo autoritativo, renderer Fabric por UUID/especie y sincronización de comportamiento | colisiones, chunks, desconexión/dimensiones, revisión Blockbench y prueba multicliente |
 
-Los cinco renderers hostiles son feature layers decorativas sobre renderers vanilla; no sustituyen la geometría vanilla completa. Las capas de zombi, esqueleto y ahogado siguen transformaciones de cabeza/torso; creeper sigue cabeza/cuerpo (incluida la transformación vanilla de swelling); araña sigue cabeza, tórax, abdomen y las ocho patas. La capa actual de patas de araña es un primer pase de articulaciones, no una segmentación final aprobada. Ninguna de estas capas amplía deliberadamente la hitbox ni modifica gameplay.
+Los cinco renderers hostiles son feature layers decorativas sobre renderers vanilla; no sustituyen la geometría vanilla completa. Las capas de zombi, esqueleto y ahogado siguen transformaciones de cabeza/torso; creeper sigue cabeza/cuerpo (incluida la transformación vanilla de swelling); araña sigue cabeza, tórax, abdomen y las ocho patas. La capa actual de patas de araña es un primer pase segmentado (brazalete + dos bandas por pata), todavía no aprobado visualmente. Ninguna de estas capas amplía deliberadamente la hitbox ni modifica gameplay.
 
 ## Dirección artística
 
@@ -37,8 +37,8 @@ Los cinco renderers hostiles son feature layers decorativas sobre renderers vani
 
 ## CI y aceptación
 
-- Commit validado: `6c15e1b097e6aa58c9d8ee43f49ec7a4c9c7ac24`.
-- Pull request Actions run **47609743520**: `completed / success`. Pasaron generación de cinco sets hostiles, validación de registro, geometría/UV, animaciones, build Fabric y verificación de recursos empaquetados en el JAR.
+- Último commit con CI previamente validado: `6c15e1b097e6aa58c9d8ee43f49ec7a4c9c7ac24`. Los cambios posteriores de segmentación de araña y núcleo del creeper están en validación y no heredan automáticamente ese resultado.
+- Pull request Actions run **47609743520**: `completed / success` para el commit anterior. Pasaron generación de cinco sets hostiles, validación de registro, geometría/UV, animaciones, build Fabric y verificación de recursos empaquetados en el JAR. El código nuevo requiere una nueva ejecución.
 - Artefacto generado: `Aetherium-Texturas-3D-client`, ID `15970138392`, SHA-256 `0716236490ded765f51d42b29aaa13df72e9f0891765f0c9bb76847c71087b24`.
 - Push run **47609738949** seguía `pending` en la última consulta; no se marca como completado.
 - El build anterior del lote, run 47586151068, es histórico y no sustituye la validación del commit actual.
