@@ -17,7 +17,7 @@ Fuente del catálogo narrativo: `Aetherium-bestiario/data/species-v1.json` en `f
 | `aetherium:solaryn` | Solaryn, Corcel del Alba | Corcel celestial cúbico, crin marfil-dorada por planos, marcas solares discretas y ojos cálidos | `texturing` — blockout de 24 huesos / 29 cubos, siete clips, atlas 128×128 refinado con islas UV alineadas, renderer GeckoLib y Paso del Alba sincronizado; falta revisión Blockbench y validación in-game |
 | `aetherium:kirin_jade` | Kirin de Jade | Ciervo-kirin compacto, cuerno facetado, crin de placas jade y rostro sereno | `integrating` — blockout de 20 huesos / 24 cubos, atlas 128×128, siete clips, renderer GeckoLib en ruta de caballo y piloto Paper con species_id; revisión visual/material pendiente |
 | `aetherium:umbrafang` | Umbrafang, Lobo de Eclipse | Lobo de silueta angulosa, pelaje oscuro en mechones escalonados y marcas de eclipse; ojos legibles sin brillo excesivo | `integrating` — rig de 27 huesos / 30 cubos, atlas y seis clips, renderer GeckoLib species-gated; piloto Paper con montura, stamina persistente, pounce y howl sincronizado; falta validar aspecto y controles en juego |
-| `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `integrating` — identidad Paper y renderer Fabric adulto integrados; vuelo real y control de montura pendientes |
+| `aetherium:skyray` | Skyray, Mantarraya Celeste | Cuerpo romboidal ancho, alas-aletas articuladas, patrones de corrientes en pixel-art y vientre luminoso controlado | `integrating` — identidad Paper y renderer Fabric adulto integrados; controlador de vuelo Paper implementado y CI aprobada; pruebas de colisión/estabilidad y revisión visual pendientes |
 | `aetherium:drakeling_onyx` | Dracónido Ónice | Dragón joven compacto, placas de obsidiana, membranas facetadas y vapor como efecto contextual | `concept` — sin carpeta de modelo |
 | `aetherium:mossback` | Mossback, Coloso Musgoso | Cuadrúpedo robusto, caparazón de tierra en capas, musgo y pequeñas plantas como piezas separadas | `concept` — sin carpeta de modelo |
 | `aetherium:mirrordeer` | Ciervo Espejo | Ciervo esbelto con astas cristalinas facetadas y placas reflectantes en tonos fríos | `concept` — sin carpeta de modelo |
@@ -137,3 +137,10 @@ Esta ejecución valida que los assets generados y los validadores se integran y 
 ## Skyray — controlador de vuelo Paper incorporado — 2026-12-06
 
 El repositorio `Aetherium-bestiario` ahora contiene `SkyrayFlightController`: dueño persistente por UUID, entrada del pasajero procesada en Paper, movimiento WASD, ascenso, descenso, aceleración, energía 0–100 persistida y descenso seguro al agotarse. La cría permanece como fauna no montable. La CI Paper 1.21.4 y las pruebas unitarias están en curso; todavía no se declara vuelo verificado ni estabilidad de colisiones. La revisión Blockbench y las pruebas con clientes Fabric/vanilla siguen pendientes.
+
+
+## Skyray — CI Paper del controlador de vuelo aprobada — 2026-12-06
+
+El repositorio `Aetherium-bestiario` ya integra `SkyrayFlightController`: el servidor controla pasajero/propietario, entrada de vuelo, WASD, ascenso, descenso, sprint, energía persistente y sincronización de estados; la cría permanece no montable. En el commit `b1a13ddb7e7f372e6a8d43184282940b0d3bef65`, las tres ejecuciones Paper, validación del Bestiario y build del piloto finalizaron correctamente; run principal `47587102289`, artefacto `AetheriumBestiary-Paper-0.1.0`, SHA-256 `149ea0a8cbdfa620f8f458784dc804c16eaa3d33293030b8782cac948bc3d0ca`.
+
+Esto confirma compilación y pruebas automatizadas, no vuelo certificado en juego. Siguen pendientes colisiones con paredes/techos, límites del mundo, desconexión, cambio de dimensión, recarga de chunks y prueba con clientes Fabric y vanilla. La cría sigue siendo fauna/compañía, no montura.
