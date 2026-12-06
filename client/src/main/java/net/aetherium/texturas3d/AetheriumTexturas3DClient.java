@@ -191,7 +191,7 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
         EntityRendererRegistry.register(EntityType.WOLF, UmbrafangRenderer::new);
         EntityRendererRegistry.register(EntityType.ALLAY, SkyrayRenderer::new);
         EntityRendererRegistry.register(EntityType.BAT, SkyrayCalfRenderer::new);
-        LOGGER.info("AETHERIUM Texturas 3D listo: criaturas GeckoLib registradas y capa 3D aditiva de zombi vanilla habilitada.");
+        LOGGER.info("AETHERIUM Texturas 3D listo: criaturas GeckoLib registradas y capas 3D aditivas de zombi, esqueleto, ahogado, creeper y araña habilitadas.");
     }
 
     private static void openCodex(net.minecraft.client.MinecraftClient client) {
