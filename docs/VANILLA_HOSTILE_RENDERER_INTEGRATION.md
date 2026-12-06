@@ -62,6 +62,26 @@ Los assets generados actualmente son geometría/atlas/animaciones GeckoLib. `Geo
 - Pruebas con cliente Fabric y cliente vanilla: el cliente vanilla ve la apariencia original.
 - Revisión visual de los cinco grupos en juego antes de marcar cobertura como verificada.
 
+## Identidad dentro del pipeline de render 1.21.4
+
+Minecraft 1.21.4 usa `LivingEntityRenderState` para el pase de renderizado. La API documenta `LivingEntityRenderer.updateRenderState(T, S, float)` y `LivingEntityRenderer.render(S, MatrixStack, VertexConsumerProvider, int)`. El render state estándar no expone UUID de entidad. Por eso no se debe intentar recuperar la entidad desde el `FeatureRenderer` ni usar coordenadas/nombre como identidad.
+
+El puente de identidad debe copiar `entity.getUuid()` a un campo propio del render state durante `updateRenderState` (mediante interfaz mixin aplicada al `LivingEntityRenderState`), y limpiar/reemplazar ese dato cada vez que se actualice el estado reutilizable. El pase de modelo base consulta ese UUID contra el mapa Paper→Fabric y valida también la familia/tipo exacto. Si falta UUID, especie o coincide una familia incorrecta, se ejecuta el render vanilla normal.
+
+Selector Yarn verificado para el punto de actualización de la clase base:
+
+```text
+Lnet/minecraft/client/render/entity/LivingEntityRenderer;updateRenderState(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;F)V
+```
+
+Selector Yarn verificado para el render de la clase base:
+
+```text
+Lnet/minecraft/client/render/entity/LivingEntityRenderer;render(Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V
+```
+
+Estos selectores identifican los métodos, pero todavía no autorizan un `@Inject` definitivo: falta inspeccionar el bytecode exacto de `render` y localizar la invocación concreta del modelo base para evitar cancelar o duplicar las capas. La primera implementación debe añadir pruebas de regresión por renderer y no usar `require = 0` para ocultar un selector roto.
+
 ## Estado de entrega
 
 Los rigs, atlas y clips iniciales de las cinco familias se generan en CI y se empaquetan en el JAR. La validación automatizada de geometría, atlas, animaciones y contenido del JAR no equivale a validar la capa de renderizado en Minecraft. No declarar las cinco familias terminadas hasta superar las puertas anteriores.
