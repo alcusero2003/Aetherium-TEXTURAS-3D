@@ -44,3 +44,17 @@ Los cinco renderers hostiles son feature layers decorativas sobre renderers vani
 - El build anterior del lote, run 47586151068, es histórico y no sustituye la validación del commit actual.
 
 Gates obligatorios: generar assets, validar registro/jerarquías/UV/animaciones, compilar Fabric, verificar recursos dentro del JAR, revisar Blockbench y probar Minecraft 1.21.4 con cliente Fabric y cliente vanilla. CI verde confirma compilación y empaquetado, no inspección visual ni prueba dentro del juego. No declarar remasterización final ni `in_game_verified` hasta completar esas comprobaciones manuales.
+
+
+## Nueva especie en producción — Dracónido Ónice
+
+- ID: `aetherium:drakeling_onyx`; montura neutral de Aeralith.
+- Se creó el primer blockout de 23 huesos con cuerpo cuadrúpedo, cuello/cabeza/mandíbula, alas articuladas en raíz y punta, cola segmentada, cuatro patas, cuernos y cresta pectoral.
+- Se añadieron siete clips: idle, walk, gallop, glide, flap, land y roar.
+- Se documentó la dirección visual: basalto/obsidiana carbón, vetas amatista contenidas, membranas ciruela y reflejos plata fría; anime 3D cúbico/facetado dentro de Minecraft.
+- Estado del registro: `modeling`; no hay PNG final, renderer, identidad Paper, huevo de Zoológico ni validación in-game. No habilitar como montura todavía.
+- Se incorporó el modelo y sus animaciones a los validadores automáticos de geometría/UV y referencias de huesos/timestamps.
+
+### Build de base verificado
+
+El commit base `bc86ded84aeea01efb133c0c8f18bb8fd3c39403` pasó el workflow de PR `47610818433`: generación de cinco familias vanilla, registro visual, geometría/UV, animaciones, compilación Fabric, verificación del JAR y subida de artefacto. Esta evidencia no equivale a revisión Blockbench ni prueba de juego.
