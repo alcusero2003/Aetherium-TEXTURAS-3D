@@ -51,11 +51,11 @@ public final class CreeperVisualFeature extends FeatureRenderer<CreeperEntityRen
                 .uv(48, 0).cuboid(3.7F, -6.0F, -4.55F, 1.0F, 2.0F, 1.0F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         root.addChild("body", ModelPartBuilder.create()
-                .uv(0, 24).cuboid(-4.35F, -5.0F, -2.35F, 8.7F, 10.0F, 4.7F)
-                .uv(32, 24).cuboid(-4.65F, -3.7F, -2.65F, 1.0F, 6.8F, 0.8F)
-                .uv(48, 24).cuboid(3.65F, -3.2F, -2.65F, 1.0F, 6.2F, 0.8F)
-                .uv(64, 24).cuboid(-2.5F, -4.6F, -2.75F, 5.0F, 1.0F, 0.7F)
-                .uv(80, 24).cuboid(-2.4F, 3.6F, -2.7F, 4.8F, 1.0F, 0.7F),
+                .uv(0, 56).cuboid(-4.35F, -5.0F, -2.35F, 8.7F, 10.0F, 4.7F)
+                .uv(32, 80).cuboid(-4.65F, -3.7F, -2.65F, 1.0F, 6.8F, 0.8F)
+                .uv(48, 88).cuboid(3.65F, -3.2F, -2.65F, 1.0F, 6.2F, 0.8F)
+                .uv(64, 96).cuboid(-2.5F, -4.6F, -2.75F, 5.0F, 1.0F, 0.7F)
+                .uv(80, 104).cuboid(-2.4F, 3.6F, -2.7F, 4.8F, 1.0F, 0.7F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         return TexturedModelData.of(data, 256, 256).createModel();
     }
