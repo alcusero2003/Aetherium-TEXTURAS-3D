@@ -1,12 +1,12 @@
 # Revisión técnica — Skyray adulto y cría
 
-Estado: **controlador de vuelo Paper implementado; CI y prueba en juego pendientes**.
+Estado: **controlador de vuelo Paper implementado y CI aprobada; prueba en juego pendiente**.
 
 ## Adulto — aetherium:skyray
 - Portador visual: Allay. Solo se sustituye cuando Paper sincroniza el UUID con el ID exacto aetherium:skyray.
 - Silueta: disco romboidal ancho, cabeza corta, lóbulos cefálicos, aletas pectorales articuladas en segmentos y cola estabilizadora segmentada.
 - Clips: idle_float, glide, flap_up, turn_left, turn_right, dive, land, alert.
-- Debe ser montura aérea nivel 26. El controlador Paper ahora gestiona dueño, WASD, ascenso, descenso, planeo, sprint y energía persistente; requiere CI y pruebas reales de colisiones/estabilidad.
+- Debe ser montura aérea nivel 26. El controlador Paper ahora gestiona dueño, WASD, ascenso, descenso, planeo, sprint y energía persistente; CI Paper aprobada en run 47587102289; siguen pendientes pruebas reales de colisiones/estabilidad.
 
 ## Cría — aetherium:skyray_calf
 - Portador visual: Bat, con renderer por UUID + species ID.
@@ -22,7 +22,7 @@ Estado: **controlador de vuelo Paper implementado; CI y prueba en juego pendient
 - CI del Bestiario: runs 47578914792, 47578914681 y 47578907170 completados correctamente para el commit bf86c53a7df0feb3f1b441eb586747702957e214.
 
 ## Pendiente para cerrar Skyray
-1. CI Paper 1.21.4 y pruebas unitarias del vector de vuelo.
+1. CI Paper y pruebas unitarias del vector de vuelo: aprobadas en run 47587102289 (commit b1a13ddb7e7f372e6a8d43184282940b0d3bef65).
 2. Probar colisiones con paredes/techos, límites de altura y borde del mundo.
 3. Verificar persistencia/limpieza en muerte, unload, desconexión, desmontaje y cambio de mundo.
 4. Revisar UV, silueta y materiales en Blockbench.
@@ -33,4 +33,4 @@ La compilación confirma integración técnica, no calidad artística ni vuelo f
 
 ## Controlador de vuelo Paper — 2026-12-06
 
-El Bestiario ahora incorpora `SkyrayFlightController`: UUID del dueño en PDC, entrada de pasajero mediante `PlayerInputEvent`, WASD horizontal, Espacio asciende, S desciende, sprint acelera, Shift desmonta, energía persistente 0–100 y descenso automático con recuperación al agotar energía. La cría no se registra como montura. La implementación está pendiente de CI y prueba de colisiones/estabilidad en servidor real; no se marca como vuelo verificado.
+El Bestiario ahora incorpora `SkyrayFlightController`: UUID del dueño en PDC, entrada de pasajero mediante `PlayerInputEvent`, WASD horizontal, Espacio asciende, S desciende, sprint acelera, Shift desmonta, energía persistente 0–100 y descenso automático con recuperación al agotar energía. La cría no se registra como montura. La CI de Paper terminó correctamente (run 47587102289; artefacto Paper 0.1.0, SHA-256 149ea0a8cbdfa620f8f458784dc804c16eaa3d33293030b8782cac948bc3d0ca). La prueba de colisiones/estabilidad en servidor real sigue pendiente; no se marca como vuelo verificado.
