@@ -9,6 +9,9 @@ A creeping mineral corruption: mossed jade plates, fractured stone-green hide an
 - Small jade mineral seams and a nested crystal core.
 - Pale green highlights only at the center of the core; avoid a full-body emissive glow.
 
+## Geometry pass
+The additive body layer now includes a compact front-facing crystal core, a smaller inset facet and two narrow mineral shoulders framing it. The core remains on the torso, away from the iconic face; it is a decorative overlay and does not add an emissive gameplay state or interact with the fuse. Review its visibility from front/side angles and during vanilla swelling, ensuring it does not clip through the body or obscure armor/equipment.
+
 ## Runtime boundaries
 The creeper remains the vanilla entity. Fuse timing, swelling, explosion radius, damage, movement, pathfinding, collision and hitbox remain unchanged. The visual animation may echo vanilla swelling but must never drive gameplay. Vanilla clients keep the original creeper appearance.
 
