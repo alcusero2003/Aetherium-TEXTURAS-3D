@@ -42,6 +42,27 @@ def build(path, juvenile=False):
     rect((0,80,5,83), DEEP); rect((8,80,13,83), DEEP)
     rect((1,80,2,81), CYAN); rect((9,80,10,81), CYAN)
     rect((32,80,39,85), GOLD); rect((34,81,37,84), CYAN)
+    # Body armor: layered diamond plates, etched gill lines and a readable central mantle.
+    d.polygon([(18,5),(24,3),(30,5),(34,10),(30,16),(24,19),(18,16),(14,10)], fill=DEEP)
+    d.polygon([(20,6),(24,5),(28,6),(31,10),(28,14),(24,16),(20,14),(17,10)], fill=MID)
+    d.line((18,10,22,8,24,9,26,8,30,10), fill=CYAN, width=1)
+    d.line((20,13,24,15,28,13), fill=LIGHT, width=1)
+    for x in (4,8,12,36,40,44):
+        d.line((x,7,x+2,10,x,13), fill=DEEP, width=1)
+        d.point((x+1,10), fill=CYAN)
+    # Gill grooves on the pale ventral plate; keep the lines crisp and sparse.
+    for x in (6,14,22,30,38):
+        d.line((x,27,x+2,30,x,33), fill=(126,157,184,255), width=1)
+    # Fin rays and stepped leading edges: the segmented pectoral fins remain legible.
+    for x0,y0,x1,y1 in ((0,40,27,51),(32,40,59,51),(64,40,87,51),
+                        (0,56,27,67),(32,56,59,67),(64,56,87,67)):
+        for x in range(x0+4,x1-1,6):
+            d.line((x,y0+3,x+2,y0+5,x+1,y1-3), fill=CYAN, width=1)
+        d.line((x0+2,y0+4,x0+5,y0+2), fill=IVORY, width=1)
+    # Tail stabilizer: alternating dark bands and a small constellation tip.
+    for y in (41,45,57,61):
+        d.line((98,y,109,y), fill=CYAN if y in (41,57) else DEEP, width=1)
+    d.point((119,57), fill=IVORY); d.point((122,58), fill=CYAN)
     # Constellation marks: sparse, connected pixel stars, not random noise.
     for x,y in ((5,12),(15,15),(25,9),(35,16),(42,11),(9,28),(20,31),(33,27),(41,32)):
         d.point((x,y), fill=CYAN)
