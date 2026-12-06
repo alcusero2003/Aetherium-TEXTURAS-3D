@@ -63,9 +63,20 @@ public final class SpiderVisualFeature extends FeatureRenderer<LivingEntityRende
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         for (String leg : PARTS) {
             if (leg.endsWith("_leg")) {
-                root.addChild(leg, ModelPartBuilder.create()
-                        .uv(4, 124).cuboid(-0.55F, -0.55F, -0.55F, 1.1F, 1.1F, 1.1F),
-                        ModelTransform.pivot(0.0F, 0.0F, 0.0F));
+                boolean leftSide = leg.startsWith("left_");
+                ModelPartBuilder armor = ModelPartBuilder.create()
+                        // Raised angular joint cuff at the vanilla leg pivot.
+                        .uv(4, 124).cuboid(-1.35F, -1.25F, -1.25F, 2.7F, 2.5F, 2.5F);
+                // Vanilla spider legs extend in opposite local X directions on each side.
+                // Two short chitin bands follow that direction without replacing the leg mesh.
+                if (leftSide) {
+                    armor.uv(24, 124).cuboid(3.0F, -1.35F, -1.35F, 4.2F, 2.7F, 2.7F)
+                         .uv(44, 124).cuboid(9.0F, -1.15F, -1.15F, 3.6F, 2.3F, 2.3F);
+                } else {
+                    armor.uv(64, 124).cuboid(-7.2F, -1.35F, -1.35F, 4.2F, 2.7F, 2.7F)
+                         .uv(84, 124).cuboid(-12.6F, -1.15F, -1.15F, 3.6F, 2.3F, 2.3F);
+                }
+                root.addChild(leg, armor, ModelTransform.pivot(0.0F, 0.0F, 0.0F));
             }
         }
         return TexturedModelData.of(data, 256, 256).createModel();
