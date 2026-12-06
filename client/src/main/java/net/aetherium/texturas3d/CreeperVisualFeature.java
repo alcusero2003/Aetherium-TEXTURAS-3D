@@ -55,7 +55,13 @@ public final class CreeperVisualFeature extends FeatureRenderer<CreeperEntityRen
                 .uv(32, 80).cuboid(-4.65F, -3.7F, -2.65F, 1.0F, 6.8F, 0.8F)
                 .uv(48, 88).cuboid(3.65F, -3.2F, -2.65F, 1.0F, 6.2F, 0.8F)
                 .uv(64, 96).cuboid(-2.5F, -4.6F, -2.75F, 5.0F, 1.0F, 0.7F)
-                .uv(80, 104).cuboid(-2.4F, 3.6F, -2.7F, 4.8F, 1.0F, 0.7F),
+                .uv(80, 104).cuboid(-2.4F, 3.6F, -2.7F, 4.8F, 1.0F, 0.7F)
+                // Nested crystal core sits on the front plane; it is purely decorative.
+                .uv(112, 152).cuboid(-1.25F, -1.35F, -3.05F, 2.5F, 2.9F, 0.9F)
+                .uv(128, 176).cuboid(-0.55F, -0.8F, -3.18F, 1.1F, 1.7F, 0.25F)
+                // Small mineral shoulders frame the core without covering the vanilla face.
+                .uv(144, 184).cuboid(-2.0F, -0.7F, -2.82F, 0.55F, 1.6F, 0.45F)
+                .uv(152, 184).cuboid(1.45F, -0.7F, -2.82F, 0.55F, 1.6F, 0.45F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         return TexturedModelData.of(data, 256, 256).createModel();
     }
