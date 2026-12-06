@@ -181,7 +181,7 @@ def make_atlas(name, colors, path):
         d.line((x, 0, x, 255), fill=colors[2], width=1)
         d.line((x + 1, 0, x + 1, 255), fill=colors[1], width=1)
 
-    # Family-specific silhouettes, scars and material signatures.
+    # Family-specific silhouettes, scars and material signatures; Plaga Antigua atlas is deliberately pixel-layered.
     if name == "zombie":
         # "Plaga Antigua": diseased hide, broken bone, corroded leather and restrained jade infection.
         skin = (111, 139, 79, 255)
