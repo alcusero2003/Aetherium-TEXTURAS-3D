@@ -1,0 +1,21 @@
+{
+  "id": "aetherium:solaryn",
+  "display_name": "Solaryn, Corcel del Alba",
+  "category": "mount",
+  "group": "mount",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/entity/solaryn.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "GeckoLib",
+  "status": "uv_aligned_atlas_refined_ci_pending_visual_review",
+  "variants": [
+    "solaryn_midday"
+  ],
+  "notes": "First geometry blockout and seven GeckoLib animation prototypes for the coordinated Bestiario + Texturas 3D wave. Art direction: anime-inspired 3D within Minecraft, warm ivory coat with grouped stepped fur shading, layered sunrise-gold mane, amber eyes, faceted suncrest, dark warm hooves and flame-shaped tail tuft. The deterministic 128x128 atlas generator paints the model's actual UV islands and separates coat, mane, crest, flame and hoof materials. The species-gated Fabric renderer is registered; Paper has the identity pilot and server-authoritative Paso del Alba, including immediate stamina persistence and late-tracker dawn_step sync. CI verifies packaged assets; Blockbench visual approval and in-game validation with Fabric and vanilla clients remain pending.",
+  "texture_generation": "tools/generate_solaryn_atlas.py"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "aetherium:skyray",
+  "display_name": "Skyray, Mantarraya Celeste",
+  "category": "mount",
+  "group": "mount",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/skyray.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "species_gated_geckolib_allay_renderer_registered",
+  "status": "paper_flight_controller_ci_passed_game_validation_pending",
+  "variants": [],
+  "notes": "Paper adult/calf identity pilots, PDC species IDs, spawn/info commands and species/behavior tracking sync are integrated. Adult has a Paper-authoritative flight controller with owner UUID, input, persistent energy, ascent, glide, descent and sprint; Paper CI and vector tests passed on commit b1a13ddb7e7f372e6a8d43184282940b0d3bef65. Minecraft 1.21.4 collision/connection tests remain pending. Fabric GeckoLib renderers remain registered on Allay/Bat fallback carriers. Blockbench review and in-game visual validation remain pending.",
+  "texture_generation": "tools/generate_skyray_atlas.py"
+}

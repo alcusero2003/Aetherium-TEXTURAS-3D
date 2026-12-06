@@ -1,0 +1,18 @@
+{
+  "id": "aetherium:kirin_jade",
+  "display_name": "Kirin de Jade",
+  "category": "creature",
+  "group": "mount",
+  "alignment": "neutral",
+  "model": "model.geo.json",
+  "texture": "textures/kirin_jade.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "GeckoLib",
+  "status": "integrating",
+  "variants": [],
+  "notes": "Blockout geometry (20 bones, 24 cubes), 128x128 atlas and seven GeckoLib clips are packaged. KirinJadeModel/KirinJadeAnimatable is registered in the species-gated shared horse renderer route. The Paper KirinJadePilot supplies aetherium:kirin_jade identity and tracking data; the pilot spawn command is /eonariskirin spawn. UV/material approval, real Blockbench review and Minecraft 1.21.4 validation remain pending."
+}

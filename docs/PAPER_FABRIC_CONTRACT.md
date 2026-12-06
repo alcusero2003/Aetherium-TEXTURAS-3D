@@ -1,0 +1,55 @@
+# Contrato Paper ↔ Fabric — Zorrito Susurrante de Jade
+
+Versión del contrato: 1
+Minecraft: Java 1.21.4
+Identidad estable: `aetherium:jade_whisperfox`
+
+## Autoridad
+- Paper/Bestiario es la autoridad de identidad, IA, conducta, atributos, persistencia y descubrimientos.
+- Fabric/Texturas 3D es opcional y solo representa la identidad y el estado recibidos.
+- Si Fabric no está instalado, el servidor sigue funcionando y el jugador conserva el zorro vanilla.
+- El cliente nunca decide domesticación, drops, daño, alimentación ni progreso de EÓNARIS.
+
+## Canales S2C
+Todos los mensajes son plugin messages de Minecraft con strings UTF-8 precedidos por longitud VarInt. Los campos se escriben en el orden indicado.
+
+| Canal | Campos en orden |
+|---|---|
+| `aetherium:entity_species` | UUID de entidad, ID de especie |
+| `aetherium:entity_behavior` | UUID de entidad, estado de conducta |
+| `aetherium:codex_evidence` | ID de especie, ID de evidencia |
+| `aetherium:entity_audio` | UUID de entidad, ID de evento de audio |
+
+El codec Fabric usa `PacketCodecs.STRING` para cada campo. El escritor Paper usa prefijo VarInt UTF-8 compatible con el formato de string de Minecraft. El canal de audio solo se envía a los jugadores que están siguiendo a la criatura.
+
+## Estados de conducta
+Los valores permitidos son `idle`, `walk`, `alert`, `rest` y `sniff`. Prioridad del servidor: descanso, alerta, olfateo, movimiento y reposo normal. El servidor emite cambios de estado a los jugadores que están siguiendo la entidad y envía el estado actual al comenzar el seguimiento.
+
+## Eventos de audio
+Los IDs permitidos son `jade_whisperfox.breath`, `jade_whisperfox.sniff`, `jade_whisperfox.call`, `jade_whisperfox.forage` y `jade_whisperfox.alert`. Paper emite señales semánticas al comenzar una alerta y al recolectar una semilla; Fabric valida el ID del evento y conserva la señal por UUID durante un máximo de 40 ticks del mundo cliente para evitar cues obsoletos. La caché acepta que el mensaje de audio llegue antes que el mensaje de identidad: el renderer solo puede consumirlo cuando la entidad también esté identificada como `aetherium:jade_whisperfox`, evitando perder eventos por orden de paquetes. La señal `jade_whisperfox.forage` también activa una animación GeckoLib de recolección de 0,9 s; la señal caduca en 40 ticks para devolver el control a la conducta sincronizada. La caché se limpia al descargar la entidad o salir del mundo. El receptor todavía no reproduce audio: `playback_enabled` permanece desactivado hasta que los cinco OGG originales estén presentes, licenciados y decodificados. Los sonidos vanilla actuales siguen siendo provisionales.
+
+## Reglas de render
+- La sustitución se activa únicamente con UUID + ID de especie exacto.
+- Un zorro sin identidad AETHERIUM mantiene el renderer vanilla.
+- Los datos de identidad y conducta se eliminan cuando la entidad se descarga del cliente.
+- Los manifiestos, geometría, textura y animaciones comparten el mismo ID estable.
+- No marcar `in_game_verified` hasta validar visualmente en Minecraft.
+
+## Piloto
+El Zorrito Susurrante de Jade es la primera integración vertical. La conducta de olfateo permanece el tiempo suficiente para que el siguiente ciclo de sincronización pueda transmitirla; caminar se transmite como estado explícito cuando la velocidad horizontal supera el umbral del servidor.
+
+## Pendiente de validación
+- Confirmar orden de llegada entre spawn de entidad y mensajes de identidad en conexión real.
+- Verificar animaciones GeckoLib, UV, escala, sombras y orientación en Minecraft 1.21.4.
+- Probar varios jugadores, entrada tardía al rango, descarga/recarga de chunks y reconexión.
+- Integrar los cinco OGG originales y habilitar reproducción posicional con cooldown por entidad.
+- Verificar que cada evento se reproduzca una sola vez por disparador y solo para clientes dentro del seguimiento de la entidad.
+
+## Solaryn mount identity and client rendering
+
+- Paper assigns and persists `aetherium:solaryn` on the horse-backed pilot and sends the species identity when a player begins tracking it.
+- Fabric accepts the Solaryn species ID in the shared entity identity cache. The client does not decide ownership, taming, movement speed, stamina, cooldowns, collision or mount permissions.
+- The Solaryn GeckoLib model, animation carrier and renderer are present in the client source. The geometry, animation JSON and generated 128×128 pixel atlas are packaged as runtime resources.
+- The renderer is registered for vanilla horses but replaces the appearance only when the server-synced species ID is `aetherium:solaryn`. Every ordinary horse falls through to the vanilla renderer. The atlas is a deterministic procedural first pass, not final visual approval.
+- Review the generated atlas and UV seams in Blockbench and in-game; refine the paint before calling the Solaryn appearance final.
+- Until that activation, Solaryn remains fully rideable through Paper's vanilla horse representation. Fabric is optional and must never gate gameplay.

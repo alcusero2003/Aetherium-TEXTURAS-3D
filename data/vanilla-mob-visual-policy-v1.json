@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "game_target": "Minecraft Java 1.21.4",
+  "principle": "Vanilla mobs are ordinary world entities. Do not recreate, duplicate, register custom species for, or build bespoke Paper AI for vanilla creatures unless a separate AETHERIUM gameplay feature explicitly requires it.",
+  "default_vanilla_policy": {
+    "custom_model": false,
+    "custom_texture": false,
+    "custom_renderer": false,
+    "custom_ai": false,
+    "custom_entity_type": false,
+    "behavior": "Keep the original Minecraft entity and its complete vanilla mechanics."
+  },
+  "exception_families": [
+    {
+      "family": "zombies",
+      "entity_types": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:zombie_villager"
+      ],
+      "design": "Gothic undead with aged armor fragments, layered decayed cloth, bone/skin pixel planes, restrained eerie eyes; elegant silhouette without losing recognizable zombie proportions.",
+      "preserve": [
+        "target acquisition",
+        "pathfinding",
+        "melee attacks",
+        "door interaction where vanilla supports it",
+        "sunlight burning",
+        "reinforcement behavior where vanilla supports it",
+        "villager conversion and profession data for zombie villagers",
+        "husk hunger effect and sunlight immunity"
+      ]
+    },
+    {
+      "family": "skeletons",
+      "entity_types": [
+        "minecraft:skeleton",
+        "minecraft:stray",
+        "minecraft:bogged",
+        "minecraft:wither_skeleton"
+      ],
+      "design": "Ancient skeletal archers/warriors with readable bone anatomy, weathered ornaments and restrained spectral accents; distinguish each subtype with its own material palette.",
+      "preserve": [
+        "bow or weapon combat",
+        "projectile aiming and cooldown",
+        "strafe and retreat AI",
+        "sunlight burning where vanilla supports it",
+        "stray slowness arrows",
+        "bogged poison arrows and mushroom details",
+        "wither skeleton wither effect and Nether behavior"
+      ]
+    },
+    {
+      "family": "creepers",
+      "entity_types": [
+        "minecraft:creeper"
+      ],
+      "design": "Elegant corrupted explosive relic: layered moss/stone-like pixel planes, fine cracks and contained inner glow; retain iconic four-legged silhouette and readable face.",
+      "preserve": [
+        "stalking and detonation fuse",
+        "line-of-sight and range checks",
+        "swell and defuse behavior",
+        "explosion radius and damage rules",
+        "mob griefing gamerule behavior",
+        "charged creeper state and head drops"
+      ]
+    },
+    {
+      "family": "spiders",
+      "entity_types": [
+        "minecraft:spider",
+        "minecraft:cave_spider"
+      ],
+      "design": "Gothic arachnids with segmented dark carapace, fine markings, multiple luminous eyes and articulated legs; cave spider remains visibly smaller and more venomous.",
+      "preserve": [
+        "wall climbing",
+        "leaping and melee attacks",
+        "light-dependent hostility",
+        "cave spider poison",
+        "vanilla movement and hitbox unless a separate balance change is approved"
+      ]
+    },
+    {
+      "family": "drowned",
+      "entity_types": [
+        "minecraft:drowned"
+      ],
+      "design": "Abyssal undead with corroded nautical armor, algae, barnacle/coral accents and cold bioluminescent eyes; remain unmistakably drowned.",
+      "preserve": [
+        "swimming and underwater navigation",
+        "land movement and drying behavior",
+        "trident and melee combat",
+        "targeting and conversion from zombie",
+        "daylight behavior and all vanilla equipment/drop rules"
+      ]
+    }
+  ],
+  "implementation_contract": {
+    "visual_only": true,
+    "keep_vanilla_entity_type": true,
+    "keep_vanilla_ai_and_attributes": true,
+    "keep_vanilla_hitboxes_and_navigation": true,
+    "paper_authority": "No replacement entity or custom AI. Paper may identify the original vanilla type only if needed for optional visual metadata.",
+    "fabric": "Client-side renderer/texture/material override only, selected by vanilla entity type and optional visual variant; no gameplay authority.",
+    "vanilla_client_fallback": "Unmodified vanilla appearance and full vanilla gameplay.",
+    "compatibility": "Do not globally replace renderers for an entity class if that affects unrelated mods or vanilla variants; use narrow renderer layers/feature renderers or safe type-specific registration.",
+    "validation": [
+      "compare AI and combat before/after",
+      "verify hitbox and navigation unchanged",
+      "test each listed subtype",
+      "test Fabric client and vanilla client",
+      "test resource fallback and multiplayer tracking"
+    ]
+  },
+  "excluded_from_custom_species_count": true
+}

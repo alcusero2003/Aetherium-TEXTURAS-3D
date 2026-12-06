@@ -7,9 +7,12 @@
   "model": "model.geo.json",
   "texture": "textures/jade_whisperfox.png",
   "animations": "animations.animation.json",
-  "texture_resolution": [128, 128],
+  "texture_resolution": [
+    128,
+    128
+  ],
   "renderer": "GeckoLib",
-  "status": "integrating",
+  "status": "texturing",
   "variants": [],
-  "notes": "Modelo piloto transferido desde Aetherium-bestiario. Validar UV, escala, animaciones y apariencia dentro de Minecraft antes de marcar in_game_verified."
+  "notes": "Art direction: anime-inspired 3D within Minecraft with expressive volumetric eyes, layered cheeks and short muzzle, stylized fur clumps, lively jade/ivory palette, and faceted block geometry. A deterministic Pillow finishing pass now paints the two dedicated 8x8 anime_eyes UV islands during the Fabric build while preserving the existing 128x128 base atlas. The eye treatment uses a dark mineral rim, warm sclera, layered jade iris, dark pupil and pixel highlights. Remaining work: inspect eye face orientation and UV seams in Blockbench, review the complete atlas on the model, then validate GeckoLib animations and the renderer in-game; do not mark in_game_verified."
 }

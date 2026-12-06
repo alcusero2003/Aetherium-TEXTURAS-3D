@@ -1,0 +1,54 @@
+name: Build AETHERIUM Texturas 3D
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Preserve push builds; only superseded PR validations may be cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow for pixel atlas generation
+        run: python -m pip install --disable-pip-version-check pillow
+      - name: Ensure FFmpeg is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12.1"
+      - name: Generate five vanilla hostile 3D asset sets
+        run: python tools/generate_vanilla_hostile_batch.py build/generated/vanilla-hostiles
+      - name: Validate synchronized species visual registry
+        run: python tools/validate_visual_registry.py
+      - name: Validate creature geometry UV atlas bounds
+        run: python tools/validate_geometry_atlas.py
+      - name: Validate GeckoLib animation keyframes and bone references
+        run: python tools/validate_animation_assets.py
+      - name: Build Fabric client mod
+        run: gradle --no-daemon :client:build
+      - name: Verify packaged creature resources in client JAR
+        run: python tools/verify_client_jar.py
+      - name: Upload client mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aetherium-Texturas-3D-client
+          path: client/build/libs/*.jar
+          if-no-files-found: error
