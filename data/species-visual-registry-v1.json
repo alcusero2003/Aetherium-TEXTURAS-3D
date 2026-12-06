@@ -550,8 +550,8 @@
       "name": "Cría de Skyray",
       "group": "juveniles",
       "kind": "juvenile",
-      "visual_state": "renderer_integrated_pending_paper_runtime",
-      "renderer": "species_gated_geckolib_bat_renderer_registered_client_identity_and_behavior_payloads_pending_paper_pilot_uv_review_and_game_validation",
+      "visual_state": "integrating",
+      "renderer": "species_gated_geckolib_bat_renderer_registered_paper_identity_and_behavior_sync_integrated_pending_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
