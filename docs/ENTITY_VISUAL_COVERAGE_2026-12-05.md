@@ -118,3 +118,10 @@ El generador tools/generate_vanilla_hostile_batch.py produce rigs GeckoLib, anim
 Skyray se cierra en el mismo lote: su identidad Paper y los renderers Fabric adulto/cría están integrados, pero el vuelo real de montura, energía, colisiones, persistencia y prueba in-game siguen pendientes. El piloto Paper de identidad ha pasado CI; no equivale a vuelo funcional.
 
 Regla común: los cinco grupos vanilla conservan IA, navegación, ataques, hitboxes, drops, equipo, sonidos y entidades originales. Clientes sin Fabric ven los mobs vanilla. Las criaturas AETHERIUM conservan su pipeline propio Paper + GeckoLib.
+
+## Ajuste de animaciones del lote hostil
+
+- Se reemplazó la pista genérica compartida por movimientos específicos por familia: marcha alternada y desplazamiento segmentado de araña, braceo de ataque del zombi, apuntado/disparo del esqueleto, expansión de hinchado del creeper y movimiento de nado/alga del ahogado.
+- El validador ahora exige el conjunto de clips propio de cada familia y rechaza clips sin huesos animados.
+- Esto mejora la calidad estructural de los recursos, pero no certifica la sincronización con estados vanilla ni el aspecto final en pantalla.
+- La integración de renderizado sigue bloqueada hasta disponer de una capa compatible que conserve las capas vanilla de equipo, armadura, objetos en mano y variantes. No se aplica reemplazo global de renderizadores.
