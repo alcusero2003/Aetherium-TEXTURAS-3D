@@ -6,9 +6,14 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity;
+import net.minecraft.client.render.entity.ZombieEntityRenderer;
+import net.minecraft.client.render.entity.feature.FeatureRendererContext;
+import net.minecraft.client.render.entity.model.ZombieEntityModel;
+import net.minecraft.client.render.entity.state.ZombieEntityRenderState;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.SoundCategory;
@@ -140,12 +145,22 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             AUDIO_COOLDOWNS.keySet().removeIf(key -> key.startsWith(prefix));
             PLAYED_AUDIO_CUES.removeIf(key -> key.startsWith(prefix));
         });
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
+            // First controlled pilot: standard zombies only. Husk and zombie-villager
+            // have distinct renderer/state stacks and will receive their own adapters.
+            if (entityType == EntityType.ZOMBIE && entityRenderer instanceof ZombieEntityRenderer zombieRenderer) {
+                @SuppressWarnings({"rawtypes", "unchecked"})
+                FeatureRendererContext<ZombieEntityRenderState, ZombieEntityModel<ZombieEntityRenderState>> zombieContext =
+                        (FeatureRendererContext) zombieRenderer;
+                registrationHelper.register(new ZombieVisualFeature(zombieContext));
+            }
+        });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
         EntityRendererRegistry.register(EntityType.HORSE, SolarynRenderer::new);
         EntityRendererRegistry.register(EntityType.WOLF, UmbrafangRenderer::new);
         EntityRendererRegistry.register(EntityType.ALLAY, SkyrayRenderer::new);
         EntityRendererRegistry.register(EntityType.BAT, SkyrayCalfRenderer::new);
-        LOGGER.info("AETHERIUM Texturas 3D listo: renderers GeckoLib del Zorrito, Solaryn/Kirin y Umbrafang registrados.");
+        LOGGER.info("AETHERIUM Texturas 3D listo: criaturas GeckoLib registradas y capa 3D aditiva de zombi vanilla habilitada.");
     }
 
     private static void openCodex(net.minecraft.client.MinecraftClient client) {
