@@ -58,3 +58,15 @@ Gates obligatorios: generar assets, validar registro/jerarquías/UV/animaciones,
 ### Build de base verificado
 
 El commit base `bc86ded84aeea01efb133c0c8f18bb8fd3c39403` pasó el workflow de PR `47610818433`: generación de cinco familias vanilla, registro visual, geometría/UV, animaciones, compilación Fabric, verificación del JAR y subida de artefacto. Esta evidencia no equivale a revisión Blockbench ni prueba de juego.
+
+
+## Actualización de puente Paper/Fabric — 2026-12-06
+
+- Mod cliente: commit base de integración visual 0478f1c71dcbfc6ad5bcddae6ff1623ee86542da; los Actions Push 47615827270 y PR 47615831783 finalizaron success, incluyendo build Fabric y verificador de recursos JAR.
+- Runtime Paper: implementación piloto en [Aetherium-bestiario PR #2](https://github.com/alcusero2003/Aetherium-bestiario/pull/2), rama feature/paper-visual-identity-bridge.
+- Canales acordados: aetherium:entity_species y aetherium:entity_behavior; los payloads llevan UUID + ID/estado como strings UTF-8 con longitud VarInt.
+- Cinco hostiles vanilla: renderer layers aditivas locales, sin cambiar entidades ni gameplay.
+- Skyray adulto/cría: el plugin Paper emite identidad para portadores Allay/Bat; el cliente activa renderer solo cuando coincide UUID + species ID.
+- El runtime Paper incluye comandos piloto /abestiary spawn skyray <jugador> y /abestiary spawn calf <jugador>.
+
+**Límite:** el plugin recién añadido sincroniza identidad/animación y permite pruebas visuales. No contiene aún el controlador de vuelo/montura, stamina, colisiones especiales ni la progresión de EÓNARIS. Los clientes vanilla deben conservar Allay/Bat y los cinco mobs vanilla originales. No declarar el lote in_game_verified hasta completar la prueba multicliente.
