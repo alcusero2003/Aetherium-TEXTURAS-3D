@@ -7,18 +7,21 @@ This is a client-only visual enhancement for selected vanilla hostile families. 
 - Zombie: `ZombieVisualFeature`, registered only for `minecraft:zombie`.
 - Skeleton: `BipedHostileDetailFeature`, registered only for `minecraft:skeleton`.
 - Drowned: `BipedHostileDetailFeature`, registered only for `minecraft:drowned`.
+- Creeper: `CreeperVisualFeature`, registered only for `minecraft:creeper`; copies the vanilla head/body transforms so the renderer's swelling scale remains authoritative.
+- Spider: `SpiderVisualFeature`, registered only for `minecraft:spider`; copies the vanilla head, thorax, abdomen and eight leg-part transforms before drawing small carapace/joint details.
 
 The feature layers copy the vanilla head/body transforms and render decorative geometry with the generated AETHERIUM atlas. They do not replace the base renderer. Armor and held-item features remain owned by the vanilla renderer.
 
 ## Not yet registered
-- Creeper: needs a model-specific feature that follows the head/body and vanilla swelling transform without changing fuse behavior.
-- Spider and cave spider: need a model-specific feature following thorax/abdomen transforms without changing leg animation or collision.
+- Cave spider: still requires a separate compatibility and texture pass before registration.
+- Zombie variants (husk and zombie villager), skeleton variants (stray, bogged, wither skeleton), and cave spider require separate compatibility checks before registration. Do not assume renderer/state inheritance solely from visual similarity.
 - Zombie variants (husk and zombie villager), skeleton variants (stray, bogged, wither skeleton), and cave spider require separate compatibility checks before registration. Do not assume renderer/state inheritance solely from visual similarity.
 
 ## Validation gates
 1. Generator, visual registry, UV and animation validators pass.
-2. Fabric 1.21.4 Java 21 build passes.
-3. Packaged JAR contains all five generated family atlases, geometry and animations.
-4. Manual review in Blockbench and in Minecraft 1.21.4 checks alignment, armor, held items, baby/adult states, overlays and vanilla animation parity.
+2. Creeper and spider feature layers compile and load without replacing their vanilla renderer; creeper fuse/swelling and spider leg animation remain driven by vanilla model state.
+3. Fabric 1.21.4 Java 21 build passes.
+4. Packaged JAR contains all five generated family atlases, geometry and animations.
+5. Manual review in Blockbench and in Minecraft 1.21.4 checks alignment, armor, held items, baby/adult states, overlays and vanilla animation parity.
 
 CI passing does not imply gate 4 is complete. Do not label the full hostile batch finished until all intended variants and both client-with-mod / vanilla-client views have been checked.
