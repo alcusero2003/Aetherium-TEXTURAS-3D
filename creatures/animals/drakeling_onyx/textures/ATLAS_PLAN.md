@@ -1,12 +1,24 @@
 # Dracónido Ónice — atlas 128×128
 
-- 0–47 × 0–31: cuerpo y planos dorsales de basalto.
-- 56–95 × 0–31: pecho, cuello y placas frontales.
-- 0–47 × 32–63: cabeza, hocico y mandíbula.
-- 48–95 × 32–63: cuernos, ojos y cresta pectoral.
-- 56–95 × 64–95: raíces de alas y membranas.
-- 0–55 × 64–95: puntas de alas y nervaduras.
-- 0–95 × 96–127: cola segmentada, patas y garras.
-- 96–127 × 0–95: placas secundarias, ojos y acentos.
+El atlas se genera desde las UV del modelo con `tools/generate_drakeling_onyx_atlas.py`; cada isla se pinta según el material del hueso y se mantiene dentro de 128×128.
 
-Pintar por islas reales del modelo; mantener gutters transparentes. Usar sombras por planos duros, no blur ni ruido uniforme. Reservar el violeta para vetas cortas y ojos. Confirmar cada cara y costura en Blockbench antes de aprobar.
+## Distribución UV empaquetada (net box UV)
+
+| Isla | UV origen | Tamaño |
+|---|---:|---:|
+| Cuerpo | (0, 0) | 60×26 |
+| Pecho | (62, 0) | 36×15 |
+| Alas izquierda/derecha | (0, 28) / (50, 28) | 48×14 cada una |
+| Puntas de ala | (0, 44) / (42, 44) | 40×14 cada una |
+| Cabeza | (84, 44) | 32×14 |
+| Cuello | (0, 60) | 26×14 |
+| Cola base/media | (28, 60) / (58, 60) | 28×12 / 24×11 |
+| Patas delanteras | (84, 60) / (100, 60) | 14×11 cada una |
+| Patas traseras | (0, 76) / (16, 76) | 14×11 cada una |
+| Hocico | (32, 76) | 22×8 |
+| Punta de cola | (56, 76) | 26×7 |
+| Cresta pectoral | (84, 76) | 24×7 |
+| Cuernos | (110, 76) / (120, 76) | 8×7 cada uno |
+| Mandíbula y ojos | (0, 89), (22, 89), (28, 89) | 20×6, 4×3, 4×3 |
+
+Las islas tienen gutters de al menos 2 px en el empaquetado. El atlas generado es un primer pase técnico, no una aprobación artística: revisar orientación por cara, costuras, ojos y lectura de membranas en Blockbench.
