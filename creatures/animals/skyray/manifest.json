@@ -12,8 +12,8 @@
     128
   ],
   "renderer": "species_gated_geckolib_allay_renderer_registered",
-  "status": "paper_identity_pilot_and_client_renderer_integrated_flight_runtime_pending",
+  "status": "paper_flight_controller_implemented_ci_pending_and_game_validation_pending",
   "variants": [],
-  "notes": "Paper adult and calf identity pilots, PDC species IDs, spawn/info commands and species/behavior tracking sync are integrated. Fabric GeckoLib renderers are registered on Allay/Bat fallback carriers. Adult flight, energy, rider control, collisions, cleanup, Blockbench review and in-game validation remain pending.",
+  "notes": "Paper adult/calf identity pilots, PDC species IDs, spawn/info commands and species/behavior tracking sync are integrated. Adult now has a Paper-authoritative flight controller with owner UUID, input, persistent energy, ascent, glide, descent and sprint; Paper CI and Minecraft 1.21.4 collision/connection tests are pending. Fabric GeckoLib renderers remain registered on Allay/Bat fallback carriers. Blockbench review and in-game visual validation remain pending.",
   "texture_generation": "tools/generate_skyray_atlas.py"
 }
