@@ -132,3 +132,8 @@ Regla común: los cinco grupos vanilla conservan IA, navegación, ataques, hitbo
 La ejecución GitHub Actions [47586151068](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/actions/runs/47586151068) terminó con `success` en los 14 pasos, incluyendo generación de las cinco familias, validación del registro, geometría/UV, animaciones, compilación Fabric y verificación de recursos dentro del JAR. Artefacto `Aetherium-Texturas-3D-client`, ID `15960876677`, 186363 bytes, SHA-256 `b7a6736d393c85427014d284cf83df3778165ca7342e627774f5b7fe690083b5`. Commit validado: `4b6adcc0daddcd4a6864f9458961a41a1a3cb266`.
 
 Esta ejecución valida que los assets generados y los validadores se integran y empaquetan. No valida renderizadores runtime para zombis, esqueletos, creepers, arañas o ahogados: sus modelos todavía no se muestran en juego. Tampoco sustituye revisión visual en Blockbench ni pruebas Minecraft 1.21.4. Skyray adulto/cría conserva sus renderers de identidad ya registrados, pero el vuelo real continúa pendiente.
+
+
+## Skyray — controlador de vuelo Paper incorporado — 2026-12-06
+
+El repositorio `Aetherium-bestiario` ahora contiene `SkyrayFlightController`: dueño persistente por UUID, entrada del pasajero procesada en Paper, movimiento WASD, ascenso, descenso, aceleración, energía 0–100 persistida y descenso seguro al agotarse. La cría permanece como fauna no montable. La CI Paper 1.21.4 y las pruebas unitarias están en curso; todavía no se declara vuelo verificado ni estabilidad de colisiones. La revisión Blockbench y las pruebas con clientes Fabric/vanilla siguen pendientes.
