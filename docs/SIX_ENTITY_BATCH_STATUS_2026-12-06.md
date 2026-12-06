@@ -17,26 +17,30 @@ Las cinco familias vanilla son capas visuales opcionales. No son especies AETHER
 
 | Objetivo | Integración existente | Pendiente |
 |---|---|---|
-| Zombi | Capa aditiva registrada para zombie base | Variantes husk/zombie villager, revisión UV/Blockbench y juego |
-| Esqueleto | Capa aditiva registrada para skeleton base | stray/bogged/wither skeleton, revisión UV/Blockbench y juego |
-| Creeper | Capa aditiva registrada; copia transformaciones vanilla para conservar swelling | revisar placas/núcleo en cámara, prueba de fuse/charged y juego |
-| Araña | Capa aditiva registrada; copia cabeza, tórax, abdomen y patas vanilla | cave spider, revisar articulaciones/UV y juego |
-| Ahogado | Capa aditiva registrada para drowned base | revisión de equipo/tridente, overlays y juego |
+| Zombi | Capa aditiva registrada para zombie base; corona ósea rota, placas de mejilla/mandíbula, collar corroído, hombreras asimétricas, costillas y espina dorsal superpuestas | Variantes husk/zombie villager, revisión UV/Blockbench y juego |
+| Esqueleto | Capa aditiva registrada para skeleton base; geometría específica de Sepulcro Real | stray/bogged/wither skeleton, revisión UV/Blockbench y juego |
+| Creeper | Capa aditiva registrada; placas de jade/musgo y grietas superpuestas; copia transformaciones del modelo vanilla | revisar núcleo y lectura del rostro en cámara, prueba de fuse/charged y juego |
+| Araña | Capa aditiva registrada; placas de cefalotórax/abdomen y pequeños remates de articulación que siguen las once partes vanilla | mejorar y revisar segmentación de patas, cave spider, UV y juego |
+| Ahogado | Capa aditiva registrada para drowned base; geometría marina diferenciada de la del esqueleto | revisión de equipo/tridente, overlays y juego |
 | Skyray | Identidad Paper, controlador de vuelo autoritativo, renderer Fabric por UUID/especie y sincronización de comportamiento | colisiones, chunks, desconexión/dimensiones, revisión Blockbench y prueba multicliente |
 
-Los cinco renderers hostiles son feature layers decorativas sobre renderers vanilla; no sustituyen la geometría vanilla completa. El siguiente paso de arte es ampliar el lenguaje de materiales y las capas por atlas sin perder las transformaciones vanilla ni tapar armadura/equipo. No se declarará remasterización final hasta que las pruebas visuales reales lo confirmen.
+Los cinco renderers hostiles son feature layers decorativas sobre renderers vanilla; no sustituyen la geometría vanilla completa. Las capas de zombi, esqueleto y ahogado siguen transformaciones de cabeza/torso; creeper sigue cabeza/cuerpo (incluida la transformación vanilla de swelling); araña sigue cabeza, tórax, abdomen y las ocho patas. La capa actual de patas de araña es un primer pase de articulaciones, no una segmentación final aprobada. Ninguna de estas capas amplía deliberadamente la hitbox ni modifica gameplay.
 
 ## Dirección artística
 
-- Zombi: piel enferma por planos pixelados, vendas/costuras, placas antiguas y ojos legibles.
+- Zombi: piel enferma por planos pixelados, vendas/costuras, hueso expuesto, cuero corroído y pequeños focos de corrupción jade.
 - Esqueleto: hueso marfil, médula oscura, bronce gastado y runas jade; silueta ósea limpia.
 - Creeper: musgo/jade, placas cúbicas, grietas de obsidiana y núcleo arcano contenido; rostro reconocible.
-- Araña: cefalotórax y abdomen separados, quitina carbón/rojo, patas segmentadas y ojos puntuales.
+- Araña: cefalotórax y abdomen separados, quitina carbón/rojo, articulaciones segmentadas y ojos puntuales.
 - Ahogado: armadura marina teal, algas, percebes, coral/conchas y equipo oxidado.
 - Skyray: disco romboidal ancho, aletas pectorales articuladas, cola segmentada, índigo/cian/ivorio y núcleo luminoso discreto.
 
 ## CI y aceptación
 
-La compilación anterior del lote de cinco familias más Skyray pasó en run 47586151068, commit 4b6adcc0daddcd4a6864f9458961a41a1a3cb266. Después se corrigieron los manifiestos de compatibilidad y las UV de las placas del creeper y la araña. La nueva ejecución del commit 0709b62afb305e4911ff29ddb1f39fa8345e19b8 está pendiente/en ejecución; todavía no se certifica como verde.
+- Commit validado: `6c15e1b097e6aa58c9d8ee43f49ec7a4c9c7ac24`.
+- Pull request Actions run **47609743520**: `completed / success`. Pasaron generación de cinco sets hostiles, validación de registro, geometría/UV, animaciones, build Fabric y verificación de recursos empaquetados en el JAR.
+- Artefacto generado: `Aetherium-Texturas-3D-client`, ID `15970138392`, SHA-256 `0716236490ded765f51d42b29aaa13df72e9f0891765f0c9bb76847c71087b24`.
+- Push run **47609738949** seguía `pending` en la última consulta; no se marca como completado.
+- El build anterior del lote, run 47586151068, es histórico y no sustituye la validación del commit actual.
 
-Gates obligatorios: generar assets, validar registro/jerarquías/UV/animaciones, compilar Fabric, verificar recursos dentro del JAR, revisar Blockbench y probar Minecraft 1.21.4 con cliente Fabric y cliente vanilla. CI no equivale a inspección visual ni a prueba dentro del juego.
+Gates obligatorios: generar assets, validar registro/jerarquías/UV/animaciones, compilar Fabric, verificar recursos dentro del JAR, revisar Blockbench y probar Minecraft 1.21.4 con cliente Fabric y cliente vanilla. CI verde confirma compilación y empaquetado, no inspección visual ni prueba dentro del juego. No declarar remasterización final ni `in_game_verified` hasta completar esas comprobaciones manuales.
