@@ -44,7 +44,7 @@ for jar in jars:
         missing = sorted(required - names)
         if missing:
             raise SystemExit(f"{jar.name}: missing required resources: " + ", ".join(missing))
-        for family in ("zombie", "skeleton", "creeper", "spider", "drowned"):
+        drakeling_geo = json.loads(archive.read("assets/aetherium_texturas_3d/geo/drakeling_onyx.geo.json"))\n        drakeling_animations = json.loads(archive.read("assets/aetherium_texturas_3d/animations/drakeling_onyx.animation.json"))\n        if not drakeling_geo.get("minecraft:geometry") or not drakeling_animations.get("animations"):\n            raise SystemExit(f"{jar.name}: Drakeling Onyx model or animation data is incomplete")\n        required_drakeling_clips = {"idle", "walk", "gallop", "glide", "flap", "land", "roar"}\n        present_drakeling_clips = {name.rsplit(".", 1)[-1] for name in drakeling_animations["animations"]}\n        if not required_drakeling_clips.issubset(present_drakeling_clips):\n            raise SystemExit(f"{jar.name}: Drakeling Onyx missing clips: {sorted(required_drakeling_clips - present_drakeling_clips)}")\n        print("OK Drakeling Onyx blockout geometry and seven animation clips")\n        for family in ("zombie", "skeleton", "creeper", "spider", "drowned"):
             geo_path = f"assets/aetherium_texturas_3d/geo/vanilla_{family}.geo.json"
             anim_path = f"assets/aetherium_texturas_3d/animations/vanilla_{family}.animation.json"
             geo = json.loads(archive.read(geo_path))
@@ -70,7 +70,7 @@ for jar in jars:
             "assets/aetherium_texturas_3d/textures/entity/kirin_jade.png",
             "assets/aetherium_texturas_3d/textures/entity/umbrafang.png",
             "assets/aetherium_texturas_3d/textures/entity/skyray.png",
-            "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",
+            "assets/aetherium_texturas_3d/textures/entity/skyray_calf.png",\n            "assets/aetherium_texturas_3d/textures/entity/drakeling_onyx.png",
         ):
             image = Image.open(BytesIO(archive.read(texture)))
             image.verify()
