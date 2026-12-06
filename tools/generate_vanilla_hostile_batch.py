@@ -341,14 +341,43 @@ def make_atlas(name, colors, path):
             d.rectangle((x, y, x + 4, y + 3), fill=moss_light)
             d.point((x + 1, y + 1), fill=jade)
     elif name == "spider":
-        # Chitin plates, segmented abdomen bands and distinct red-orange eye pixels.
-        for y in range(12, 248, 24):
-            d.rectangle((8, y, 247, y + 3), fill=colors[2])
-            d.line((16, y + 7, 40, y + 7, 48, y + 13), fill=colors[3], width=2)
-            d.line((112, y + 10, 136, y + 4, 160, y + 10), fill=colors[1], width=2)
-        for x in (208, 220, 232, 244):
-            d.rectangle((x, 32, x + 3, 39), fill=(236, 91, 74, 255))
-            d.point((x + 1, 33), fill=(255, 196, 125, 255))
+        # "Viuda de Obsidiana": layered chitin, ember eyes, red silk seams and segmented abdomen.
+        chitin = (26, 24, 31, 255)
+        chitin_light = (87, 45, 54, 255)
+        chitin_mid = (51, 35, 44, 255)
+        ember = (225, 75, 61, 255)
+        ember_light = (255, 174, 112, 255)
+        silk = (139, 61, 70, 255)
+        shadow = (12, 12, 18, 255)
+
+        # Head and thorax: hard carapace planes with paired ember eye clusters.
+        d.rectangle((0, 0, 127, 52), fill=chitin)
+        d.polygon([(8, 8), (34, 1), (58, 10), (50, 28), (24, 34)], fill=chitin_light)
+        d.polygon([(72, 8), (98, 1), (120, 12), (105, 33), (82, 28)], fill=chitin_mid)
+        for x, y in ((34, 24), (44, 27), (82, 27), (92, 24), (56, 34), (72, 34)):
+            d.rectangle((x, y, x + 5, y + 5), fill=ember)
+            d.point((x + 1, y + 1), fill=ember_light)
+        d.line((61, 5, 55, 16, 64, 24, 58, 37), fill=shadow, width=3)
+        d.line((67, 5, 73, 16, 64, 24, 70, 37), fill=silk, width=2)
+
+        # Abdomen: overlapping shell plates, segmented bands and scarlet silk seams.
+        d.rectangle((0, 56, 255, 112), fill=shadow)
+        for y in (58, 70, 82, 94, 106):
+            d.polygon([(8, y + 3), (42, y), (72, y + 4), (104, y), (136, y + 4),
+                       (168, y), (202, y + 4), (244, y)], fill=chitin_light)
+            d.line((8, y + 7, 42, y + 5, 72, y + 8, 104, y + 5,
+                    136, y + 8, 168, y + 5, 202, y + 8, 244, y + 5), fill=chitin, width=3)
+        d.line((18, 62, 52, 78, 84, 64, 116, 82, 148, 66, 180, 80, 214, 64, 240, 77), fill=silk, width=2)
+
+        # Leg armor and joints: repeated angular plates, not smooth insect tubes.
+        for x in range(4, 252, 20):
+            d.polygon([(x, 124), (x + 10, 119), (x + 16, 128), (x + 7, 135)], fill=chitin_light)
+            d.rectangle((x + 4, 138, x + 12, 143), fill=chitin_mid)
+            d.line((x + 3, 148, x + 13, 154, x + 6, 162), fill=silk, width=2)
+        # Fine ember flecks around the thorax and abdomen edge.
+        for x, y in ((12, 178), (32, 188), (54, 174), (190, 181), (218, 191), (240, 176)):
+            d.rectangle((x, y, x + 3, y + 3), fill=ember)
+            d.point((x + 1, y + 1), fill=ember_light)
     elif name == "drowned":
         # Salt-worn teal hide, algae strands, barnacle clusters and oxidised shell.
         for x in range(8, 248, 24):
