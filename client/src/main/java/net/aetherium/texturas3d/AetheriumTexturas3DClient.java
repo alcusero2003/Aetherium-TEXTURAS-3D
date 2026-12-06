@@ -146,13 +146,26 @@ public final class AetheriumTexturas3DClient implements ClientModInitializer {
             PLAYED_AUDIO_CUES.removeIf(key -> key.startsWith(prefix));
         });
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
-            // First controlled pilot: standard zombies only. Husk and zombie-villager
-            // have distinct renderer/state stacks and will receive their own adapters.
+            // Preserve each vanilla renderer and add a small, equipment-safe detail pass.
             if (entityType == EntityType.ZOMBIE && entityRenderer instanceof ZombieEntityRenderer zombieRenderer) {
                 @SuppressWarnings({"rawtypes", "unchecked"})
                 FeatureRendererContext<ZombieEntityRenderState, ZombieEntityModel<ZombieEntityRenderState>> zombieContext =
                         (FeatureRendererContext) zombieRenderer;
                 registrationHelper.register(new ZombieVisualFeature(zombieContext));
+            }
+            if (entityType == EntityType.SKELETON
+                    && entityRenderer instanceof net.minecraft.client.render.entity.SkeletonEntityRenderer skeletonRenderer) {
+                @SuppressWarnings({"rawtypes", "unchecked"})
+                FeatureRendererContext skeletonContext = (FeatureRendererContext) skeletonRenderer;
+                registrationHelper.register(new BipedHostileDetailFeature(
+                        skeletonContext, "textures/entity/vanilla_skeleton.png"));
+            }
+            if (entityType == EntityType.DROWNED
+                    && entityRenderer instanceof net.minecraft.client.render.entity.DrownedEntityRenderer drownedRenderer) {
+                @SuppressWarnings({"rawtypes", "unchecked"})
+                FeatureRendererContext drownedContext = (FeatureRendererContext) drownedRenderer;
+                registrationHelper.register(new BipedHostileDetailFeature(
+                        drownedContext, "textures/entity/vanilla_drowned.png"));
             }
         });
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
