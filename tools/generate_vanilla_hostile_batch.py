@@ -155,26 +155,86 @@ def make_animations(name, clips, bones):
     return {"format_version":"1.8.0","animations":animations}
 
 def make_atlas(name, colors, path):
-    image=Image.new("RGBA",(256,256),colors[0]); d=ImageDraw.Draw(image)
-    # Hard-edged material bands and pixel clusters; each region is reserved for model UV islands.
-    for i,c in enumerate(colors):
-        y=i*42
-        d.rectangle((0,y,255,y+41),fill=c)
-        d.rectangle((0,y,255,y+5),fill=colors[max(0,i-1)])
-        for x in range(4,252,12):
-            d.rectangle((x,y+12,x+3,y+15),fill=colors[(i+1)%len(colors)])
-            d.point((x+6,y+28),fill=colors[(i+2)%len(colors)])
-    # Signature accents per family.
-    if name in ("zombie","drowned"):
-        for x in range(8,120,16): d.line((x,218,x+7,228,x+14,218),fill=colors[3],width=2)
-    elif name=="skeleton":
-        for x in range(8,120,16): d.line((x,218,x+12,230),fill=colors[2],width=2)
-    elif name=="creeper":
-        for x in range(8,120,16): d.line((x,218,x+6,224,x+12,218),fill=colors[3],width=2)
-    else:
-        for x in range(12,120,20):
-            d.rectangle((x,218,x+5,223),fill=colors[4]); d.point((x+8,228),fill=colors[3])
-    path.parent.mkdir(parents=True,exist_ok=True); image.save(path,optimize=True)
+    """Build crisp, family-specific pixel materials; no blurred gradients or plastic shine."""
+    image = Image.new("RGBA", (256, 256), colors[0])
+    d = ImageDraw.Draw(image)
+
+    # Broad UV-safe material fields with stepped shading and restrained pixel grain.
+    for y in range(256):
+        band = min(4, y // 48)
+        base = colors[band]
+        shade = colors[max(0, band - 1)]
+        accent = colors[min(4, band + 1)]
+        for x in range(256):
+            # Deterministic 4-pixel clusters create a hand-painted Minecraft texture.
+            cell = ((x // 4) * 7 + (y // 4) * 11 + (x // 16) * 3) % 13
+            color = base if cell not in (0, 1, 7) else accent
+            if cell in (4, 10):
+                color = shade
+            d.point((x, y), fill=color)
+
+    # Material breaks and edge highlights are deliberately stepped, never smooth.
+    for y in range(0, 256, 32):
+        d.line((0, y, 255, y), fill=colors[2], width=2)
+        d.line((0, y + 2, 255, y + 2), fill=colors[1], width=1)
+    for x in range(0, 256, 32):
+        d.line((x, 0, x, 255), fill=colors[2], width=1)
+        d.line((x + 1, 0, x + 1, 255), fill=colors[1], width=1)
+
+    # Family-specific silhouettes, scars and material signatures.
+    if name == "zombie":
+        # Torn cloth, stitched seams, bruised skin and small jade infection marks.
+        for x in range(12, 244, 32):
+            d.line((x, 36, x + 4, 42, x + 2, 50), fill=colors[2], width=3)
+            d.rectangle((x + 7, 54, x + 10, 58), fill=colors[4])
+            d.rectangle((x + 18, 88, x + 21, 92), fill=colors[3])
+        for y in (112, 144, 176, 208):
+            for x in range(8, 248, 16):
+                if (x // 16 + y // 16) % 3 == 0:
+                    d.rectangle((x, y, x + 3, y + 7), fill=colors[2])
+        d.rectangle((224, 16, 231, 23), fill=(126, 205, 116, 255))
+        d.rectangle((232, 20, 235, 25), fill=(126, 205, 116, 255))
+    elif name == "skeleton":
+        # Bone grain, dark marrow seams and fine fracture marks.
+        for x in range(8, 248, 24):
+            d.rectangle((x, 12, x + 10, 18), fill=colors[4])
+            d.line((x + 3, 20, x + 8, 28, x + 4, 34), fill=colors[2], width=2)
+            d.line((x + 12, 64, x + 18, 70, x + 13, 78), fill=colors[2], width=1)
+        for y in range(104, 240, 32):
+            d.line((8, y, 24, y + 6, 40, y), fill=colors[2], width=2)
+            d.line((72, y + 8, 88, y + 2, 104, y + 8), fill=colors[4], width=2)
+    elif name == "creeper":
+        # Moss pixels, angular dark cracks and a contained cyan-green core motif.
+        for x in range(8, 248, 24):
+            d.rectangle((x, 16, x + 5, 21), fill=colors[3])
+            d.rectangle((x + 8, 24, x + 11, 29), fill=colors[2])
+            d.line((x, 72, x + 5, 78, x + 2, 86), fill=colors[4], width=2)
+            d.line((x + 8, 120, x + 14, 126, x + 10, 134), fill=colors[2], width=2)
+        d.rectangle((112, 184, 143, 215), fill=colors[2])
+        d.rectangle((120, 192, 135, 207), fill=(91, 207, 142, 255))
+        d.rectangle((124, 196, 131, 203), fill=(177, 239, 165, 255))
+    elif name == "spider":
+        # Chitin plates, segmented abdomen bands and distinct red-orange eye pixels.
+        for y in range(12, 248, 24):
+            d.rectangle((8, y, 247, y + 3), fill=colors[2])
+            d.line((16, y + 7, 40, y + 7, 48, y + 13), fill=colors[3], width=2)
+            d.line((112, y + 10, 136, y + 4, 160, y + 10), fill=colors[1], width=2)
+        for x in (208, 220, 232, 244):
+            d.rectangle((x, 32, x + 3, 39), fill=(236, 91, 74, 255))
+            d.point((x + 1, 33), fill=(255, 196, 125, 255))
+    elif name == "drowned":
+        # Salt-worn teal hide, algae strands, barnacle clusters and oxidised shell.
+        for x in range(8, 248, 24):
+            d.line((x, 16, x + 3, 30, x - 1, 44), fill=colors[3], width=3)
+            d.line((x + 8, 80, x + 12, 96, x + 6, 112), fill=colors[2], width=2)
+            d.rectangle((x + 14, 152, x + 19, 158), fill=colors[4])
+            d.rectangle((x + 17, 159, x + 21, 164), fill=colors[2])
+        for y in (188, 204, 220, 236):
+            d.line((8, y, 24, y - 4, 40, y), fill=colors[3], width=2)
+            d.line((72, y, 88, y + 4, 104, y), fill=colors[4], width=2)
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path, optimize=True)
 
 def main():
     for name,spec in FAMILIES.items():
