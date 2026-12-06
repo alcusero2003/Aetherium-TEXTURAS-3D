@@ -22,24 +22,24 @@ El proyecto usa Fabric API `0.119.2+1.21.4`. Esa versión expone:
 - `LivingEntityFeatureRendererRegistrationCallback.EVENT`
 - `RegistrationHelper.register(FeatureRenderer<T, ? extends EntityModel<T>>)`
 
-El callback se ejecuta cuando se registran las capas de un renderizador de entidad viva. Es el punto de extensión preferido para añadir una capa sin reconstruir ni reemplazar la lista de capas vanilla.
+El callback se ejecuta cuando se registran las capas de un renderizador de entidad viva. Sirve para añadir una capa adicional sin reconstruir ni reemplazar la lista vanilla. **No sustituye el modelo base**: una FeatureRenderer se ejecuta como pase adicional, después del modelo principal. Por tanto, este callback por sí solo no implementa el reemplazo visual solicitado.
 
 La jerarquía de Minecraft 1.21.4 también confirma que `LivingEntityRenderer` mantiene una lista de `FeatureRenderer` y expone `addFeature`; las capas vanilla forman parte del flujo de renderizado existente.
 
 ## Arquitectura decidida
 
 1. Mantener los renderizadores vanilla registrados por Minecraft. No llamar a `EntityRendererRegistry.register` para reemplazar zombie, skeleton, creeper, spider o drowned.
-2. Registrar una capa AETHERIUM mediante `LivingEntityFeatureRendererRegistrationCallback.EVENT`, filtrando estrictamente el `EntityType` y el renderer esperado.
-3. La capa consulta la identidad visual sincronizada por Paper (UUID + ID exacto de especie/visual). Nunca rediseña una entidad vanilla normal por compartir clase o tipo.
-4. El estado de animación se deriva de los estados vanilla observables en cliente. El servidor sigue siendo autoridad de combate y comportamiento.
-5. Conservar las capas vanilla de armadura, objetos en mano, capas de variante, ojos y equipamiento. Si el diseño final requiere ocultar el modelo base, hacerlo de forma localizada y reversible durante el pase del modelo base; no eliminar ni saltar el render de las capas vanilla.
-6. No alterar escala, caja de colisión, atributos, navegación, IA ni paquetes de servidor.
+2. No usar `LivingEntityFeatureRendererRegistrationCallback` como sustituto del modelo base. Reservarlo para efectos o piezas adicionales que no oculten ni dupliquen el mob.
+3. Implementar un hook estrecho en el pase del modelo base vanilla, condicionado a UUID + ID visual exacto sincronizado por Paper. El hook debe dejar pasar sin cambios a toda entidad que no tenga identidad AETHERIUM autorizada.
+4. El modelo AETHERIUM debe renderizarse en el mismo espacio, orientación, escala y estado de animación que el modelo vanilla reemplazado. El estado de animación se deriva de datos vanilla observables en cliente; Paper sigue siendo autoridad de combate y comportamiento.
+5. No cancelar el render completo de `LivingEntityRenderer`: las capas vanilla deben seguir ejecutándose. Verificar expresamente armadura, objetos en mano, capas de variante, ojos, brillo de creeper y tridente. Si una capa vanilla necesita anclajes incompatibles con la nueva geometría, implementar una adaptación por familia en lugar de borrar todas las capas.
+6. No alterar escala física, caja de colisión, atributos, navegación, IA ni paquetes de servidor.
 
 ## Restricción importante de GeckoLib
 
-Los assets generados actualmente son geometría/atlas/animaciones GeckoLib. `GeoRenderLayer` está diseñado para adjuntarse a un `GeoRenderer`; no es automáticamente un `FeatureRenderer` vanilla. Por eso no se debe pasar una GeoRenderLayer directamente al callback Fabric ni asumir que el renderer de Skyray basado en Allay sirve para mobs con equipo.
+Los assets generados actualmente son geometría/atlas/animaciones GeckoLib. `GeoRenderLayer` está diseñado para adjuntarse a un `GeoRenderer`; no es automáticamente un `FeatureRenderer` vanilla. Además, el renderer GeckoLib de entidad no es un `LivingEntityRenderer` vanilla al que se pueda conectar como si fuera una capa. No se debe pasar una GeoRenderLayer directamente al callback Fabric ni asumir que el renderer de Skyray basado en Allay sirve para mobs con equipo.
 
-La integración necesita un adaptador de capa compatible con el ciclo vanilla que invoque el render GeckoLib con el estado y matrices correctos, o una ruta de mixin muy acotada para el pase del modelo base. Este adaptador debe compilar contra las APIs exactas de GeckoLib Fabric 4.8.4 y Yarn 1.21.4 antes de habilitar los cinco grupos.
+**Ruta técnica pendiente de prueba:** un mixin mínimo en el pase del modelo base vanilla, que detecte solo entidades con identidad AETHERIUM y delegue el dibujo al modelo GeckoLib correspondiente; el resto del ciclo de render vanilla debe continuar. El callback Fabric queda disponible para adornos/capas adicionales, no para el reemplazo principal. Antes de implementarlo hay que verificar los puntos de inyección y las firmas reales de GeckoLib Fabric 4.8.4 + Yarn 1.21.4, configurar el mixin en `fabric.mod.json` y comprobar el orden de render. No habilitar las cinco familias hasta tener esa prueba compilada.
 
 ## Matriz de cobertura y preservación
 
@@ -54,6 +54,7 @@ La integración necesita un adaptador de capa compatible con el ciclo vanilla qu
 ## Puertas de aceptación
 
 - Compila con Java 21, Fabric Loader 0.16.10, Fabric API 0.119.2+1.21.4, Minecraft 1.21.4 y GeckoLib 4.8.4.
+- La entidad identificada reemplaza solo el pase del modelo base; el renderizador y las capas vanilla siguen ejecutándose.
 - Un mob vanilla sin identidad AETHERIUM conserva su renderer vanilla sin cambios.
 - Un mob de una de las cinco familias con identidad autorizada muestra el aspecto AETHERIUM.
 - Armadura, objetos en mano, variantes, brillo de creeper y ojos de araña siguen renderizándose.
