@@ -91,15 +91,18 @@
       "name": "Dracónido Ónice",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "concept",
-      "renderer": "not_implemented",
+      "visual_state": "modeling",
+      "renderer": "not_implemented_model_blockout_only_no_paper_identity_or_client_renderer",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
         "animations.animation.json",
-        "textures/base.png",
-        "preview/",
-        "REVIEW.md"
+        "textures/ATLAS_PLAN.md",
+        "MODEL_SPEC.md",
+        "REVIEW.md",
+        "textures/entity/drakeling_onyx.png",
+        "species-gated Fabric renderer",
+        "Paper mount identity and flight controller"
       ],
       "runtime_verified": false
     },
