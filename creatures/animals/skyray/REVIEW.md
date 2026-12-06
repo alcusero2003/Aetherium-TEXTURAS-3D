@@ -39,3 +39,12 @@ El Bestiario ahora incorpora `SkyrayFlightController`: UUID del dueño en PDC, e
 ## Acabado de atlas — 2026-12-06
 
 El generador de atlas ahora incorpora un manto romboidal central por planos escalonados, surcos branquiales en el vientre, rayos de aleta en segmentos y bandas del estabilizador caudal. Se mantiene el pixel art nítido, sin degradados borrosos ni emisión excesiva; adulto y cría comparten lenguaje material con proporciones y coloración juvenil diferenciadas. Las coordenadas se mantienen dentro de las regiones UV documentadas del modelo 128×128. La compilación y la revisión visual en Blockbench/Minecraft deben confirmar el resultado antes de elevar el estado a verificado.
+
+## Refinamiento de animación — 2026-12-06
+
+- Adulto: seguimiento secundario de cabeza, cola segmentada y puntas de aleta en reposo, planeo y aleteo.
+- Cría: cabeceo suave, cola en dos segmentos y puntas de aleta articuladas en reposo/nado, con amplitud reducida y ritmo juvenil.
+- El clip `flap_up` dura 0,9 s; todos sus keyframes quedan dentro de ese intervalo.
+- La validación CI detectó inicialmente cuatro keyframes fuera del intervalo; se corrigieron antes de volver a compilar.
+- La geometría y UV continúan sujetas a revisión visual Blockbench; el CI solo valida estructura, referencias de huesos y tiempos.
+
