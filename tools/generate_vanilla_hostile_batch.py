@@ -248,14 +248,59 @@ def make_atlas(name, colors, path):
             d.point((x, 76 + (x % 7)), fill=bone_shadow)
             d.rectangle((x + 3, 84 + (x % 9), x + 5, 85 + (x % 9)), fill=leather_edge)
     elif name == "skeleton":
-        # Bone grain, dark marrow seams and fine fracture marks.
+        # "Sepulcro Real": ivory bone, obsidian marrow, old bronze fittings and restrained runic jade.
+        bone = (226, 220, 198, 255)
+        bone_light = (244, 237, 211, 255)
+        bone_shadow = (111, 104, 91, 255)
+        marrow = (45, 43, 43, 255)
+        bronze = (119, 82, 49, 255)
+        bronze_light = (183, 139, 78, 255)
+        rune = (89, 190, 151, 255)
+        rune_light = (169, 231, 180, 255)
+
+        # Skull plates: aged ivory planes, fractured temple and dark eye sockets.
+        d.rectangle((0, 0, 119, 38), fill=bone)
+        d.polygon([(4, 4), (24, 1), (35, 8), (29, 15), (9, 13)], fill=bone_light)
+        d.rectangle((42, 7, 57, 20), fill=marrow)
+        d.rectangle((46, 10, 53, 16), fill=rune)
+        d.rectangle((72, 7, 88, 20), fill=marrow)
+        d.rectangle((76, 10, 84, 16), fill=rune)
+        d.line((34, 1, 30, 9, 38, 15, 33, 24, 42, 31), fill=bone_shadow, width=2)
+        d.line((94, 4, 89, 12, 96, 18, 91, 26), fill=bone_shadow, width=2)
+        d.rectangle((54, 27, 65, 34), fill=bone_light)
+        d.line((48, 35, 57, 32, 66, 35, 75, 32), fill=bone_shadow, width=2)
+
+        # Rib cage: separated ivory ribs over a deep marrow cavity.
+        d.rectangle((0, 40, 126, 83), fill=marrow)
+        for y in (43, 52, 61, 70):
+            d.line((5, y, 24, y + 2, 39, y, 52, y + 2), fill=bone, width=4)
+            d.line((67, y + 2, 82, y, 98, y + 2, 119, y), fill=bone, width=4)
+            d.line((7, y + 4, 24, y + 6, 39, y + 4), fill=bone_shadow, width=1)
+        d.rectangle((57, 45, 63, 76), fill=bronze)
+        d.rectangle((58, 49, 62, 72), fill=bronze_light)
+
+        # Spine: vertebrae, cracked edges and jade seals embedded in the marrow.
+        d.rectangle((132, 40, 153, 83), fill=marrow)
+        for y in (42, 51, 60, 69, 78):
+            d.rectangle((137, y, 148, y + 4), fill=bone)
+            d.rectangle((140, y + 1, 145, y + 3), fill=bone_shadow)
+        for x, y in ((158, 8), (170, 18), (182, 8), (194, 18), (206, 8)):
+            d.rectangle((x, y, x + 5, y + 5), fill=rune)
+            d.point((x + 1, y + 1), fill=rune_light)
+
+        # Arm and leg bones: joint sockets, fracture bands and bronze bindings.
         for x in range(8, 248, 24):
-            d.rectangle((x, 12, x + 10, 18), fill=colors[4])
-            d.line((x + 3, 20, x + 8, 28, x + 4, 34), fill=colors[2], width=2)
-            d.line((x + 12, 64, x + 18, 70, x + 13, 78), fill=colors[2], width=1)
-        for y in range(104, 240, 32):
-            d.line((8, y, 24, y + 6, 40, y), fill=colors[2], width=2)
-            d.line((72, y + 8, 88, y + 2, 104, y + 8), fill=colors[4], width=2)
+            d.rectangle((x, 96, x + 9, 103), fill=bone_light)
+            d.line((x + 2, 104, x + 7, 112, x + 3, 120), fill=bone_shadow, width=2)
+            d.rectangle((x + 10, 124, x + 15, 129), fill=bronze)
+            d.line((x + 12, 132, x + 18, 138, x + 13, 145), fill=bone, width=2)
+        for y in (160, 176, 192, 208, 224):
+            d.line((8, y, 24, y + 5, 40, y), fill=bone_shadow, width=2)
+            d.line((72, y + 7, 88, y + 1, 104, y + 7), fill=bone_light, width=3)
+            d.rectangle((118, y, 125, y + 4), fill=bronze_light)
+        # Fine cracks are angular and hard-edged to retain the Minecraft pixel scale.
+        for x in range(6, 250, 20):
+            d.line((x, 240, x + 4, 234, x + 2, 229), fill=bone_shadow, width=1)
     elif name == "creeper":
         # Moss pixels, angular dark cracks and a contained cyan-green core motif.
         for x in range(8, 248, 24):
