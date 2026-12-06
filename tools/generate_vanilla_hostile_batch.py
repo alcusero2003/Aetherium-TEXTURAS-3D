@@ -11,7 +11,7 @@ ROOT = Path("creatures/vanilla_hostiles")
 # Each part is a bone with one or more Minecraft-style cubes. Coordinates are deliberately blocky.
 FAMILIES = {
  "zombie": {
-  "colors": [(58,91,66,255),(92,126,77,255),(39,58,47,255),(105,79,61,255),(161,128,84,255)],
+  "colors": [(67,100,65,255),(115,145,83,255),(30,48,42,255),(91,65,50,255),(191,164,112,255)],
   "bones": [
    ("root",None,(0,12,0),[]),("torso","root",(0,12,0),[(-4,6,-2,8,12,4,0,0),(-4,14,-2,8,4,4,32,0),(-4,8,-3,8,2,1,64,0)]),
    ("head","root",(0,24,0),[(-4,24,-4,8,8,8,0,32),(-3,25,-5,6,2,1,32,32)]),
@@ -183,17 +183,70 @@ def make_atlas(name, colors, path):
 
     # Family-specific silhouettes, scars and material signatures.
     if name == "zombie":
-        # Torn cloth, stitched seams, bruised skin and small jade infection marks.
-        for x in range(12, 244, 32):
-            d.line((x, 36, x + 4, 42, x + 2, 50), fill=colors[2], width=3)
-            d.rectangle((x + 7, 54, x + 10, 58), fill=colors[4])
-            d.rectangle((x + 18, 88, x + 21, 92), fill=colors[3])
-        for y in (112, 144, 176, 208):
-            for x in range(8, 248, 16):
-                if (x // 16 + y // 16) % 3 == 0:
-                    d.rectangle((x, y, x + 3, y + 7), fill=colors[2])
-        d.rectangle((224, 16, 231, 23), fill=(126, 205, 116, 255))
-        d.rectangle((232, 20, 235, 25), fill=(126, 205, 116, 255))
+        # "Plaga Antigua": diseased hide, broken bone, corroded leather and restrained jade infection.
+        skin = (111, 139, 79, 255)
+        skin_light = (157, 174, 105, 255)
+        bruise = (48, 67, 51, 255)
+        leather = (76, 53, 43, 255)
+        leather_edge = (137, 98, 63, 255)
+        bone = (190, 171, 126, 255)
+        bone_shadow = (111, 95, 70, 255)
+        jade = (92, 207, 142, 255)
+        jade_light = (170, 238, 171, 255)
+
+        # Head UV island: split brow, scarred cheek, cracked crown and diseased eye socket.
+        d.rectangle((0, 0, 112, 27), fill=skin)
+        d.polygon([(3, 2), (18, 0), (25, 5), (17, 9), (9, 7)], fill=skin_light)
+        d.line((8, 10, 14, 14, 12, 20, 20, 24), fill=bruise, width=3)
+        d.line((38, 3, 34, 9, 42, 13, 39, 20), fill=bone_shadow, width=2)
+        d.rectangle((54, 4, 61, 9), fill=bone)
+        d.rectangle((57, 9, 60, 15), fill=bone_shadow)
+        d.rectangle((76, 5, 84, 12), fill=bruise)
+        d.rectangle((79, 7, 82, 10), fill=jade)
+        d.line((91, 1, 86, 8, 92, 13, 88, 21), fill=bone_shadow, width=2)
+        d.rectangle((98, 18, 105, 23), fill=skin_light)
+
+        # Crown ridge and cheek plates use bone with dark chipped edges.
+        d.rectangle((0, 28, 35, 31), fill=bone_shadow)
+        d.line((2, 28, 9, 25, 17, 28, 25, 24, 34, 28), fill=bone, width=2)
+        d.rectangle((48, 26, 65, 31), fill=bone)
+        d.rectangle((52, 29, 61, 31), fill=bone_shadow)
+
+        # Collar / shoulders: cracked leather plates, rivets, seams and torn cloth.
+        d.rectangle((0, 32, 255, 46), fill=leather)
+        d.rectangle((0, 32, 255, 34), fill=leather_edge)
+        for x in range(6, 252, 12):
+            d.rectangle((x, 36, x + 2, 38), fill=bone_shadow)
+            d.rectangle((x + 3, 42, x + 5, 43), fill=leather_edge)
+        d.polygon([(8, 47), (26, 44), (35, 55), (30, 65), (13, 62)], fill=bruise)
+        d.polygon([(194, 45), (218, 43), (236, 54), (226, 67), (205, 61)], fill=leather_edge)
+        d.line((18, 48, 22, 54, 18, 60), fill=bone, width=2)
+        d.line((211, 47, 218, 54, 214, 62), fill=bone_shadow, width=2)
+
+        # Exposed ribs: individual ivory plates over a dark, recessed wound.
+        d.rectangle((80, 48, 151, 72), fill=bruise)
+        for y in (50, 56, 62, 68):
+            d.line((85, y, 101, y + 2, 116, y, 130, y + 2, 146, y), fill=bone, width=3)
+            d.line((86, y + 3, 101, y + 5, 116, y + 3, 130, y + 5), fill=bone_shadow, width=1)
+        # Diagonal leather binding and stitch marks.
+        d.line((154, 48, 178, 72), fill=leather_edge, width=7)
+        d.line((154, 48, 178, 72), fill=leather, width=3)
+        for offset in range(0, 20, 5):
+            d.rectangle((157 + offset, 50 + offset, 159 + offset, 52 + offset), fill=bone)
+
+        # Back shackle / vertebral ridge and jade infection nodes.
+        d.rectangle((184, 48, 207, 72), fill=leather)
+        for y in (50, 57, 64):
+            d.rectangle((190, y, 200, y + 3), fill=bone_shadow)
+            d.rectangle((193, y, 197, y + 2), fill=bone)
+        for x, y in ((224, 16), (234, 21), (219, 59), (240, 66), (71, 17)):
+            d.rectangle((x, y, x + 4, y + 4), fill=jade)
+            d.point((x + 1, y + 1), fill=jade_light)
+
+        # Tiny chipped pixels and stitches; every mark stays hard-edged and Minecraft-scaled.
+        for x in range(4, 252, 16):
+            d.point((x, 76 + (x % 7)), fill=bone_shadow)
+            d.rectangle((x + 3, 84 + (x % 9), x + 5, 85 + (x % 9)), fill=leather_edge)
     elif name == "skeleton":
         # Bone grain, dark marrow seams and fine fracture marks.
         for x in range(8, 248, 24):
