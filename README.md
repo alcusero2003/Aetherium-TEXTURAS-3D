@@ -91,3 +91,14 @@ El catálogo se trabajará por lotes, pero la calidad no se rebaja en entidades 
 ### Validar el registro visual
 
 Desde la raíz del repositorio, ejecutar `python tools/validate_visual_registry.py`. Comprueba IDs únicos, campos mínimos, checklist de recursos y que ninguna entidad se declare verificada en juego sin evidencia. La integración de este comando como paso obligatorio de GitHub Actions queda pendiente de incorporarlo al workflow existente.
+
+## Puente Paper para las seis remasterizaciones
+
+El runtime Paper de identidad visual se desarrolla en [Aetherium-bestiario PR #2](https://github.com/alcusero2003/Aetherium-bestiario/pull/2). Sus canales `aetherium:entity_species` y `aetherium:entity_behavior` coinciden con `EntitySpeciesPayload` y `EntityBehaviorPayload` de este cliente: dos cadenas UTF-8 con longitud VarInt.
+
+- Zombi, esqueleto, creeper, araña y ahogado se remasterizan mediante capas aditivas registradas por su EntityType vanilla; no requieren reemplazo de entidad ni paquetes de identidad.
+- Skyray adulto y cría usan UUID + species ID enviados por Paper para activar los renderers GeckoLib sobre los portadores Allay/Bat.
+- Allays y murciélagos ordinarios mantienen su renderer vanilla si no reciben una identidad AETHERIUM.
+- El servidor sigue siendo autoridad de gameplay; el cliente solo representa.
+
+El puente de servidor actual es un piloto de identidad y animación. No declara vuelo, montura ni gameplay de Skyray completo. Las pruebas de cliente Fabric y cliente vanilla en Paper 1.21.4 siguen siendo obligatorias.
