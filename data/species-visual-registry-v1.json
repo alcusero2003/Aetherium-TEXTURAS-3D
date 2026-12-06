@@ -73,8 +73,8 @@
       "name": "Skyray, Mantarraya Celeste",
       "group": "mounts",
       "kind": "mount",
-      "visual_state": "paper_identity_pilot_and_client_renderer_integrated_flight_runtime_pending",
-      "renderer": "species_gated_geckolib_allay_renderer_registered_paper_identity_behavior_tracking_sync_integrated_flight_controller_pending",
+      "visual_state": "paper_flight_controller_implemented_ci_and_game_validation_pending",
+      "renderer": "species_gated_geckolib_allay_renderer_registered_paper_identity_and_flight_state_sync_integrated_pending_game_validation",
       "required_assets": [
         "manifest.json",
         "model.geo.json",
