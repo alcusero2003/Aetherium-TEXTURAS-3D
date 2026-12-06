@@ -92,16 +92,66 @@ def make_geometry(name, spec):
         "bones":bones}]}
 
 def make_animations(name, clips, bones):
-    animations={}
+    """Create family-specific motion tracks; all poses remain client-side cosmetics."""
+    animations = {}
+    def track(bone, channel, keys):
+        animations_current["bones"].setdefault(bone, {})[channel] = {
+            str(time): list(vector) for time, vector in keys
+        }
     for clip in clips:
-        length=1.0 if clip in ("attack","swell","shoot") else 2.0
-        anim={"loop": clip not in ("attack","hurt","swell","shoot"),"animation_length":length,"bones":{}}
-        for bone in bones:
-            if bone in ("root","body","torso","ribcage","abdomen","thorax"):
-                anim["bones"][bone]={"position":{"0.0":[0,0,0],str(length/2):[0,0.25,0],"1.0" if length==1.0 else "2.0":[0,0,0]}}
-            elif bone.startswith("leg") or bone.startswith("arm"):
-                anim["bones"][bone]={"rotation":{"0.0":[0,0,0],str(length/2):[12,0,10],"1.0" if length==1.0 else "2.0":[0,0,0]}}
-        animations[f"animation.{name}.{clip}"]=anim
+        length = 1.0 if clip in ("attack", "swell", "shoot", "hurt") else 2.0
+        animations_current = {
+            "loop": clip not in ("attack", "swell", "shoot", "hurt"),
+            "animation_length": length,
+            "bones": {}
+        }
+        half = length / 2
+        if clip == "idle":
+            for bone in bones:
+                if bone in ("root", "body", "torso", "ribcage", "abdomen", "thorax"):
+                    track(bone, "position", [(0,[0,0,0]), (half,[0,0.15,0]), (length,[0,0,0])])
+                if bone in ("head", "skull"):
+                    track(bone, "rotation", [(0,[0,-2,0]), (half,[0,2,0]), (length,[0,-2,0])])
+        elif clip in ("walk", "crawl", "scuttle", "swim"):
+            moving = [b for b in bones if b.startswith(("leg", "arm"))]
+            for index, bone in enumerate(moving):
+                phase = 1 if index % 2 == 0 else -1
+                amplitude = 22 if name == "spider" else 18
+                if clip == "swim":
+                    amplitude = 28
+                track(bone, "rotation", [(0,[phase*amplitude,0,phase*5]), (half,[-phase*amplitude,0,-phase*5]), (length,[phase*amplitude,0,phase*5])])
+            if name == "spider":
+                for bone in ("abdomen", "thorax"):
+                    if bone in bones:
+                        track(bone, "rotation", [(0,[0,0,-3]), (half,[0,0,3]), (length,[0,0,-3])])
+            elif name == "drowned" and "algae_back" in bones:
+                track("algae_back", "rotation", [(0,[0,0,-8]), (half,[0,0,8]), (length,[0,0,-8])])
+        elif clip in ("attack", "shoot"):
+            target = "arm_right" if "arm_right" in bones else "leg_front_right"
+            if target in bones:
+                track(target, "rotation", [(0,[0,0,0]), (0.35,[-65,0,12]), (0.7,[18,0,-5]), (1,[0,0,0])])
+            if "head" in bones:
+                track("head", "rotation", [(0,[0,0,0]), (0.35,[12,0,0]), (1,[0,0,0])])
+            if name == "spider" and "head" in bones:
+                track("head", "position", [(0,[0,0,0]), (0.35,[0,0,-2]), (1,[0,0,0])])
+        elif clip == "aim":
+            for bone in ("arm_left", "arm_right"):
+                if bone in bones:
+                    track(bone, "rotation", [(0,[0,0,0]), (0.5,[-72,0,0]), (2,[-72,0,0])])
+            if "head" in bones:
+                track("head", "rotation", [(0,[0,0,0]), (2,[-5,0,0])])
+        elif clip == "swell":
+            if "body" in bones:
+                track("body", "scale", [(0,[1,1,1]), (0.5,[1.18,1.12,1.18]), (1,[1.32,1.22,1.32])])
+            if "head" in bones:
+                track("head", "position", [(0,[0,0,0]), (0.5,[0,0.5,0]), (1,[0,1,0])])
+            if "crystal_spine" in bones:
+                track("crystal_spine", "rotation", [(0,[0,0,0]), (1,[0,0,16])])
+        elif clip == "hurt":
+            for bone in ("root", "body", "torso", "ribcage", "abdomen"):
+                if bone in bones:
+                    track(bone, "rotation", [(0,[0,0,0]), (0.2,[0,0,12]), (1,[0,0,0])])
+        animations[f"animation.{name}.{clip}"] = animations_current
     return {"format_version":"1.8.0","animations":animations}
 
 def make_atlas(name, colors, path):
