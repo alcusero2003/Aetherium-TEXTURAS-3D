@@ -18,11 +18,12 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
 /**
- * Additive 3D visual pass for vanilla zombies.
+ * AETHERIUM "Plaga Antigua" zombie detail pass.
  *
- * The vanilla zombie renderer remains responsible for its base body, held items,
- * armor and all other vanilla features. This feature adds only raised, pixel-art
- * plates and a small crest; it does not change entity logic or hitboxes.
+ * Vanilla remains the base renderer: its skin, head/body animation, held items,
+ * armor and equipment layers remain intact. This pass adds a separate, low-poly
+ * silhouette of cracked bone, torn hide, a corroded collar and asymmetric plates.
+ * All geometry is decorative and stays within the vanilla entity's visual envelope.
  */
 public final class ZombieVisualFeature extends FeatureRenderer<
         ZombieEntityRenderState, ZombieEntityModel<ZombieEntityRenderState>> {
@@ -46,7 +47,7 @@ public final class ZombieVisualFeature extends FeatureRenderer<
         ModelPart head = details.getChild("head");
         ModelPart body = details.getChild("body");
 
-        // Copy vanilla animation transforms so the additions follow head turns and torso movement.
+        // Follow vanilla animation and posture; no custom entity state or hitbox is introduced.
         head.copyTransform(vanillaModel.getHead());
         body.copyTransform(vanillaModel.getPart("body").orElseThrow());
 
@@ -59,20 +60,29 @@ public final class ZombieVisualFeature extends FeatureRenderer<
         ModelData data = new ModelData();
         ModelPartData root = data.getRoot();
 
-        // Raised brow/crown ridge and asymmetrical bone spurs: crisp, block-scale geometry.
+        // Head: broken crown ridge, cheek bones, a split brow and a jutting lower jaw plate.
         root.addChild("head", ModelPartBuilder.create()
-                .uv(0, 0).cuboid(-4.5F, -8.7F, -4.5F, 9.0F, 1.0F, 9.0F)
-                .uv(24, 0).cuboid(-1.0F, -11.5F, -1.0F, 2.0F, 3.0F, 2.0F)
-                .uv(36, 0).cuboid(-5.0F, -6.5F, -1.0F, 1.0F, 2.0F, 2.0F)
-                .uv(42, 0).cuboid(4.0F, -7.0F, -1.0F, 1.0F, 2.5F, 2.0F),
+                .uv(0, 0).cuboid(-4.5F, -8.65F, -4.45F, 9.0F, 1.15F, 8.9F)
+                .uv(32, 0).cuboid(-1.25F, -11.2F, -1.1F, 2.5F, 2.8F, 2.2F)
+                .uv(48, 0).cuboid(-4.9F, -7.0F, -3.0F, 1.1F, 2.0F, 3.0F)
+                .uv(60, 0).cuboid(3.8F, -6.4F, -3.0F, 1.1F, 1.5F, 3.0F)
+                .uv(72, 0).cuboid(-3.2F, -1.7F, -4.7F, 6.4F, 1.1F, 1.0F)
+                .uv(88, 0).cuboid(-2.7F, -0.3F, -4.55F, 1.1F, 1.0F, 0.8F)
+                .uv(96, 0).cuboid(1.6F, -0.7F, -4.55F, 1.1F, 1.0F, 0.8F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        // Layered shoulder plates and a narrow chest guard, all outside the vanilla body.
+        // Body: corroded collar, asymmetrical shoulder armor, exposed ribs and a torn diagonal strap.
         root.addChild("body", ModelPartBuilder.create()
-                .uv(0, 32).cuboid(-4.5F, -1.2F, -2.6F, 9.0F, 2.0F, 5.2F)
-                .uv(32, 32).cuboid(-5.1F, -1.0F, -2.7F, 2.0F, 4.0F, 5.4F)
-                .uv(48, 32).cuboid(3.1F, -1.0F, -2.7F, 2.0F, 4.0F, 5.4F)
-                .uv(64, 32).cuboid(-1.0F, 1.0F, -2.9F, 2.0F, 5.0F, 0.8F),
+                .uv(0, 32).cuboid(-4.45F, -1.15F, -2.55F, 8.9F, 1.8F, 5.1F)
+                .uv(32, 32).cuboid(-5.15F, -1.0F, -2.65F, 2.15F, 4.3F, 5.3F)
+                .uv(56, 32).cuboid(3.05F, -0.65F, -2.55F, 2.0F, 3.2F, 5.1F)
+                .uv(80, 32).cuboid(-2.8F, 0.9F, -2.82F, 5.6F, 1.1F, 0.9F)
+                .uv(104, 32).cuboid(-2.7F, 2.4F, -2.78F, 5.4F, 1.0F, 0.85F)
+                .uv(128, 32).cuboid(-2.4F, 3.8F, -2.72F, 4.8F, 0.9F, 0.8F)
+                .uv(152, 32).cuboid(-1.0F, -0.4F, -2.95F, 2.0F, 5.4F, 0.7F)
+                .uv(176, 32).cuboid(-4.65F, 2.0F, -2.85F, 1.1F, 3.2F, 0.8F)
+                .uv(192, 32).cuboid(3.55F, 2.1F, -2.8F, 1.0F, 2.5F, 0.75F)
+                .uv(208, 32).cuboid(-4.2F, 5.2F, 1.75F, 8.4F, 1.1F, 0.9F),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
         return TexturedModelData.of(data, 256, 256).createModel();
