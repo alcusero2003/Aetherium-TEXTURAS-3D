@@ -18,9 +18,8 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
 /**
- * Shared, strictly additive detail pass for vanilla biped hostile models.
- * It follows vanilla head/body transforms and never replaces the base renderer
- * or its armor, held-item, overlay, or equipment feature layers.
+ * Family-aware additive detail pass for the vanilla skeleton and drowned.
+ * Vanilla remains authoritative for pose, equipment, armor and gameplay.
  */
 public final class BipedHostileDetailFeature<
         S extends BipedEntityRenderState,
@@ -32,7 +31,7 @@ public final class BipedHostileDetailFeature<
     public BipedHostileDetailFeature(FeatureRendererContext<S, M> context, String texturePath) {
         super(context);
         this.texture = Identifier.of(AetheriumTexturas3DClient.MOD_ID, texturePath);
-        this.details = createDetails();
+        this.details = createDetails(texturePath.contains("drowned"));
     }
 
     @Override
@@ -49,24 +48,55 @@ public final class BipedHostileDetailFeature<
         body.render(matrices, vertices, light, OverlayTexture.DEFAULT_UV);
     }
 
-    private static ModelPart createDetails() {
+    private static ModelPart createDetails(boolean drowned) {
         ModelData data = new ModelData();
         ModelPartData root = data.getRoot();
-        root.addChild("head", ModelPartBuilder.create()
-                .uv(0, 0).cuboid(-4.5F, -8.7F, -4.45F, 9.0F, 1.1F, 8.9F)
-                .uv(24, 0).cuboid(-1.4F, -10.2F, -1.2F, 2.8F, 1.8F, 2.4F)
-                .uv(40, 0).cuboid(-4.8F, -5.8F, -4.7F, 1.0F, 2.0F, 1.0F)
-                .uv(48, 0).cuboid(3.8F, -6.4F, -4.7F, 1.0F, 2.0F, 1.0F),
-                ModelTransform.pivot(0.0F, 0.0F, 0.0F));
-        root.addChild("body", ModelPartBuilder.create()
-                .uv(0, 24).cuboid(-4.45F, -1.0F, -2.55F, 8.9F, 1.6F, 5.1F)
-                .uv(24, 24).cuboid(-4.8F, 0.2F, -2.8F, 2.0F, 4.2F, 5.6F)
-                .uv(48, 24).cuboid(2.8F, 0.2F, -2.8F, 2.0F, 4.2F, 5.6F)
-                .uv(72, 24).cuboid(-2.7F, 1.2F, -2.9F, 5.4F, 0.9F, 0.8F)
-                .uv(96, 24).cuboid(-2.6F, 2.7F, -2.85F, 5.2F, 0.9F, 0.8F)
-                .uv(120, 24).cuboid(-2.4F, 4.0F, -2.75F, 4.8F, 0.8F, 0.8F)
-                .uv(144, 24).cuboid(-0.8F, -0.2F, -2.95F, 1.6F, 5.2F, 0.7F),
-                ModelTransform.pivot(0.0F, 0.0F, 0.0F));
+
+        ModelPartBuilder head = ModelPartBuilder.create();
+        ModelPartBuilder body = ModelPartBuilder.create();
+
+        if (drowned) {
+            // ABISAL DE SAL — shell crown, coral cheek ridges and barnacle growth.
+            head.uv(0, 0).cuboid(-4.45F, -8.55F, -4.5F, 8.9F, 1.0F, 8.9F)
+                .uv(24, 0).cuboid(-3.9F, -9.15F, -2.8F, 2.1F, 1.3F, 2.0F)
+                .uv(40, 0).cuboid(1.8F, -9.0F, -2.6F, 2.0F, 1.2F, 1.8F)
+                .uv(56, 0).cuboid(-4.7F, -5.6F, -4.7F, 1.0F, 2.2F, 1.1F)
+                .uv(72, 0).cuboid(3.7F, -6.2F, -4.7F, 1.0F, 2.5F, 1.1F)
+                .uv(88, 0).cuboid(-2.8F, -1.0F, -4.65F, 5.6F, 1.0F, 0.9F);
+
+            // Oxidised collar, asymmetric shell pauldrons, coral seams and a hanging kelp mantle.
+            body.uv(0, 24).cuboid(-4.5F, -1.1F, -2.65F, 9.0F, 1.8F, 5.3F)
+                .uv(24, 24).cuboid(-5.1F, -0.3F, -2.8F, 2.5F, 4.4F, 5.6F)
+                .uv(56, 24).cuboid(3.0F, -0.1F, -2.8F, 2.2F, 3.6F, 5.6F)
+                .uv(80, 24).cuboid(-2.8F, 0.8F, -2.92F, 5.6F, 1.0F, 0.8F)
+                .uv(104, 24).cuboid(-2.5F, 2.3F, -2.9F, 5.0F, 0.9F, 0.8F)
+                .uv(128, 24).cuboid(-3.8F, 4.2F, 1.65F, 7.6F, 1.0F, 1.0F)
+                .uv(152, 24).cuboid(-4.9F, 1.0F, 2.1F, 2.0F, 4.0F, 0.9F)
+                .uv(176, 24).cuboid(2.9F, 1.2F, 2.1F, 2.0F, 3.5F, 0.9F);
+        } else {
+            // SEPULCRO REAL — fractured ivory crown and cheek-bone ridges.
+            head.uv(0, 0).cuboid(-4.45F, -8.65F, -4.45F, 8.9F, 1.1F, 8.9F)
+                .uv(24, 0).cuboid(-1.3F, -10.1F, -1.2F, 2.6F, 1.8F, 2.4F)
+                .uv(40, 0).cuboid(-4.8F, -6.0F, -4.7F, 1.0F, 2.1F, 1.0F)
+                .uv(56, 0).cuboid(3.8F, -6.0F, -4.7F, 1.0F, 2.1F, 1.0F)
+                .uv(72, 0).cuboid(-3.0F, -1.8F, -4.65F, 6.0F, 1.0F, 0.8F)
+                .uv(88, 0).cuboid(-2.5F, -0.2F, -4.6F, 1.0F, 0.8F, 0.8F)
+                .uv(96, 0).cuboid(1.5F, -0.2F, -4.6F, 1.0F, 0.8F, 0.8F);
+
+            // Separated rib plates, exposed vertebral spine and old-bronze shoulder seals.
+            body.uv(0, 24).cuboid(-4.4F, -1.0F, -2.55F, 8.8F, 1.0F, 5.1F)
+                .uv(24, 24).cuboid(-4.0F, 0.8F, -2.8F, 8.0F, 0.8F, 0.7F)
+                .uv(48, 24).cuboid(-3.7F, 2.2F, -2.8F, 7.4F, 0.8F, 0.7F)
+                .uv(72, 24).cuboid(-3.4F, 3.6F, -2.75F, 6.8F, 0.8F, 0.7F)
+                .uv(96, 24).cuboid(-1.0F, 0.0F, -2.95F, 2.0F, 5.0F, 0.7F)
+                .uv(120, 24).cuboid(-4.8F, -0.2F, -2.7F, 1.8F, 3.0F, 4.8F)
+                .uv(144, 24).cuboid(3.0F, 0.1F, -2.7F, 1.8F, 2.7F, 4.8F)
+                .uv(168, 24).cuboid(-4.6F, 3.0F, -2.9F, 1.2F, 1.2F, 0.9F)
+                .uv(184, 24).cuboid(3.4F, 3.0F, -2.9F, 1.2F, 1.2F, 0.9F);
+        }
+
+        root.addChild("head", head, ModelTransform.pivot(0.0F, 0.0F, 0.0F));
+        root.addChild("body", body, ModelTransform.pivot(0.0F, 0.0F, 0.0F));
         return TexturedModelData.of(data, 256, 256).createModel();
     }
 }
