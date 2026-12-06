@@ -13,7 +13,7 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;
 import net.minecraft.client.render.entity.model.BipedEntityModel;
-import net.minecraft.client.render.entity.state.LivingEntityRenderState;
+import net.minecraft.client.render.entity.state.BipedEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
@@ -23,7 +23,7 @@ import net.minecraft.util.Identifier;
  * or its armor, held-item, overlay, or equipment feature layers.
  */
 public final class BipedHostileDetailFeature<
-        S extends LivingEntityRenderState,
+        S extends BipedEntityRenderState,
         M extends BipedEntityModel<S>> extends FeatureRenderer<S, M> {
 
     private final Identifier texture;
