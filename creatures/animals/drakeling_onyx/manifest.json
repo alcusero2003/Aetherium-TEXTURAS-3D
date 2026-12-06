@@ -1,0 +1,24 @@
+{
+  "id": "aetherium:drakeling_onyx",
+  "display_name": "Dracónido Ónice",
+  "category": "mount",
+  "group": "mount",
+  "alignment": "neutral",
+  "world": "Aeralith — Islas Suspendidas",
+  "model": "model.geo.json",
+  "texture": "textures/entity/drakeling_onyx.png",
+  "animations": "animations.animation.json",
+  "texture_resolution": [
+    128,
+    128
+  ],
+  "renderer": "pending",
+  "status": "modeling",
+  "mount_level": 32,
+  "flight_profile": "glide_flap",
+  "variants": [
+    "drakeling_onyx_ashen",
+    "drakeling_onyx_starlit"
+  ],
+  "notes": "First custom drake blockout: four-legged compact mount with broad articulated wing pairs, segmented tail, short angular muzzle, swept obsidian horns and a small chest crest. Art direction is anime 3D within Minecraft: crisp pixel UVs, cubic/faceted planes, layered charcoal basalt scales, restrained amethyst fissures and cold silver edge highlights. Paper must own mount state, stamina, flight, collisions and persistence; Fabric is visual-only and optional. Not spawnable or runtime-ready until Paper identity, species-gated renderer, texture atlas, Zoologico/Bestiary registration and in-game validation are complete."
+}
